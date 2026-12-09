@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Задачи: тригонометрические функции углов от 0° до 180°</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf7f2;
+    --paper: #ffffff;
+    --grid-line: #ebe3d6;
+    --ink: #2a1f16;
+    --ink-soft: #5c4a3a;
+    --ink-faint: #8a7664;
+    --navy: #5c3d2e;
+    --navy-deep: #3d281c;
+    --amber: #c45c26;
+    --amber-soft: #f8e6d8;
+    --teal: #6b7a3a;
+    --teal-soft: #eef1e0;
+    --violet: #7a5548;
+    --violet-soft: #f0e6e1;
+    --line: #e2d6c8;
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 22px;
+    --font-head: "Unbounded", "Segoe UI", sans-serif;
+    --font-body: "Inter", "Segoe UI", sans-serif;
+    --font-mono: "Fira Code", ui-monospace, monospace;
+  }
+  :root:not([data-theme="light"]) { }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #faf7f2; --paper: #ffffff; --ink: #2a1f16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 19px;
+    line-height: 1.55;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  img, svg { max-width: 100%; }
+  button { font: inherit; }
+  button:focus-visible,
+  details.answer > summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px 100px; }
+  .m { font-family: var(--font-mono); font-weight: 600; }
+
+  .hero {
+    background: var(--navy);
+    background-image:
+      radial-gradient(circle at 85% 15%, rgba(255,255,255,0.07), transparent 55%),
+      radial-gradient(circle at 10% 90%, rgba(255,255,255,0.05), transparent 45%);
+    color: #fff;
+    padding: 56px 28px 64px;
+    border-bottom: 6px solid var(--amber);
+  }
+  .hero-inner { max-width: 1080px; margin: 0 auto; }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(28px, 3.8vw, 44px);
+    line-height: 1.15;
+    margin: 0;
+    max-width: 18em;
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 36px;
+    margin-bottom: -12px;
+  }
+  .btn-answers {
+    cursor: pointer;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 15px;
+    color: #fff;
+    background: var(--navy);
+    border: 1px solid var(--navy);
+    border-radius: 999px;
+    padding: 12px 22px;
+  }
+  .btn-answers:hover { background: var(--navy-deep); border-color: var(--navy-deep); }
+
+  section.block { padding-top: 64px; }
+  .block-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 30px; }
+  .block-head .idx {
+    font-family: var(--font-head); font-size: 46px; font-weight: 800;
+    color: var(--amber); line-height: 1;
+  }
+  .block-head h2 {
+    font-family: var(--font-head); font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700; margin: 0; color: var(--navy-deep); line-height: 1.2;
+  }
+  .block-head .sub { color: var(--ink-faint); font-size: 17px; margin-top: 4px; }
+
+  .problem {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-l); margin-bottom: 22px; overflow: hidden;
+  }
+  .problem-head { display: flex; gap: 18px; align-items: flex-start; padding: 26px 28px; }
+  .problem-num {
+    flex: none; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--teal-soft); color: var(--teal);
+    font-family: var(--font-head); font-weight: 700; font-size: 19px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .problem-body { flex: 1; min-width: 0; }
+  .problem-body p { margin: 0; font-size: 19px; }
+  details.answer { border-top: 1px solid var(--line); }
+  details.answer > summary {
+    list-style: none; cursor: pointer; padding: 16px 28px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-head); font-weight: 700; font-size: 15px;
+    color: var(--navy); background: #f7f2eb; user-select: none;
+  }
+  details.answer > summary::-webkit-details-marker { display: none; }
+  details.answer > summary::before {
+    content: "▸"; color: var(--amber); transition: transform 0.15s ease; font-size: 14px;
+  }
+  details.answer[open] > summary::before { transform: rotate(90deg); }
+  details.answer[open] > summary { border-bottom: 1px solid var(--line); }
+  .answer-content { padding: 22px 28px 26px; color: var(--ink-soft); background: #fbf8f4; }
+  .answer-content .final {
+    display: inline-block; margin-top: 0; font-family: var(--font-mono); font-weight: 700;
+    color: var(--teal); background: var(--teal-soft); padding: 8px 16px; border-radius: var(--radius-s);
+  }
+
+  footer { text-align: center; color: var(--ink-faint); font-size: 15px; margin-top: 70px; }
+
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    .hero { padding: 40px 18px 48px; }
+    .wrap { padding: 0 18px 72px; }
+    .toolbar { justify-content: stretch; padding-top: 28px; }
+    .btn-answers { width: 100%; }
+    .block-head { gap: 12px; }
+    .block-head .idx { font-size: 36px; }
+    .problem-head { padding: 20px 18px; gap: 14px; }
+    .answer-content { padding: 18px 18px 22px; }
+    details.answer > summary { padding: 14px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Задачи: тригонометрические функции углов от 0° до 180°</h1>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="toolbar">
+    <button type="button" class="btn-answers" id="toggleAll">Показать все ответы</button>
+  </div>
+  <main id="cats"></main>
+  <footer>Задачи: тригонометрические функции углов от 0° до 180°</footer>
+</div>
+
+<script>
+const DATA = [
+  {
+    title: "Табличные значения",
+    note: "Значения синуса, косинуса и тангенса стандартных углов нужно знать наизусть.",
+    items: [
+      ["Найдите sin 60°.", "√3/2"],
+      ["Найдите cos 135°.", "−√2/2"],
+      ["Найдите tg 150°.", "−√3/3"],
+      ["Вычислите sin 30° + cos 60°.", "1"],
+      ["Вычислите cos 0° − sin 90°.", "0"],
+      ["Вычислите 2 · cos 60° · tg 45°.", "1"],
+    ]
+  },
+  {
+    title: "Основное тригонометрическое тождество",
+    note: "Используйте sin²α + cos²α = 1. Знак ответа определяется тем, острый угол или тупой.",
+    items: [
+      ["sin α = 4/5, 90° < α < 180°. Найдите cos α.", "−3/5"],
+      ["cos α = −5/13, 90° < α < 180°. Найдите sin α.", "12/13"],
+      ["sin α = 0,6, 0° < α < 90°. Найдите cos α.", "0,8"],
+      ["cos α = 0,96, 0° < α < 90°. Найдите sin α.", "0,28"],
+      ["sin α = 12/13, 90° < α < 180°. Найдите cos α.", "−5/13"],
+      ["cos α = −0,6, 90° < α < 180°. Найдите sin α.", "0,8"],
+      ["sin α = 1/2, 90° < α < 180°. Найдите cos α.", "−√3/2"],
+      ["cos α = √3/2, 0° < α < 90°. Найдите sin α.", "1/2"],
+    ]
+  },
+  {
+    title: "Тангенс угла",
+    note: "tg α = sin α / cos α, где cos α ≠ 0.",
+    items: [
+      ["sin α = 0,6, cos α = 0,8. Найдите tg α.", "3/4"],
+      ["sin α = 0,6, cos α = −0,8. Найдите tg α.", "−3/4"],
+      ["sin α = 5/13, cos α = −12/13. Найдите tg α.", "−5/12"],
+      ["tg α = √3, 0° < α < 90°. Найдите sin α и cos α.", "sin α = √3/2, cos α = 1/2"],
+      ["tg α = −1, 90° < α < 180°. Найдите cos α.", "−√2/2"],
+      ["tg α = 3/4, 0° < α < 90°. Найдите sin α · cos α.", "12/25"],
+    ]
+  },
+  {
+    title: "Формулы приведения",
+    note: "sin(180°−α) = sin α;  cos(180°−α) = −cos α;  tg(180°−α) = −tg α.",
+    items: [
+      ["Упростите: sin(180° − α) + sin α.", "2 sin α"],
+      ["Упростите: cos(180° − α) + cos α.", "0"],
+      ["Упростите: tg(180° − α) · tg α.", "−tg²α"],
+      ["Найдите sin(180° − α), если sin α = 0,4.", "0,4"],
+      ["Найдите cos(180° − α), если cos α = 0,7.", "−0,7"],
+      ["Найдите tg(180° − α), если tg α = 5.", "−5"],
+      ["Вычислите sin 150°, представив угол как 180° − 30°.", "1/2"],
+      ["Вычислите cos 120°, представив угол как 180° − 60°.", "−1/2"],
+    ]
+  },
+  {
+    title: "Типовые задачи ОГЭ",
+    note: "Комбинация тождества, формул приведения и таблицы значений — как в открытом банке ФИПИ.",
+    items: [
+      ["sin α = 8/17, 90° < α < 180°. Найдите cos α.", "−15/17"],
+      ["cos α = −0,96, 90° < α < 180°. Найдите sin α.", "0,28"],
+      ["sin α = 0,8, cos α = −0,6. Найдите tg α.", "−4/3"],
+      ["Упростите: sin(180° − α) / cos(180° − α).", "−tg α"],
+      ["Вычислите: 3 sin 90° − 2 cos 180° + tg 45°.", "6"],
+      ["cos α = −12/13, 90° < α < 180°. Найдите sin α · tg α.", "−25/156"],
+      ["tg α = −3/4, 90° < α < 180°. Найдите sin α.", "3/5"],
+      ["5 sin α = 4, угол α тупой. Найдите cos α.", "−3/5"],
+    ]
+  },
+  {
+    title: "Повышенный уровень",
+    note: "Задачи требуют дополнительного шага — комбинирования тождества и алгебраических преобразований.",
+    items: [
+      ["sin α − cos α = 0,2. Найдите sin α · cos α.", "0,48"],
+      ["tg α = 2, sin α > 0. Найдите cos²α − sin²α.", "−3/5"],
+      ["cos(180° − α) = 0,6, угол α тупой. Найдите sin α.", "0,8"],
+      ["Найдите значение выражения sin(180°−α)·cos α + cos(180°−α)·sin α при α = 60°.", "0 (тождество верно при любом α)"],
+    ]
+  },
+];
+
+const catsEl = document.getElementById('cats');
+const toggleBtn = document.getElementById('toggleAll');
+let allOpen = false;
+let n = 0;
+
+DATA.forEach((cat, ci) => {
+  const sec = document.createElement('section');
+  sec.className = 'block';
+  sec.id = 'cat' + (ci + 1);
+
+  const head = document.createElement('div');
+  head.className = 'block-head';
+  head.innerHTML =
+    '<span class="idx">' + (ci + 1) + '</span>' +
+    '<div><h2>' + cat.title + '</h2><div class="sub">' + cat.note + '</div></div>';
+  sec.appendChild(head);
+
+  cat.items.forEach((it) => {
+    n += 1;
+    const card = document.createElement('div');
+    card.className = 'problem';
+    card.innerHTML =
+      '<div class="problem-head">' +
+        '<div class="problem-num">' + n + '</div>' +
+        '<div class="problem-body"><p>' + it[0] + '</p></div>' +
+      '</div>' +
+      '<details class="answer">' +
+        '<summary>Показать решение</summary>' +
+        '<div class="answer-content"><span class="final">Ответ: <span class="m">' + it[1] + '</span></span></div>' +
+      '</details>';
+    sec.appendChild(card);
+  });
+
+  catsEl.appendChild(sec);
+});
+
+toggleBtn.addEventListener('click', () => {
+  allOpen = !allOpen;
+  document.querySelectorAll('details.answer').forEach((d) => { d.open = allOpen; });
+  toggleBtn.textContent = allOpen ? 'Скрыть все ответы' : 'Показать все ответы';
+});
+</script>
+</body>
+</html>
