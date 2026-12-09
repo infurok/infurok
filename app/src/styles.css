@@ -123,15 +123,51 @@ input {
   box-shadow: inset 0 -2px 0 var(--accent);
 }
 
+.header-actions {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  margin-left: auto;
+  max-width: 100%;
+}
+
+.header-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
 .install {
   flex: none;
-  margin-left: auto;
   border: 1px solid var(--line-strong);
   background: transparent;
   border-radius: 999px;
   padding: 0.4rem 0.85rem;
   cursor: pointer;
   font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.install:disabled {
+  cursor: progress;
+  opacity: 0.72;
+}
+
+.install.is-stored {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cache-note {
+  margin: 0;
+  max-width: 16rem;
+  text-align: right;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--muted);
 }
 
 .grades {

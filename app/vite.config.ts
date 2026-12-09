@@ -65,6 +65,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        skipWaiting: true,
+        clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json,webmanifest}'],
         globIgnores: ['**/materials/**'],
         // Документы из materials открываются во фрейме. Запасная страница
@@ -76,11 +78,13 @@ export default defineConfig({
             urlPattern: materialMatcher(`${base}materials/`),
             handler: 'NetworkFirst',
             options: {
+              // То же имя, что CACHE_NAME в src/libraryCache.ts.
+              // Срок не ставим: файлы, которые пользователь сохранил,
+              // не должны исчезать сами через несколько месяцев.
               cacheName: 'materials',
               networkTimeoutSeconds: 4,
               expiration: {
-                maxEntries: 200,
-                maxAgeSeconds: 60 * 60 * 24 * 90,
+                maxEntries: 800,
               },
               cacheableResponse: { statuses: [200] },
             },
