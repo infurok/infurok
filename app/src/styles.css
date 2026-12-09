@@ -357,6 +357,12 @@ h1 {
   background: white;
 }
 
+.viewer:fullscreen {
+  width: 100%;
+  height: 100%;
+  background: white;
+}
+
 .viewer-bar {
   display: flex;
   align-items: center;
@@ -375,11 +381,28 @@ h1 {
   font-weight: 600;
 }
 
-.open-file {
+.viewer-actions {
   margin-left: auto;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.open-file,
+.fullscreen-toggle {
   flex: none;
   color: var(--ink);
   font-size: 0.92rem;
+}
+
+.fullscreen-toggle {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .viewer iframe {
