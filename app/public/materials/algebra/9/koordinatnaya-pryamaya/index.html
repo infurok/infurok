@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Действительные числа и координатная прямая</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdfdfb;
+    --paper: #ffffff;
+    --grid-line: #e7ecef;
+    --ink: #16233a;
+    --ink-soft: #3f4f66;
+    --ink-faint: #7c8aa0;
+    --navy: #1e3a5f;
+    --navy-deep: #142a45;
+    --amber: #e2711d;
+    --amber-soft: #fdeee0;
+    --amber-ink: #8a4409;
+    --teal: #0f766e;
+    --teal-soft: #e3f4f1;
+    --violet: #5b4b8a;
+    --violet-soft: #ece8f6;
+    --line: #dfe4ea;
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 22px;
+    --font-head: "Unbounded", "Segoe UI", sans-serif;
+    --font-body: "Inter", "Segoe UI", sans-serif;
+    --font-mono: "Fira Code", ui-monospace, monospace;
+  }
+  :root:not([data-theme="light"]) { }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #fdfdfb; --paper: #ffffff; --ink: #16233a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 19px;
+    line-height: 1.55;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  img, svg { max-width: 100%; }
+  button, select { font: inherit; }
+  button:focus-visible, select:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px 100px; }
+  .m { font-family: var(--font-mono); font-weight: 600; }
+
+  .hero {
+    background: var(--navy);
+    background-image:
+      radial-gradient(circle at 85% 15%, rgba(255,255,255,0.07), transparent 55%),
+      radial-gradient(circle at 10% 90%, rgba(255,255,255,0.05), transparent 45%);
+    color: #fff;
+    padding: 56px 28px 64px;
+    border-bottom: 6px solid var(--amber);
+  }
+  .hero-inner { max-width: 1080px; margin: 0 auto; }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(32px, 4.2vw, 48px);
+    line-height: 1.12;
+    margin: 0;
+    max-width: 16ch;
+  }
+
+  section.block { padding-top: 64px; }
+  .block-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 30px; }
+  .block-head .idx {
+    font-family: var(--font-head); font-size: 46px; font-weight: 800;
+    color: var(--amber); line-height: 1;
+  }
+  .block-head h2 {
+    font-family: var(--font-head); font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700; margin: 0; color: var(--navy-deep);
+  }
+  .block-head .sub { color: var(--ink-faint); font-size: 17px; margin-top: 4px; }
+  h3.subhead {
+    font-family: var(--font-head); font-size: 22px; color: var(--navy-deep);
+    margin: 36px 0 16px;
+  }
+
+  .goals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .goals-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .goal-card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-m); padding: 26px 28px;
+  }
+  .goal-card h3 { font-family: var(--font-head); font-size: 18px; margin: 0 0 12px; color: var(--teal); }
+  .goal-card ul, .goal-card ol { margin: 0; padding-left: 20px; }
+  .goal-card li { margin-bottom: 8px; }
+  .goal-card li:last-child { margin-bottom: 0; }
+  .fgos-note {
+    margin-top: 18px; font-size: 16px; color: var(--ink-soft);
+    background: var(--teal-soft); border-left: 4px solid var(--teal);
+    padding: 14px 20px; border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  }
+  .fgos-note.am { background: var(--amber-soft); border-left-color: var(--amber); }
+  .fgos-note b { color: var(--ink); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+  .split.top { align-items: start; }
+  .set {
+    border: 2px solid var(--navy); border-radius: var(--radius-m);
+    padding: 12px 14px 14px; background: #f4f7fb;
+  }
+  .set .set { background: #fff; margin-top: 4px; }
+  .set .set .set { background: var(--teal-soft); border-color: var(--teal); }
+  .set .set .set .set { background: #fff; border-color: var(--navy); }
+  .set > .sym {
+    font-family: var(--font-mono); font-weight: 700; font-size: 22px;
+    color: var(--navy); display: block; margin-bottom: 8px;
+  }
+  .irrbox {
+    display: inline-block; margin-top: 12px;
+    background: var(--amber-soft); border: 2px solid var(--amber);
+    border-radius: var(--radius-m); padding: 8px 14px;
+    color: var(--amber-ink); font-weight: 600;
+  }
+  .sets { margin: 0; }
+  .sets dt {
+    font-family: var(--font-head); font-size: 16px; font-weight: 700;
+    color: var(--navy); margin: 16px 0 0;
+  }
+  .sets dt:first-child { margin-top: 0; }
+  .sets dd { margin: 4px 0 0; color: var(--ink-soft); }
+
+  .def-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .def-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .def-card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-m); padding: 24px 26px;
+  }
+  .def-card .term {
+    font-family: var(--font-head); font-size: 20px; font-weight: 700;
+    color: var(--navy); margin-bottom: 10px;
+  }
+  .def-card p { margin: 0 0 12px; color: var(--ink-soft); }
+  .def-card p:last-child { margin-bottom: 0; }
+  .formula {
+    display: inline-block; font-family: var(--font-mono); font-size: 17px; font-weight: 600;
+    background: var(--amber-soft); color: var(--amber-ink);
+    padding: 10px 16px; border-radius: var(--radius-s); margin: 4px 0;
+  }
+  .def-grid.cols-3 .formula { display: block; font-size: 15px; line-height: 1.45; }
+  .formulas { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 22px; }
+  .formulas .formula { margin: 0; }
+
+  .widget {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-l); padding: 26px 28px 28px; margin-top: 28px;
+  }
+  .widget h3 { font-family: var(--font-head); font-size: 20px; margin: 0 0 6px; color: var(--navy-deep); }
+  .widget .hint { color: var(--ink-faint); margin: 0 0 16px; font-size: 16px; }
+  .choice-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .choice {
+    font-family: var(--font-head); font-size: 15px; font-weight: 700;
+    border: 1px solid var(--line); background: #f7f9fc; color: var(--navy);
+    border-radius: 999px; padding: 10px 18px; cursor: pointer;
+  }
+  .choice[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .chip {
+    font-family: var(--font-mono); font-size: 16px; font-weight: 600;
+    border: 1px solid var(--navy); background: #f7f9fc; color: var(--navy);
+    border-radius: 999px; padding: 10px 18px; cursor: pointer;
+  }
+  .chip.irr { border-color: var(--amber); color: var(--amber-ink); }
+  .chip[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .chip.irr[aria-pressed="true"] { background: var(--amber); color: var(--navy-deep); border-color: var(--amber); }
+  .stage {
+    background: #f7f9fc; border: 1px solid var(--line); border-radius: var(--radius-m);
+    padding: 8px 12px 4px;
+  }
+  .stage svg, .stage > svg { display: block; width: 100%; height: auto; }
+  .wread { margin: 14px 0 0; color: var(--ink-soft); }
+  #readA { min-height: 3.2em; }
+  .cmp-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 4px 0 14px; }
+  .cmp-row select {
+    font-family: var(--font-mono); font-weight: 600; font-size: 16px;
+    border: 1px solid var(--navy); background: #f7f9fc; color: var(--navy);
+    border-radius: 999px; padding: 10px 16px; cursor: pointer;
+  }
+  .and { font-family: var(--font-head); font-weight: 700; color: var(--navy); }
+  .verdict {
+    font-family: var(--font-mono); font-weight: 700; font-size: 22px;
+    color: var(--navy-deep); margin: 14px 0 0;
+  }
+  .approx { color: var(--ink-faint); margin: 6px 0 0; font-size: 16px; }
+
+  .ax { stroke: #16233a; stroke-width: 2.5; fill: none; }
+  .tk { stroke: #16233a; stroke-width: 2.5; }
+  .tk.minor { stroke: #7c8aa0; stroke-width: 1.5; }
+  .tl {
+    fill: #3f4f66; font-family: "Fira Code", ui-monospace, monospace;
+    font-weight: 600; text-anchor: middle;
+  }
+  .pl {
+    font-family: "Fira Code", ui-monospace, monospace;
+    font-weight: 700; font-size: 28px; text-anchor: middle;
+  }
+  .dot { stroke: #fff; stroke-width: 3; }
+  .dot.rat, .pl.rat { fill: #1e3a5f; }
+  .dot.irr { fill: #e2711d; }
+  .pl.irr { fill: #8a4409; }
+
+  .problem {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-l); margin-bottom: 22px; overflow: hidden;
+  }
+  .problem-head { display: flex; gap: 18px; align-items: flex-start; padding: 26px 28px; }
+  .problem-num {
+    flex: none; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--teal-soft); color: var(--teal);
+    font-family: var(--font-head); font-weight: 700; font-size: 19px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .problem-body { flex: 1; min-width: 0; }
+  .problem-body .ptype {
+    font-family: var(--font-mono); font-size: 13px; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--amber); margin-bottom: 6px;
+  }
+  .problem-body p { margin: 0; font-size: 19px; }
+  .problem .stage { margin-top: 16px; }
+  .problem-body ol { margin: 12px 0 0; padding-left: 1.2em; }
+  .problem-body li { margin: 0 0 8px; }
+  .problem-body li:last-child { margin-bottom: 0; }
+  .opts {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    margin: 16px 0 0; padding: 0; list-style: none;
+  }
+  .opts li {
+    border: 1px solid var(--line); border-radius: var(--radius-s);
+    padding: 10px 14px; background: #f7f9fc;
+  }
+  .opts li b {
+    font-family: var(--font-head); font-size: 13px; color: var(--teal); margin-right: 6px;
+  }
+  details.answer { border-top: 1px solid var(--line); }
+  details.answer > summary {
+    list-style: none; cursor: pointer; padding: 16px 28px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-head); font-weight: 700; font-size: 15px;
+    color: var(--navy); background: #f7f9fc; user-select: none;
+  }
+  details.answer > summary::-webkit-details-marker { display: none; }
+  details.answer > summary::before {
+    content: "▸"; color: var(--amber); transition: transform 0.15s ease; font-size: 14px;
+  }
+  details.answer[open] > summary::before { transform: rotate(90deg); }
+  details.answer[open] > summary { border-bottom: 1px solid var(--line); }
+  .answer-content { padding: 22px 28px 26px; color: var(--ink-soft); background: #fbfcfe; }
+  .answer-content .solve-line { margin-bottom: 10px; }
+  .answer-content .final {
+    display: inline-block; margin-top: 6px; font-family: var(--font-mono); font-weight: 700;
+    color: var(--teal); background: var(--teal-soft); padding: 8px 16px; border-radius: var(--radius-s);
+  }
+
+  footer { text-align: center; color: var(--ink-faint); font-size: 15px; margin-top: 70px; }
+
+  @media (max-width: 900px) {
+    .goals-grid.three, .split { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .goals-grid, .goals-grid.three, .def-grid, .def-grid.cols-3, .split { grid-template-columns: 1fr; }
+    .opts { grid-template-columns: 1fr 1fr; }
+    body { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Действительные числа и координатная прямая</h1>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="block" id="goals">
+    <div class="block-head">
+      <span class="idx">0</span>
+      <div>
+        <h2>Цели</h2>
+        <div class="sub">Предметные, метапредметные и личностные</div>
+      </div>
+    </div>
+    <p>Взаимно однозначное соответствие между множеством действительных чисел и множеством точек координатной прямой. Сравнение действительных чисел, арифметические действия с ними.</p>
+    <div class="goals-grid three">
+      <div class="goal-card">
+        <h3>Предметные</h3>
+        <ul>
+          <li>Понимать, что каждому действительному числу отвечает ровно одна точка прямой и наоборот</li>
+          <li>Сравнивать действительные числа разными способами</li>
+          <li>Выполнять действия с числами, содержащими корни</li>
+        </ul>
+      </div>
+      <div class="goal-card">
+        <h3>Метапредметные</h3>
+        <ul>
+          <li>Выбирать способ решения под задачу и обосновывать выбор</li>
+          <li>Переходить от числа к его изображению на прямой и обратно</li>
+          <li>Проверять результат оценкой</li>
+        </ul>
+      </div>
+      <div class="goal-card">
+        <h3>Личностные</h3>
+        <ul>
+          <li>Аккуратность и точность в вычислениях</li>
+          <li>Умение работать в паре и объяснять ход рассуждений</li>
+          <li>Готовность к самооценке и рефлексии</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="numbers">
+    <div class="block-head">
+      <span class="idx">1</span>
+      <div>
+        <h2>Какие бывают числа</h2>
+        <div class="sub">Натуральные, целые, рациональные и действительные</div>
+      </div>
+    </div>
+    <div class="split">
+      <div class="set" role="group" aria-label="Вложенные множества чисел">
+        <span class="sym">ℝ</span>
+        <div class="set">
+          <span class="sym">ℚ</span>
+          <div class="set">
+            <span class="sym">ℤ</span>
+            <div class="set"><span class="sym">ℕ</span></div>
+          </div>
+        </div>
+        <div class="irrbox">иррациональные: <span class="m">√2, π, −√5</span></div>
+      </div>
+      <dl class="sets">
+        <dt>ℕ — натуральные</dt>
+        <dd><span class="m">1, 2, 3, …</span></dd>
+        <dt>ℤ — целые</dt>
+        <dd><span class="m">…, −2, −1, 0, 1, 2, …</span></dd>
+        <dt>ℚ — рациональные</dt>
+        <dd>числа вида <span class="m">m/n</span>, где <span class="m">m</span> целое, <span class="m">n</span> натуральное. Записываются конечной или периодической дробью: <span class="m">0,25; 0,(3)</span></dd>
+        <dt>ℝ — действительные</dt>
+        <dd>все рациональные и все иррациональные числа. Иррациональное число записывается бесконечной непериодической дробью</dd>
+      </dl>
+    </div>
+    <div class="fgos-note am">
+      <b>Главный вопрос урока.</b> Иррациональных чисел «не видно» в дробях <span class="m">m/n</span>. Где же они находятся на координатной прямой и как их сравнивать?
+    </div>
+  </section>
+
+  <section class="block" id="bijection">
+    <div class="block-head">
+      <span class="idx">2</span>
+      <div>
+        <h2>Взаимно однозначное соответствие</h2>
+        <div class="sub">Каждому числу — одна точка, каждой точке — одно число</div>
+      </div>
+    </div>
+    <p>Координатная прямая задана, если выбраны <b>начало отсчёта</b>, <b>положительное направление</b> и <b>единичный отрезок</b>.</p>
+    <div class="fgos-note">
+      <b>Каждому действительному числу</b> соответствует <b>единственная точка</b> координатной прямой, и <b>каждой точке</b> прямой соответствует <b>единственное действительное число</b> — её координата.
+    </div>
+    <p>Поэтому координатную прямую называют ещё <b>числовой прямой</b>: разные числа изображаются разными точками, «пустых» точек на ней нет.</p>
+    <p>Например, точки <span class="m">−√2</span>, <span class="m">0,5</span>, <span class="m">√2</span> и <span class="m">π</span>.</p>
+    <div class="stage" id="heroLine"></div>
+
+    <div class="widget">
+      <h3>Отметь числа на прямой</h3>
+      <p class="hint">Нажимай на числа: они появятся на прямой. Тёмно-синие — рациональные, оранжевые — иррациональные.</p>
+      <div class="choice-row" id="chips" role="group" aria-label="Числа для отметки"></div>
+      <div class="stage" id="lineA"></div>
+      <p class="wread" id="readA" aria-live="polite">Выбери число, чтобы увидеть, к какому виду оно относится.</p>
+    </div>
+
+    <h3 class="subhead">Где на прямой находится <span class="m">√2</span>?</h3>
+    <div class="split top">
+      <div class="stage">
+        <svg viewBox="0 0 760 300" role="img" aria-label="Диагональ единичного квадрата, перенесённая на числовую прямую циркулем">
+          <rect x="80" y="30" width="200" height="200" fill="#f7f9fc" stroke="#16233a" stroke-width="3"/>
+          <line x1="80" y1="230" x2="280" y2="30" stroke="#e2711d" stroke-width="5"/>
+          <path d="M 280 30 A 282.84 282.84 0 0 1 362.84 230" fill="none" stroke="#1e3a5f" stroke-width="3.5" stroke-dasharray="10 8"/>
+          <line x1="40" y1="230" x2="740" y2="230" stroke="#16233a" stroke-width="3.5"/>
+          <polygon points="740,230 722,222 722,238" fill="#16233a"/>
+          <g stroke="#16233a" stroke-width="3">
+            <line x1="80" y1="220" x2="80" y2="240"/><line x1="280" y1="220" x2="280" y2="240"/>
+            <line x1="480" y1="220" x2="480" y2="240"/><line x1="680" y1="220" x2="680" y2="240"/>
+          </g>
+          <g style="font:600 26px 'Fira Code',ui-monospace,monospace;text-anchor:middle;fill:#16233a">
+            <text x="80" y="278">0</text><text x="280" y="278">1</text><text x="480" y="278">2</text><text x="680" y="278">3</text>
+            <text x="180" y="256" style="font-size:22px;fill:#7c8aa0">1</text>
+            <text x="52" y="135" style="fill:#7c8aa0">1</text>
+            <text x="176" y="112" style="fill:#8a4409;font-size:30px;text-anchor:end">√2</text>
+          </g>
+          <circle cx="362.84" cy="230" r="11" fill="#e2711d" stroke="#fff" stroke-width="3"/>
+          <text x="362.84" y="195" style="font:700 30px 'Fira Code',ui-monospace,monospace;text-anchor:middle;fill:#8a4409">√2</text>
+        </svg>
+      </div>
+      <div>
+        <p>Диагональ единичного квадрата равна <span class="m">√2</span> (теорема Пифагора: <span class="m">1² + 1² = 2</span>).</p>
+        <p>Циркулем с центром в нуле переносим диагональ на прямую и получаем точку с координатой <span class="m">√2</span> — между 1 и 2.</p>
+        <p>Но точнее положение можно указать, «приближая лупой» — как в задании ниже.</p>
+      </div>
+    </div>
+
+    <div class="widget">
+      <h3>Лупа: всё точнее локализуем <span class="m">√2 ≈ 1,41421356…</span></h3>
+      <div class="cmp-row">
+        <button type="button" class="choice" id="zin">Увеличить</button>
+        <button type="button" class="choice" id="zreset">Сначала</button>
+      </div>
+      <div class="stage" id="lineZ"></div>
+      <p class="verdict" id="zText" aria-live="polite"></p>
+      <p class="approx">Каждое увеличение даёт ещё один верный знак после запятой. Процесс не заканчивается — дробь бесконечная и непериодическая.</p>
+    </div>
+  </section>
+
+  <section class="block" id="compare">
+    <div class="block-head">
+      <span class="idx">3</span>
+      <div>
+        <h2>Сравнение действительных чисел</h2>
+        <div class="sub">Больше то число, которое на прямой правее</div>
+      </div>
+    </div>
+    <div class="fgos-note">
+      <b>Основное правило:</b> из двух чисел больше то, которое на координатной прямой расположено <b>правее</b>.
+    </div>
+    <div class="def-grid" style="margin-top:20px">
+      <div class="def-card">
+        <div class="term">По знакам</div>
+        <p>Положительное число больше нуля, а нуль больше любого отрицательного.</p>
+        <div class="formula">−7 &lt; 0,1</div>
+      </div>
+      <div class="def-card">
+        <div class="term">Отрицательные числа</div>
+        <p>Больше то число, у которого модуль меньше.</p>
+        <div class="formula">−π &lt; −3,14</div>
+        <p>так как <span class="m">π &gt; 3,14</span></p>
+      </div>
+      <div class="def-card">
+        <div class="term">Десятичные дроби</div>
+        <p>Сравниваем поразрядно, слева направо, до первого различия.</p>
+        <div class="formula">2,6<b>4</b>6… &gt; 2,6<b>0</b></div>
+      </div>
+      <div class="def-card">
+        <div class="term">Корни и неотрицательные числа</div>
+        <p>Сравниваем <b>квадраты</b>.</p>
+        <div class="formula">3√2 и 4: 18 &gt; 16, значит 3√2 &gt; 4</div>
+      </div>
+      <div class="def-card">
+        <div class="term">Разность</div>
+        <p>Если <span class="m">a − b &gt; 0</span>, то <span class="m">a &gt; b</span>; если <span class="m">= 0</span>, числа равны; если <span class="m">&lt; 0</span>, то <span class="m">a &lt; b</span>.</p>
+      </div>
+    </div>
+
+    <div class="widget">
+      <h3>Сравни на прямой</h3>
+      <div class="cmp-row">
+        <select id="selA" aria-label="Первое число"></select>
+        <span class="and">и</span>
+        <select id="selB" aria-label="Второе число"></select>
+      </div>
+      <div class="stage" id="lineC"></div>
+      <p class="verdict" id="cText" aria-live="polite"></p>
+      <p class="approx" id="cApprox"></p>
+    </div>
+  </section>
+
+  <section class="block" id="arith">
+    <div class="block-head">
+      <span class="idx">4</span>
+      <div>
+        <h2>Арифметические действия</h2>
+        <div class="sub">Четыре действия и действия с корнями</div>
+      </div>
+    </div>
+    <p>Над действительными числами выполняются все четыре действия (деление — кроме деления на нуль). Сохраняются привычные законы:</p>
+    <div class="formulas">
+      <div class="formula">a + b = b + a</div>
+      <div class="formula">ab = ba</div>
+      <div class="formula">(a + b) + c = a + (b + c)</div>
+      <div class="formula">a(b + c) = ab + ac</div>
+    </div>
+    <div class="def-grid">
+      <div class="def-card">
+        <div class="term">Произведение корней</div>
+        <div class="formula">√a · √b = √(ab)</div>
+        <p>где <span class="m">a ≥ 0</span>, <span class="m">b ≥ 0</span></p>
+      </div>
+      <div class="def-card">
+        <div class="term">Частное корней</div>
+        <div class="formula">√a : √b = √(a/b)</div>
+        <p>где <span class="m">a ≥ 0</span>, <span class="m">b &gt; 0</span></p>
+      </div>
+      <div class="def-card">
+        <div class="term">Квадрат корня</div>
+        <div class="formula">(√a)² = a</div>
+        <p>но <span class="m">√(a²) = |a|</span></p>
+      </div>
+      <div class="def-card">
+        <div class="term">Множитель из-под корня</div>
+        <div class="formula">√12 = √(4·3) = 2√3</div>
+      </div>
+    </div>
+    <div class="fgos-note am">
+      <b>Важно.</b> Результат действий с иррациональными числами может оказаться рациональным: <span class="m">√2 · √2 = 2</span>, <span class="m">√5 − √5 = 0</span>, <span class="m">(√3 − 1)(√3 + 1) = 2</span>.
+    </div>
+    <p>Полезно помнить приближённые значения:</p>
+    <div class="formulas">
+      <div class="formula">√2 ≈ 1,41</div>
+      <div class="formula">√3 ≈ 1,73</div>
+      <div class="formula">√5 ≈ 2,24</div>
+      <div class="formula">π ≈ 3,14</div>
+    </div>
+    <div class="def-grid cols-3">
+      <div class="def-card">
+        <div class="term">Пример 1</div>
+        <p>Формула разности квадратов</p>
+        <div class="formula">(√3 + 1)(√3 − 1)<br>= 3 − 1<br>= 2</div>
+      </div>
+      <div class="def-card">
+        <div class="term">Пример 2</div>
+        <p>Вынесение множителя</p>
+        <div class="formula">√12 + √27 − √3<br>= 2√3 + 3√3 − √3<br>= 4√3</div>
+      </div>
+      <div class="def-card">
+        <div class="term">Пример 3</div>
+        <p>Избавляемся от корня в знаменателе</p>
+        <div class="formula">6/√3 = (6·√3)/(√3·√3)<br>= 6√3/3<br>= 2√3</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tasks">
+    <div class="block-head">
+      <span class="idx">5</span>
+      <div>
+        <h2>Задачи</h2>
+        <div class="sub">Сначала решаем в тетради, затем открываем решение</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">1</div>
+        <div class="problem-body">
+          <div class="ptype">координатная прямая</div>
+          <p>На координатной прямой отмечена точка <b>A</b>. Какое из чисел соответствует точке <b>A</b>?</p>
+          <div class="stage" id="lineT1"></div>
+          <ul class="opts">
+            <li><b>1)</b> <span class="m">√7</span></li>
+            <li><b>2)</b> <span class="m">√10</span></li>
+            <li><b>3)</b> <span class="m">√13</span></li>
+            <li><b>4)</b> <span class="m">√17</span></li>
+          </ul>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Точка <b>A</b> лежит правее середины отрезка [3; 4], то есть между 3,5 и 4.</div>
+          <div class="solve-line">Значит, <span class="m">12,25 &lt; x² &lt; 16</span>. Из чисел <span class="m">7; 10; 13; 17</span> подходит только <span class="m">13</span>.</div>
+          <span class="final">Ответ: 3 (√13)</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">2</div>
+        <div class="problem-body">
+          <div class="ptype">оценка значения</div>
+          <p>Между какими числами заключено число <span class="m">5√2</span>?</p>
+          <ul class="opts">
+            <li><b>1)</b> <span class="m">5</span> и <span class="m">6</span></li>
+            <li><b>2)</b> <span class="m">6</span> и <span class="m">7</span></li>
+            <li><b>3)</b> <span class="m">7</span> и <span class="m">8</span></li>
+            <li><b>4)</b> <span class="m">8</span> и <span class="m">9</span></li>
+          </ul>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line"><span class="m">5√2 = √25·√2 = √50</span>.</div>
+          <div class="solve-line"><span class="m">49 &lt; 50 &lt; 64</span>, значит <span class="m">7 &lt; √50 &lt; 8</span>.</div>
+          <span class="final">Ответ: 3</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">3</div>
+        <div class="problem-body">
+          <div class="ptype">сравнение</div>
+          <p>Расположите числа в порядке возрастания: <span class="m">2√3; 3,4; 7/2; √11</span></p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Все числа положительные, поэтому сравним их квадраты:</div>
+          <div class="solve-line"><span class="m">(2√3)² = 12; 3,4² = 11,56; (7/2)² = 12,25; (√11)² = 11</span></div>
+          <span class="final">Ответ: √11; 3,4; 2√3; 7/2</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">4</div>
+        <div class="problem-body">
+          <div class="ptype">вычисление</div>
+          <p>Найдите значение выражения <span class="m">(3√2 − √8) · √2</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line"><span class="m">√8 = 2√2</span>, поэтому <span class="m">3√2 − 2√2 = √2</span>.</div>
+          <div class="solve-line"><span class="m">√2 · √2 = 2</span>.</div>
+          <span class="final">Ответ: 2</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">5</div>
+        <div class="problem-body">
+          <div class="ptype">виды чисел</div>
+          <p>Какое из данных чисел является иррациональным?</p>
+          <ul class="opts">
+            <li><b>1)</b> <span class="m">√0,04</span></li>
+            <li><b>2)</b> <span class="m">√2,25</span></li>
+            <li><b>3)</b> <span class="m">√0,9</span></li>
+            <li><b>4)</b> <span class="m">√0,0001</span></li>
+          </ul>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line"><span class="m">√0,04 = 0,2; √2,25 = 1,5; √0,0001 = 0,01</span> — рациональные.</div>
+          <div class="solve-line">Число 0,9 не является квадратом рациональной дроби, значит <span class="m">√0,9</span> иррационально.</div>
+          <span class="final">Ответ: 3</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">6</div>
+        <div class="problem-body">
+          <div class="ptype">самостоятельно</div>
+          <p>Сравните числа <span class="m">−√20</span> и <span class="m">−4,5</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line"><span class="m">4,5² = 20,25 &gt; 20</span>, поэтому <span class="m">√20 &lt; 4,5</span>.</div>
+          <div class="solve-line">У отрицательных чисел больше то, у которого модуль меньше.</div>
+          <span class="final">Ответ: −√20 &gt; −4,5</span>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="summary">
+    <div class="block-head">
+      <span class="idx">6</span>
+      <div>
+        <h2>Итоги</h2>
+        <div class="sub">Выводы, рефлексия и домашнее задание</div>
+      </div>
+    </div>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <h3>Что мы выяснили</h3>
+        <ol>
+          <li>Между действительными числами и точками координатной прямой установлено взаимно однозначное соответствие</li>
+          <li>Больше то число, которое правее; для корней удобно сравнивать квадраты</li>
+          <li>Действия с действительными числами подчиняются привычным законам, а результат может быть рациональным</li>
+        </ol>
+      </div>
+      <div class="goal-card">
+        <h3>Рефлексия</h3>
+        <ul>
+          <li>Сегодня я узнал(а)…</li>
+          <li>Мне было трудно…</li>
+          <li>Я хочу потренировать…</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="problem" style="margin-top:22px">
+      <div class="problem-head">
+        <div class="problem-body">
+          <div class="ptype">домашнее задание</div>
+          <p>Задачи для самостоятельной работы:</p>
+          <ol>
+            <li>Сравните <span class="m">√26</span> и <span class="m">5,1</span></li>
+            <li>Между какими целыми числами заключено <span class="m">3√5</span>?</li>
+            <li>Найдите значение выражения <span class="m">(√6 − 2)(√6 + 2)</span></li>
+          </ol>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать ответы</summary>
+        <div class="answer-content">
+          <span class="final">1) √26 &lt; 5,1 &nbsp; 2) между 6 и 7 &nbsp; 3) 2</span>
+        </div>
+      </details>
+    </div>
+
+  </section>
+
+  <footer>Действительные числа и координатная прямая</footer>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg', uid=0;
+  function fmt(v,d){ return v.toFixed(d).replace('.',',').replace('-','\u2212'); }
+
+  function drawLine(el,o){
+    var W=1200,H=o.h||200,pad=70,y=o.y||100,fs=o.fs||28;
+    var sx=function(x){return pad+(x-o.min)/(o.max-o.min)*(W-2*pad);};
+    var id='ar'+(++uid);
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(o.aria||'Координатная прямая')+'">';
+    s+='<defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16233a"/></marker></defs>';
+    s+='<line class="ax" x1="20" y1="'+y+'" x2="'+(W-20)+'" y2="'+y+'" marker-end="url(#'+id+')"/>';
+    var n=Math.round((o.max-o.min)/o.minor);
+    for(var i=0;i<=n;i++){
+      var x=o.min+i*o.minor, px=sx(x);
+      var q=x/o.major, isMajor=Math.abs(q-Math.round(q))<1e-6;
+      if(o.major===o.minor) isMajor=true;
+      s+='<line class="tk'+(isMajor?'':' minor')+'" x1="'+px+'" y1="'+(y-(isMajor?16:10))+'" x2="'+px+'" y2="'+(y+(isMajor?16:10))+'"/>';
+      if(isMajor) s+='<text class="tl" style="font-size:'+fs+'px" x="'+px+'" y="'+(y+50)+'">'+fmt(x,o.dec||0)+'</text>';
+    }
+    (o.points||[]).forEach(function(p){
+      var px=sx(p.x), cls=p.cls||'rat';
+      s+='<circle class="dot '+cls+'" cx="'+px+'" cy="'+y+'" r="12"/>';
+      var ty=p.below?y+105:y-32;
+      s+='<text class="pl '+cls+'" x="'+px+'" y="'+ty+'">'+p.label+'</text>';
+    });
+    s+='</svg>';
+    el.innerHTML=s;
+  }
+
+  drawLine(document.getElementById('heroLine'),{
+    min:-3,max:4,major:1,minor:.5,h:240,
+    aria:'Координатная прямая с точками −√2, 1/2, √2 и π',
+    points:[
+      {x:-Math.SQRT2,label:'\u2212\u221A2',cls:'irr'},
+      {x:.5,label:'0,5',cls:'rat',below:true},
+      {x:Math.SQRT2,label:'\u221A2',cls:'irr'},
+      {x:Math.PI,label:'\u03C0',cls:'irr'}
+    ]
+  });
+
+  var items=[
+    {l:'\u22123',v:-3,t:'rat',n:'целое число, значит, рациональное: \u22123 = \u22123/1.'},
+    {l:'0,5',v:.5,t:'rat',n:'конечная десятичная дробь: 0,5 = 1/2.'},
+    {l:'0,(3)',v:1/3,t:'rat',n:'периодическая дробь: 0,(3) = 1/3.'},
+    {l:'2,5',v:2.5,t:'rat',n:'конечная десятичная дробь: 2,5 = 5/2.'},
+    {l:'\u221A2',v:Math.SQRT2,t:'irr',n:'\u221A2 \u2248 1,41421\u2026 \u2014 бесконечная непериодическая дробь.'},
+    {l:'\u03C0',v:Math.PI,t:'irr',n:'\u03C0 \u2248 3,14159\u2026 \u2014 бесконечная непериодическая дробь.'},
+    {l:'\u2212\u221A5',v:-Math.sqrt(5),t:'irr',n:'\u2212\u221A5 \u2248 \u22122,23606\u2026 \u2014 бесконечная непериодическая дробь.'}
+  ];
+  var active={1:true,4:true};
+  var chipsEl=document.getElementById('chips'), lineA=document.getElementById('lineA'), readA=document.getElementById('readA');
+  function renderA(last){
+    var pts=[];
+    items.forEach(function(it,i){ if(active[i]) pts.push({x:it.v,label:it.l,cls:it.t,idx:i}); });
+    pts.sort(function(a,b){return a.x-b.x;});
+    pts.forEach(function(p,k){p.below=(k%2===1);});
+    drawLine(lineA,{min:-4,max:4,major:1,minor:.5,h:210,points:pts,aria:'Отмеченные числа на координатной прямой'});
+    Array.prototype.forEach.call(chipsEl.children,function(b,i){b.setAttribute('aria-pressed',active[i]?'true':'false');});
+    if(last!==undefined && active[last]){
+      var it=items[last];
+      readA.textContent=it.l+' \u2014 '+(it.t==='rat'?'рациональное':'иррациональное')+': '+it.n;
+    } else if(last!==undefined){ readA.textContent='Точка снята с прямой.'; }
+  }
+  items.forEach(function(it,i){
+    var b=document.createElement('button');
+    b.className='chip '+it.t; b.textContent=it.l; b.setAttribute('aria-pressed','false');
+    b.type='button';
+    b.addEventListener('click',function(){ active[i]=!active[i]; renderA(i); });
+    chipsEl.appendChild(b);
+  });
+  renderA();
+
+  var levels=[[1,2,1],[1.4,1.5,2],[1.41,1.42,3],[1.414,1.415,4],[1.4142,1.4143,5]];
+  var zl=0, zLine=document.getElementById('lineZ'), zText=document.getElementById('zText');
+  var zin=document.getElementById('zin');
+  function renderZ(){
+    var L=levels[zl];
+    drawLine(zLine,{min:L[0],max:L[1],major:(L[1]-L[0])/10,minor:(L[1]-L[0])/10,dec:L[2],fs:L[2]>=4?22:26,h:200,
+      points:[{x:Math.SQRT2,label:'\u221A2',cls:'irr'}],aria:'Увеличенный участок прямой около корня из двух'});
+    zText.innerHTML=fmt(L[0],L[2]-(zl===0?0:0))+' &lt; \u221A2 &lt; '+fmt(L[1],L[2]);
+    zin.disabled=(zl===levels.length-1);
+  }
+  zin.addEventListener('click',function(){ if(zl<levels.length-1){zl++;renderZ();} });
+  document.getElementById('zreset').addEventListener('click',function(){zl=0;renderZ();});
+  renderZ();
+
+  var cmp=[
+    {l:'\u2212\u03C0',v:-Math.PI},{l:'\u22123,14',v:-3.14},{l:'\u2212\u221A20',v:-Math.sqrt(20)},{l:'\u22124,5',v:-4.5},
+    {l:'0,(3)',v:1/3},{l:'1/3',v:1/3},{l:'\u221A7',v:Math.sqrt(7)},{l:'2,6',v:2.6},
+    {l:'3,4',v:3.4},{l:'2\u221A3',v:2*Math.sqrt(3)},{l:'3\u221A2',v:3*Math.SQRT2},{l:'4',v:4},{l:'5\u221A2',v:5*Math.SQRT2},{l:'7',v:7}
+  ];
+  var selA=document.getElementById('selA'), selB=document.getElementById('selB');
+  cmp.forEach(function(c,i){
+    [selA,selB].forEach(function(s){var o=document.createElement('option');o.value=i;o.textContent=c.l;s.appendChild(o);});
+  });
+  selA.value=6; selB.value=7;
+  function renderC(){
+    var a=cmp[+selA.value], b=cmp[+selB.value];
+    var lo=Math.floor(Math.min(a.v,b.v))-1, hi=Math.ceil(Math.max(a.v,b.v))+1;
+    var eq=Math.abs(a.v-b.v)<1e-9;
+    var pts=eq?[{x:a.v,label:a.l+' = '+b.l,cls:'rat'}]:[{x:a.v,label:a.l,cls:'rat'},{x:b.v,label:b.l,cls:'irr',below:true}];
+    drawLine(document.getElementById('lineC'),{min:lo,max:hi,major:1,minor:(hi-lo<=8?.5:1),h:210,points:pts,aria:'Сравниваемые числа на прямой'});
+    var sign=eq?'=':(a.v<b.v?'<':'>');
+    document.getElementById('cText').textContent=a.l+' '+sign+' '+b.l;
+    document.getElementById('cApprox').textContent=a.l+' \u2248 '+fmt(a.v,3)+';   '+b.l+' \u2248 '+fmt(b.v,3)+(eq?'  \u2014 числа равны, это одна точка.':'  \u2014 '+(a.v<b.v?a.l:b.l)+' левее, значит меньше.');
+  }
+  selA.addEventListener('change',renderC); selB.addEventListener('change',renderC);
+  renderC();
+
+  drawLine(document.getElementById('lineT1'),{
+    min:2,max:5,major:1,minor:.5,h:170,
+    points:[{x:Math.sqrt(13),label:'A',cls:'irr'}],
+    aria:'Координатная прямая с отмеченной точкой A между 3 и 4'
+  });
+})();
+</script>
+</body>
+</html>
