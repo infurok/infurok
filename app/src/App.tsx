@@ -101,7 +101,16 @@ export function App({ catalog }: { catalog: Catalog }) {
         <SubjectBar
           subjects={catalog.subjects}
           subjectId={location.subjectId}
-          onSelect={(subjectId, mode) => commit((current) => ({ ...current, subjectId }), mode)}
+          onSelect={(subjectId, mode) =>
+            commit(
+              (current) => ({
+                ...current,
+                subjectId,
+                activeId: subjectId === current.subjectId ? current.activeId : null,
+              }),
+              mode,
+            )
+          }
         />
         {canInstall && (
           <button type="button" className="install" onClick={() => void install()}>
@@ -112,7 +121,16 @@ export function App({ catalog }: { catalog: Catalog }) {
       <GradeRail
         grades={catalog.grades}
         grade={location.grade}
-        onSelect={(grade, mode) => commit((current) => ({ ...current, grade }), mode)}
+        onSelect={(grade, mode) =>
+          commit(
+            (current) => ({
+              ...current,
+              grade,
+              activeId: grade === current.grade ? current.activeId : null,
+            }),
+            mode,
+          )
+        }
       />
       <main className="main" id="stage" tabIndex={-1}>
         <TabBar
