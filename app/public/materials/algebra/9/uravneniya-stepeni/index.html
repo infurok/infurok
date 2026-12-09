@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Уравнения третьей и четвёртой степени разложением на множители — алгебра, 9 класс</title>
+<title>Уравнения третьей и четвёртой степени</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
@@ -68,34 +68,14 @@
     border-bottom: 6px solid var(--amber);
   }
   .hero-inner { max-width: 1080px; margin: 0 auto; }
-  .eyebrow-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
-  .pill {
-    font-family: var(--font-mono);
-    font-size: 15px;
-    font-weight: 600;
-    padding: 7px 16px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.18);
-    color: #eaf0fb;
-  }
   .hero h1 {
     font-family: var(--font-head);
     font-weight: 700;
     font-size: clamp(32px, 4.2vw, 48px);
     line-height: 1.12;
-    margin: 0 0 18px;
+    margin: 0;
     max-width: 14ch;
   }
-  .hero p.lede { font-size: 21px; color: #cbd8ee; max-width: 62ch; margin: 0; }
-  .hero-meta {
-    display: flex; gap: 36px; flex-wrap: wrap;
-    margin-top: 34px; padding-top: 26px;
-    border-top: 1px solid rgba(255,255,255,0.16);
-  }
-  .hero-meta div { min-width: 140px; }
-  .hero-meta .num { font-family: var(--font-head); font-size: 26px; font-weight: 700; color: #fff; }
-  .hero-meta .lbl { font-size: 15px; color: #a9b9d6; margin-top: 2px; }
 
   section.block { padding-top: 64px; }
   .block-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 30px; }
@@ -125,16 +105,6 @@
   }
   .fgos-note.am { background: var(--amber-soft); border-left-color: var(--amber); }
   .fgos-note b { color: var(--ink); }
-
-  .plan { display: grid; gap: 10px; margin-top: 26px; }
-  .plan div {
-    display: grid; grid-template-columns: 90px 1fr; gap: 16px; align-items: center;
-    background: var(--paper); border: 1px solid var(--line);
-    border-radius: var(--radius-m); padding: 12px 20px;
-  }
-  .plan b { font-family: var(--font-mono); color: var(--amber); font-size: 18px; }
-  .plan .hl { background: var(--violet-soft); border-color: #cfc6e8; }
-  .plan .hl b { color: var(--violet); }
 
   .def-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .def-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
@@ -276,21 +246,6 @@
     color: var(--teal); background: var(--teal-soft); padding: 8px 16px; border-radius: var(--radius-s);
   }
 
-  .timer {
-    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
-    background: var(--violet); color: #fff; border-radius: var(--radius-l);
-    padding: 24px 32px; margin-bottom: 26px;
-  }
-  .timer .clock { font-family: var(--font-mono); font-weight: 600; font-size: 64px; line-height: 1; min-width: 190px; }
-  .timer .clock.end { color: #ffd9b8; }
-  .timer p { margin: 0; flex: 1; min-width: 220px; color: #e6e0f6; font-size: 17px; }
-  .timer button {
-    font-family: var(--font-head); font-size: 14px; font-weight: 700;
-    border: 0; border-radius: var(--radius-s); padding: 12px 20px; cursor: pointer;
-    background: #fff; color: var(--violet);
-  }
-  .timer button.ghost { background: rgba(255,255,255,0.15); color: #fff; }
-
   .cheat {
     background: linear-gradient(135deg, var(--violet-soft), #fff);
     border: 1px solid var(--line); border-radius: var(--radius-l); padding: 34px 36px;
@@ -310,9 +265,7 @@
     .goals-grid, .def-grid, .def-grid.cols-3, .cheat-grid { grid-template-columns: 1fr; }
     .example .step { grid-template-columns: 30px 1fr; }
     .example .step .res { grid-column: 2; white-space: normal; }
-    .plan div { grid-template-columns: 74px 1fr; }
     body { font-size: 17px; }
-    .timer .clock { font-size: 48px; }
   }
 </style>
 </head>
@@ -320,18 +273,7 @@
 
 <div class="hero">
   <div class="hero-inner">
-    <div class="eyebrow-row">
-      <span class="pill">9 класс · Алгебра</span>
-      <span class="pill">ФГОС · уравнения и неравенства</span>
-      <span class="pill">Подготовка к ОГЭ</span>
-    </div>
     <h1>Уравнения третьей и четвёртой степени</h1>
-    <p class="lede">Общей формулы, как для квадратных, здесь нет. Левую часть раскладываем на множители и приравниваем к нулю каждый из них — так решаются уравнения третьей и четвёртой степени.</p>
-    <div class="hero-meta">
-      <div><div class="num">45 мин</div><div class="lbl">длительность урока</div></div>
-      <div><div class="num">4</div><div class="lbl">задачи по теме урока</div></div>
-      <div><div class="num">10 мин</div><div class="lbl">повторение: 5 заданий прошлых тем</div></div>
-    </div>
   </div>
 </div>
 
@@ -341,7 +283,7 @@
     <div class="block-head">
       <span class="idx">0</span>
       <div>
-        <h2>Цели и ход урока</h2>
+        <h2>Цели</h2>
         <div class="sub">Что должно остаться в тетради у каждого ученика</div>
       </div>
     </div>
@@ -364,14 +306,6 @@
       </div>
     </div>
     <div class="fgos-note">Тема входит в содержательную линию «Уравнения и неравенства» ФГОС ООО. Разложение на множители нужно в заданиях ОГЭ, где уравнение степени выше второй сводится к линейным и квадратным.</div>
-    <div class="plan">
-      <div><b>3 мин</b><span>Организационный момент, цель урока</span></div>
-      <div><b>7 мин</b><span>Идея: произведение равно нулю. Три приёма разложения</span></div>
-      <div><b>14 мин</b><span>Алгоритм, разбор у доски, разные виды уравнений</span></div>
-      <div><b>8 мин</b><span>Закрепление: задачи по теме урока</span></div>
-      <div class="hl"><b>10 мин</b><span><strong>Пять заданий из предыдущих тем</strong> — биквадратные, линейные, числа, прикидка и оценка</span></div>
-      <div><b>3 мин</b><span>Итоги, рефлексия, домашнее задание</span></div>
-    </div>
   </section>
 
   <section class="block" id="methods">
@@ -558,13 +492,6 @@
       </div>
     </div>
 
-    <div class="timer">
-      <div class="clock" id="clock">10:00</div>
-      <p>Работаем самостоятельно в тетради. После сигнала сверяем решения. Это темы прошлых уроков, не сегодняшнее разложение.</p>
-      <button type="button" id="go">Старт</button>
-      <button type="button" class="ghost" id="rst">Сброс</button>
-    </div>
-
     <div class="problem rev">
       <div class="problem-head">
         <div class="problem-num">1</div>
@@ -676,7 +603,7 @@
     <div class="fgos-note" style="margin-top:26px"><b>Домашнее задание.</b> Решите уравнения x³ − 25x = 0, x³ − 5x² − 4x + 20 = 0, x³ − 1 = 0 и x⁴ + x³ − x² − x = 0. В уравнении x³ − 1 = 0 проверьте дискриминант квадратного множителя.</div>
   </section>
 
-  <footer>Алгебра · 9 класс · Уравнения третьей и четвёртой степени разложением на множители</footer>
+  <footer>Уравнения третьей и четвёртой степени разложением на множители</footer>
 </div>
 
 <script>
@@ -828,31 +755,6 @@
     });
   }
   showEq(1);
-
-  var total = 600, left = total, timer = null;
-  var clock = document.getElementById("clock");
-  var go = document.getElementById("go");
-  function showClock() {
-    var m = Math.floor(left / 60), s = left % 60;
-    clock.textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
-    clock.className = "clock" + (left === 0 ? " end" : "");
-  }
-  function stop() { clearInterval(timer); timer = null; go.textContent = "Старт"; }
-  go.addEventListener("click", function () {
-    if (timer) { stop(); return; }
-    if (left === 0) left = total;
-    go.textContent = "Пауза";
-    timer = setInterval(function () {
-      left--;
-      showClock();
-      if (left <= 0) { left = 0; showClock(); stop(); }
-    }, 1000);
-  });
-  document.getElementById("rst").addEventListener("click", function () {
-    stop();
-    left = total;
-    showClock();
-  });
 })();
 </script>
 </body>
