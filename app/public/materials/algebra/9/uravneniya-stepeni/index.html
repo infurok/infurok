@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Уравнения третьей и четвёртой степени разложением на множители — алгебра, 9 класс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdfdfb;
+    --paper: #ffffff;
+    --grid-line: #e7ecef;
+    --ink: #16233a;
+    --ink-soft: #3f4f66;
+    --ink-faint: #7c8aa0;
+    --navy: #1e3a5f;
+    --navy-deep: #142a45;
+    --amber: #e2711d;
+    --amber-soft: #fdeee0;
+    --teal: #0f766e;
+    --teal-soft: #e3f4f1;
+    --violet: #5b4b8a;
+    --violet-soft: #ece8f6;
+    --line: #dfe4ea;
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 22px;
+    --font-head: "Unbounded", "Segoe UI", sans-serif;
+    --font-body: "Inter", "Segoe UI", sans-serif;
+    --font-mono: "Fira Code", ui-monospace, monospace;
+  }
+  :root:not([data-theme="light"]) { }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #fdfdfb; --paper: #ffffff; --ink: #16233a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 19px;
+    line-height: 1.55;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  img, svg { max-width: 100%; }
+  button { font: inherit; }
+  button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px 100px; }
+  .m { font-family: var(--font-mono); font-weight: 600; }
+
+  .hero {
+    background: var(--navy);
+    background-image:
+      radial-gradient(circle at 85% 15%, rgba(255,255,255,0.07), transparent 55%),
+      radial-gradient(circle at 10% 90%, rgba(255,255,255,0.05), transparent 45%);
+    color: #fff;
+    padding: 56px 28px 64px;
+    border-bottom: 6px solid var(--amber);
+  }
+  .hero-inner { max-width: 1080px; margin: 0 auto; }
+  .eyebrow-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #eaf0fb;
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(32px, 4.2vw, 48px);
+    line-height: 1.12;
+    margin: 0 0 18px;
+    max-width: 14ch;
+  }
+  .hero p.lede { font-size: 21px; color: #cbd8ee; max-width: 62ch; margin: 0; }
+  .hero-meta {
+    display: flex; gap: 36px; flex-wrap: wrap;
+    margin-top: 34px; padding-top: 26px;
+    border-top: 1px solid rgba(255,255,255,0.16);
+  }
+  .hero-meta div { min-width: 140px; }
+  .hero-meta .num { font-family: var(--font-head); font-size: 26px; font-weight: 700; color: #fff; }
+  .hero-meta .lbl { font-size: 15px; color: #a9b9d6; margin-top: 2px; }
+
+  section.block { padding-top: 64px; }
+  .block-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 30px; }
+  .block-head .idx {
+    font-family: var(--font-head); font-size: 46px; font-weight: 800;
+    color: var(--amber); line-height: 1;
+  }
+  .block-head h2 {
+    font-family: var(--font-head); font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700; margin: 0; color: var(--navy-deep);
+  }
+  .block-head .sub { color: var(--ink-faint); font-size: 17px; margin-top: 4px; }
+
+  .goals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .goal-card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-m); padding: 26px 28px;
+  }
+  .goal-card h3 { font-family: var(--font-head); font-size: 18px; margin: 0 0 12px; color: var(--teal); }
+  .goal-card ul { margin: 0; padding-left: 20px; }
+  .goal-card li { margin-bottom: 8px; }
+  .goal-card li:last-child { margin-bottom: 0; }
+  .fgos-note {
+    margin-top: 18px; font-size: 16px; color: var(--ink-soft);
+    background: var(--teal-soft); border-left: 4px solid var(--teal);
+    padding: 14px 20px; border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  }
+  .fgos-note.am { background: var(--amber-soft); border-left-color: var(--amber); }
+  .fgos-note b { color: var(--ink); }
+
+  .plan { display: grid; gap: 10px; margin-top: 26px; }
+  .plan div {
+    display: grid; grid-template-columns: 90px 1fr; gap: 16px; align-items: center;
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-m); padding: 12px 20px;
+  }
+  .plan b { font-family: var(--font-mono); color: var(--amber); font-size: 18px; }
+  .plan .hl { background: var(--violet-soft); border-color: #cfc6e8; }
+  .plan .hl b { color: var(--violet); }
+
+  .def-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .def-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .def-card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-m); padding: 24px 26px;
+  }
+  .def-card .term {
+    font-family: var(--font-head); font-size: 20px; font-weight: 700;
+    color: var(--navy); margin-bottom: 10px;
+  }
+  .def-card p { margin: 0 0 12px; color: var(--ink-soft); }
+  .def-card p:last-child { margin-bottom: 0; }
+  .formula {
+    display: inline-block; font-family: var(--font-mono); font-size: 17px; font-weight: 600;
+    background: var(--amber-soft); color: #8a4409;
+    padding: 10px 16px; border-radius: var(--radius-s); margin: 4px 0;
+  }
+  .def-grid.cols-3 .formula { display: block; font-size: 15px; line-height: 1.45; }
+
+  .alg { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
+  .alg li {
+    counter-increment: s;
+    display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: center;
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-m); padding: 16px 22px;
+  }
+  .alg li::before {
+    content: counter(s); width: 40px; height: 40px; border-radius: 50%;
+    background: var(--teal-soft); color: var(--teal);
+    font-family: var(--font-head); font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .alg b { color: var(--navy); }
+
+  .example {
+    background: var(--navy-deep); color: #eef2fa;
+    border-radius: var(--radius-l); padding: 32px 34px; margin: 32px 0 8px;
+  }
+  .example .tag {
+    font-family: var(--font-mono); font-size: 14px; color: #9db3d9;
+    text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px;
+  }
+  .example h4 { font-family: var(--font-head); font-size: 20px; margin: 0 0 16px; color: #fff; }
+  .data-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .data-chip {
+    font-family: var(--font-mono); font-size: 19px; font-weight: 600;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: var(--radius-s); padding: 8px 16px;
+  }
+  .example .steps { display: grid; gap: 12px; }
+  .example .step {
+    display: grid; grid-template-columns: 30px 1fr auto; gap: 14px; align-items: center;
+    padding: 12px 16px; background: rgba(255,255,255,0.05); border-radius: var(--radius-s);
+  }
+  .example .step .n { font-family: var(--font-head); color: var(--amber); font-weight: 700; }
+  .example .step .res { font-family: var(--font-mono); font-weight: 700; color: #fff; white-space: nowrap; }
+
+  .widget {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-l); padding: 26px 28px 28px; margin-top: 28px;
+  }
+  .widget h3 { font-family: var(--font-head); font-size: 20px; margin: 0 0 6px; color: var(--navy-deep); }
+  .widget .hint { color: var(--ink-faint); margin: 0 0 16px; font-size: 16px; }
+  .choice-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .choice {
+    font-family: var(--font-head); font-size: 15px; font-weight: 700;
+    border: 1px solid var(--line); background: #f7f9fc; color: var(--navy);
+    border-radius: 999px; padding: 10px 18px; cursor: pointer;
+  }
+  .choice.eq { font-family: var(--font-mono); font-weight: 600; font-size: 16px; }
+  .choice[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .stage {
+    background: #f7f9fc; border: 1px solid var(--line); border-radius: var(--radius-m);
+    padding: 8px 12px 4px;
+  }
+  .stage svg { display: block; width: 100%; height: auto; }
+  .wread { margin: 14px 0 0; color: var(--ink-soft); }
+
+  .chain { display: grid; gap: 12px; }
+  .chain-step {
+    display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start;
+    background: #f7f9fc; border-radius: var(--radius-m); padding: 14px 16px;
+  }
+  .chain-step .n {
+    font-family: var(--font-head); font-weight: 700; color: var(--amber); font-size: 20px; line-height: 1.2;
+  }
+  .chain-step .lbl {
+    font-family: var(--font-head); font-size: 14px; color: var(--navy); margin-bottom: 4px;
+  }
+  .chain-step p { margin: 0; color: var(--ink-soft); }
+  .chain-step p + p { margin-top: 6px; }
+  .root-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+  .xchip {
+    font-family: var(--font-mono); font-weight: 700; font-size: 18px;
+    background: var(--teal-soft); color: var(--teal);
+    border-radius: var(--radius-s); padding: 8px 14px;
+  }
+  .count {
+    font-family: var(--font-head); font-size: 14px; color: var(--violet);
+    background: var(--violet-soft); border-radius: 999px; padding: 6px 12px;
+  }
+
+  .problem {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-l); margin-bottom: 22px; overflow: hidden;
+  }
+  .problem-head { display: flex; gap: 18px; align-items: flex-start; padding: 26px 28px; }
+  .problem-num {
+    flex: none; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--teal-soft); color: var(--teal);
+    font-family: var(--font-head); font-weight: 700; font-size: 19px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .problem.rev .problem-num { background: var(--violet-soft); color: var(--violet); }
+  .problem-body { flex: 1; }
+  .problem-body .ptype {
+    font-family: var(--font-mono); font-size: 13px; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--amber); margin-bottom: 6px;
+  }
+  .problem-body p { margin: 0; font-size: 19px; }
+  details.answer { border-top: 1px solid var(--line); }
+  details.answer > summary {
+    list-style: none; cursor: pointer; padding: 16px 28px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-head); font-weight: 700; font-size: 15px;
+    color: var(--navy); background: #f7f9fc; user-select: none;
+  }
+  details.answer > summary::-webkit-details-marker { display: none; }
+  details.answer > summary::before {
+    content: "▸"; color: var(--amber); transition: transform 0.15s ease; font-size: 14px;
+  }
+  details.answer[open] > summary::before { transform: rotate(90deg); }
+  details.answer[open] > summary { border-bottom: 1px solid var(--line); }
+  .answer-content { padding: 22px 28px 26px; color: var(--ink-soft); background: #fbfcfe; }
+  .answer-content .solve-line { margin-bottom: 10px; }
+  .answer-content .final {
+    display: inline-block; margin-top: 6px; font-family: var(--font-mono); font-weight: 700;
+    color: var(--teal); background: var(--teal-soft); padding: 8px 16px; border-radius: var(--radius-s);
+  }
+
+  .timer {
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    background: var(--violet); color: #fff; border-radius: var(--radius-l);
+    padding: 24px 32px; margin-bottom: 26px;
+  }
+  .timer .clock { font-family: var(--font-mono); font-weight: 600; font-size: 64px; line-height: 1; min-width: 190px; }
+  .timer .clock.end { color: #ffd9b8; }
+  .timer p { margin: 0; flex: 1; min-width: 220px; color: #e6e0f6; font-size: 17px; }
+  .timer button {
+    font-family: var(--font-head); font-size: 14px; font-weight: 700;
+    border: 0; border-radius: var(--radius-s); padding: 12px 20px; cursor: pointer;
+    background: #fff; color: var(--violet);
+  }
+  .timer button.ghost { background: rgba(255,255,255,0.15); color: #fff; }
+
+  .cheat {
+    background: linear-gradient(135deg, var(--violet-soft), #fff);
+    border: 1px solid var(--line); border-radius: var(--radius-l); padding: 34px 36px;
+  }
+  .cheat h2 { font-family: var(--font-head); font-size: 26px; margin: 0 0 22px; color: var(--violet); }
+  .cheat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 40px; }
+  .cheat-item {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 18px;
+  }
+  .cheat-item .k { color: var(--ink-soft); }
+  .cheat-item .v { font-family: var(--font-mono); font-weight: 700; color: var(--navy-deep); text-align: right; }
+
+  footer { text-align: center; color: var(--ink-faint); font-size: 15px; margin-top: 70px; }
+
+  @media (max-width: 760px) {
+    .goals-grid, .def-grid, .def-grid.cols-3, .cheat-grid { grid-template-columns: 1fr; }
+    .example .step { grid-template-columns: 30px 1fr; }
+    .example .step .res { grid-column: 2; white-space: normal; }
+    .plan div { grid-template-columns: 74px 1fr; }
+    body { font-size: 17px; }
+    .timer .clock { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow-row">
+      <span class="pill">9 класс · Алгебра</span>
+      <span class="pill">ФГОС · уравнения и неравенства</span>
+      <span class="pill">Подготовка к ОГЭ</span>
+    </div>
+    <h1>Уравнения третьей и четвёртой степени</h1>
+    <p class="lede">Общей формулы, как для квадратных, здесь нет. Левую часть раскладываем на множители и приравниваем к нулю каждый из них — так решаются уравнения третьей и четвёртой степени.</p>
+    <div class="hero-meta">
+      <div><div class="num">45 мин</div><div class="lbl">длительность урока</div></div>
+      <div><div class="num">4</div><div class="lbl">задачи по теме урока</div></div>
+      <div><div class="num">10 мин</div><div class="lbl">повторение: 5 заданий прошлых тем</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="block" id="goals">
+    <div class="block-head">
+      <span class="idx">0</span>
+      <div>
+        <h2>Цели и ход урока</h2>
+        <div class="sub">Что должно остаться в тетради у каждого ученика</div>
+      </div>
+    </div>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <h3>Знать</h3>
+        <ul>
+          <li>Если произведение равно нулю, то хотя бы один множитель равен нулю</li>
+          <li>Формулы суммы и разности кубов</li>
+          <li>Приёмы: общий множитель и группировка</li>
+        </ul>
+      </div>
+      <div class="goal-card">
+        <h3>Уметь</h3>
+        <ul>
+          <li>Раскладывать на множители многочлены третьей и четвёртой степени</li>
+          <li>Решать уравнение, приравнивая каждый множитель к нулю</li>
+          <li>Отбрасывать квадратный множитель с отрицательным дискриминантом</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fgos-note">Тема входит в содержательную линию «Уравнения и неравенства» ФГОС ООО. Разложение на множители нужно в заданиях ОГЭ, где уравнение степени выше второй сводится к линейным и квадратным.</div>
+    <div class="plan">
+      <div><b>3 мин</b><span>Организационный момент, цель урока</span></div>
+      <div><b>7 мин</b><span>Идея: произведение равно нулю. Три приёма разложения</span></div>
+      <div><b>14 мин</b><span>Алгоритм, разбор у доски, разные виды уравнений</span></div>
+      <div><b>8 мин</b><span>Закрепление: задачи по теме урока</span></div>
+      <div class="hl"><b>10 мин</b><span><strong>Пять заданий из предыдущих тем</strong> — биквадратные, линейные, числа, прикидка и оценка</span></div>
+      <div><b>3 мин</b><span>Итоги, рефлексия, домашнее задание</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="methods">
+    <div class="block-head">
+      <span class="idx">1</span>
+      <div>
+        <h2>Как разложить на множители</h2>
+        <div class="sub">Три приёма, которых хватает для уравнений этого урока</div>
+      </div>
+    </div>
+
+    <div class="def-grid cols-3">
+      <div class="def-card">
+        <div class="term">Общий множитель</div>
+        <p>Вынести за скобку то, что есть в каждом слагаемом. Если множитель — x, не потеряйте корень 0.</p>
+        <div class="formula">x³ − 9x = x(x² − 9)</div>
+      </div>
+      <div class="def-card">
+        <div class="term">Группировка</div>
+        <p>Разбить на пары и вынести множитель в каждой так, чтобы скобки совпали.</p>
+        <div class="formula">x²(x − 3) − 1(x − 3)</div>
+      </div>
+      <div class="def-card">
+        <div class="term">Сумма и разность кубов</div>
+        <p>Знак в середине второй скобки противоположен знаку между кубами.</p>
+        <div class="formula">a³ − b³ = (a − b)(a² + ab + b²)</div>
+        <div class="formula">a³ + b³ = (a + b)(a² − ab + b²)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="roots">
+    <div class="block-head">
+      <span class="idx">2</span>
+      <div>
+        <h2>От множителей к корням</h2>
+        <div class="sub">Разложили левую часть — дальше каждое уравнение проще исходного</div>
+      </div>
+    </div>
+
+    <div class="widget">
+      <h3>Произведение равно нулю</h3>
+      <p class="hint">Уравнение уже разложено: (x + 2)(x − 1)(x − 4) = 0. Нажмите на скобку — на прямой появится её корень. Корень есть у каждой скобки, которая равна нулю.</p>
+      <div class="choice-row" id="factorBtns" role="group" aria-label="Множители уравнения"></div>
+      <div class="stage">
+        <svg id="nline" viewBox="0 0 640 150" role="img" aria-label="Корни на координатной прямой">
+          <line id="nAxis" stroke="#16233a" stroke-width="2.5"></line>
+          <polygon id="nArrow" fill="#16233a"></polygon>
+          <g id="nTicks" fill="#7c8aa0" font-family="Fira Code, monospace" font-size="15" text-anchor="middle"></g>
+          <g id="nDots"></g>
+        </svg>
+      </div>
+      <p class="wread" id="nRead" aria-live="polite"></p>
+    </div>
+
+    <h3 style="font-family:var(--font-head);font-size:22px;color:var(--navy-deep);margin:36px 0 16px">Как решать</h3>
+    <ol class="alg">
+      <li><span><b>Перенести</b> все слагаемые в одну часть. Справа должен остаться нуль.</span></li>
+      <li><span><b>Разложить</b> левую часть на множители: общий множитель, группировка или формула кубов.</span></li>
+      <li><span><b>Приравнять к нулю</b> каждый множитель. Получатся линейные или квадратные уравнения.</span></li>
+      <li><span><b>Решить</b> их. У квадратного множителя сначала найти дискриминант: если D &lt; 0, этот множитель корней не даёт.</span></li>
+      <li><span><b>Записать все корни</b> по одному разу и проверить подстановкой в исходное уравнение.</span></li>
+    </ol>
+
+    <div class="example">
+      <div class="tag">Разбор у доски</div>
+      <h4>Решите уравнение x³ + 2x² − 4x − 8 = 0</h4>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><span>Группируем: первые два слагаемых и последние два</span><span class="res">x²(x + 2) − 4(x + 2)</span></div>
+        <div class="step"><span class="n">2</span><span>Выносим общую скобку (x + 2)</span><span class="res">(x² − 4)(x + 2) = 0</span></div>
+        <div class="step"><span class="n">3</span><span>Разность квадратов: x² − 4 = (x − 2)(x + 2)</span><span class="res">(x − 2)(x + 2)² = 0</span></div>
+        <div class="step"><span class="n">4</span><span>x − 2 = 0 или x + 2 = 0</span><span class="res">x = 2 или x = −2</span></div>
+        <div class="step"><span class="n">5</span><span>Скобка (x + 2) дала один и тот же корень дважды — в ответ пишем его один раз. Проверка x = 2: 8 + 8 − 8 − 8 = 0</span><span class="res">верно</span></div>
+      </div>
+      <div class="data-row">
+        <span class="data-chip">−2</span>
+        <span class="data-chip">2</span>
+      </div>
+    </div>
+
+    <div class="fgos-note am">Три частые ошибки: потерять множитель x и вместе с ним корень 0; забыть приравнять к нулю какую-нибудь скобку; искать действительные корни у квадратного множителя с D &lt; 0.</div>
+
+    <div class="widget">
+      <h3>Какой приём сработает</h3>
+      <p class="hint">Выберите уравнение. Видно, чем раскладываем и какие множители дают корни, а какой отбрасываем.</p>
+      <div class="choice-row" id="eqCases" role="group" aria-label="Уравнения для разложения"></div>
+      <div class="chain" id="chain" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="block" id="problems">
+    <div class="block-head">
+      <span class="idx">3</span>
+      <div>
+        <h2>Задачи по теме</h2>
+        <div class="sub">Сначала решаем в тетради, затем открываем решение</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">1</div>
+        <div class="problem-body">
+          <div class="ptype">общий множитель · третья степень</div>
+          <p>Решите уравнение <span class="m">x³ − 16x = 0</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Выносим x: x(x² − 16) = 0.</div>
+          <div class="solve-line">Разность квадратов: x(x − 4)(x + 4) = 0.</div>
+          <div class="solve-line">x = 0, x − 4 = 0 или x + 4 = 0.</div>
+          <span class="final">Ответ: −4; 0; 4</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">2</div>
+        <div class="problem-body">
+          <div class="ptype">группировка · третья степень</div>
+          <p>Решите уравнение <span class="m">x³ − 3x² − x + 3 = 0</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Группируем: x²(x − 3) − 1(x − 3) = 0. Вторая пара: −x + 3 = −(x − 3).</div>
+          <div class="solve-line">(x² − 1)(x − 3) = 0, то есть (x − 1)(x + 1)(x − 3) = 0.</div>
+          <div class="solve-line">x = 1, x = −1 или x = 3.</div>
+          <span class="final">Ответ: −1; 1; 3</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">3</div>
+        <div class="problem-body">
+          <div class="ptype">сумма кубов</div>
+          <p>Решите уравнение <span class="m">x³ + 27 = 0</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">27 = 3³, поэтому x³ + 3³ = (x + 3)(x² − 3x + 9) = 0.</div>
+          <div class="solve-line">x + 3 = 0 даёт x = −3.</div>
+          <div class="solve-line">У квадратного множителя D = 9 − 36 = −27 &lt; 0, действительных корней нет.</div>
+          <span class="final">Ответ: −3</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">4</div>
+        <div class="problem-body">
+          <div class="ptype">четвёртая степень · множитель и группировка</div>
+          <p>Решите уравнение <span class="m">x⁴ + 4x³ − x² − 4x = 0</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Выносим x: x(x³ + 4x² − x − 4) = 0.</div>
+          <div class="solve-line">В скобке группируем: x²(x + 4) − 1(x + 4) = (x² − 1)(x + 4).</div>
+          <div class="solve-line">x(x − 1)(x + 1)(x + 4) = 0.</div>
+          <div class="solve-line">x = 0, x = 1, x = −1 или x = −4.</div>
+          <span class="final">Ответ: −4; −1; 0; 1</span>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="review">
+    <div class="block-head">
+      <span class="idx" style="color:var(--violet)">4</span>
+      <div>
+        <h2>Пять заданий из предыдущих тем</h2>
+        <div class="sub">Биквадратные уравнения, линейные уравнения, числа, прикидка и оценка</div>
+      </div>
+    </div>
+
+    <div class="timer">
+      <div class="clock" id="clock">10:00</div>
+      <p>Работаем самостоятельно в тетради. После сигнала сверяем решения. Это темы прошлых уроков, не сегодняшнее разложение.</p>
+      <button type="button" id="go">Старт</button>
+      <button type="button" class="ghost" id="rst">Сброс</button>
+    </div>
+
+    <div class="problem rev">
+      <div class="problem-head">
+        <div class="problem-num">1</div>
+        <div class="problem-body">
+          <div class="ptype">биквадратное уравнение</div>
+          <p>Решите уравнение <span class="m">x⁴ − 7x² + 12 = 0</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Замена t = x², t ≥ 0: t² − 7t + 12 = 0.</div>
+          <div class="solve-line">(t − 3)(t − 4) = 0, то есть t = 3 и t = 4. Оба значения положительны.</div>
+          <div class="solve-line">Из t = 4 получаем x = 2 и x = −2. Из t = 3 получаем x = √3 и x = −√3.</div>
+          <span class="final">Ответ: −2; −√3; √3; 2</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem rev">
+      <div class="problem-head">
+        <div class="problem-num">2</div>
+        <div class="problem-body">
+          <div class="ptype">линейное уравнение</div>
+          <p>Решите уравнение <span class="m">3(2x − 1) = 4x + 7</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Раскрываем скобки: 6x − 3 = 4x + 7.</div>
+          <div class="solve-line">Переносим: 6x − 4x = 7 + 3, то есть 2x = 10 и x = 5.</div>
+          <div class="solve-line">Проверка: левая часть 3 · (10 − 1) = 27, правая часть 20 + 7 = 27.</div>
+          <span class="final">Ответ: 5</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem rev">
+      <div class="problem-head">
+        <div class="problem-num">3</div>
+        <div class="problem-body">
+          <div class="ptype">рациональные и иррациональные числа</div>
+          <p>Какое из чисел рациональное: <span class="m">√8</span>; <span class="m">π</span>; <span class="m">√(16/25)</span>; <span class="m">√3</span>?</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">√8 = 2√2 и √3 иррациональны: под корнем не точный квадрат. π — бесконечная непериодическая дробь, тоже иррациональное.</div>
+          <div class="solve-line">√(16/25) = 4/5 — обыкновенная дробь, значит число рациональное.</div>
+          <span class="final">Ответ: √(16/25)</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem rev">
+      <div class="problem-head">
+        <div class="problem-num">4</div>
+        <div class="problem-body">
+          <div class="ptype">прикидка результата</div>
+          <p>Ученик записал <span class="m">6,8 · 4,9 = 333,2</span>. Сделайте прикидку и решите, правдоподобен ли ответ.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Округляем: 6,8 ≈ 7, 4,9 ≈ 5. Прикидка: 7 · 5 = 35.</div>
+          <div class="solve-line">Результат должен быть около 35, а не около 300. В ответе 333,2 сдвинута запятая.</div>
+          <div class="solve-line">Точное значение: 6,8 · 5 − 6,8 · 0,1 = 34 − 0,68 = 33,32.</div>
+          <span class="final">Ответ: неправдоподобен; верно 33,32</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem rev">
+      <div class="problem-head">
+        <div class="problem-num">5</div>
+        <div class="problem-body">
+          <div class="ptype">оценка произведения</div>
+          <p>Известно, что <span class="m">2,3 &lt; x &lt; 2,4</span> и <span class="m">1,1 &lt; y &lt; 1,2</span>. Оцените произведение xy.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Оба множителя положительные, поэтому границы произведения — произведения границ.</div>
+          <div class="solve-line">Нижняя: 2,3 · 1,1 = 2,53. Верхняя: 2,4 · 1,2 = 2,88.</div>
+          <span class="final">Ответ: 2,53 &lt; xy &lt; 2,88</span>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="cheat">
+    <div class="cheat">
+      <h2>Опорный конспект урока</h2>
+      <div class="cheat-grid">
+        <div class="cheat-item"><span class="k">Произведение равно 0</span><span class="v">один множитель = 0</span></div>
+        <div class="cheat-item"><span class="k">Общий множитель</span><span class="v">вынести за скобку</span></div>
+        <div class="cheat-item"><span class="k">Группировка</span><span class="v">пары с общей скобкой</span></div>
+        <div class="cheat-item"><span class="k">a³ − b³</span><span class="v">(a − b)(a² + ab + b²)</span></div>
+        <div class="cheat-item"><span class="k">a³ + b³</span><span class="v">(a + b)(a² − ab + b²)</span></div>
+        <div class="cheat-item"><span class="k">Квадратный множитель</span><span class="v">через дискриминант</span></div>
+        <div class="cheat-item"><span class="k">D &lt; 0 у множителя</span><span class="v">корней не даёт</span></div>
+        <div class="cheat-item"><span class="k">Повторный корень</span><span class="v">в ответ один раз</span></div>
+      </div>
+    </div>
+    <div class="fgos-note" style="margin-top:26px"><b>Домашнее задание.</b> Решите уравнения x³ − 25x = 0, x³ − 5x² − 4x + 20 = 0, x³ − 1 = 0 и x⁴ + x³ − x² − x = 0. В уравнении x³ − 1 = 0 проверьте дискриминант квадратного множителя.</div>
+  </section>
+
+  <footer>Алгебра · 9 класс · Уравнения третьей и четвёртой степени разложением на множители</footer>
+</div>
+
+<script>
+(function () {
+  var xMin = -3, xMax = 5;
+  function X(v) { return 36 + (v - xMin) / (xMax - xMin) * 560; }
+  var yAxis = 78;
+  var axis = document.getElementById("nAxis");
+  var arrow = document.getElementById("nArrow");
+  var ticks = document.getElementById("nTicks");
+  var dots = document.getElementById("nDots");
+  var nRead = document.getElementById("nRead");
+  var nSvg = document.getElementById("nline");
+  axis.setAttribute("x1", X(xMin));
+  axis.setAttribute("y1", yAxis);
+  axis.setAttribute("x2", X(xMax) + 18);
+  axis.setAttribute("y2", yAxis);
+  var ax = X(xMax) + 18;
+  arrow.setAttribute("points", ax + "," + yAxis + " " + (ax - 12) + "," + (yAxis - 6) + " " + (ax - 12) + "," + (yAxis + 6));
+  var tickHtml = "";
+  for (var n = xMin; n <= xMax; n++) {
+    var tx = X(n);
+    tickHtml += '<line x1="' + tx + '" y1="' + (yAxis - 6) + '" x2="' + tx + '" y2="' + (yAxis + 6) + '" stroke="#7c8aa0" stroke-width="2"/>';
+    tickHtml += '<text x="' + tx + '" y="' + (yAxis + 28) + '">' + n + "</text>";
+  }
+  ticks.innerHTML = tickHtml;
+
+  var factors = [
+    { label: "x + 2 = 0", root: -2, line: "x + 2 = 0 даёт x = −2" },
+    { label: "x − 1 = 0", root: 1, line: "x − 1 = 0 даёт x = 1" },
+    { label: "x − 4 = 0", root: 4, line: "x − 4 = 0 даёт x = 4" }
+  ];
+  var on = [false, true, false];
+  var fRow = document.getElementById("factorBtns");
+  factors.forEach(function (f, i) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice eq";
+    btn.textContent = f.label;
+    btn.addEventListener("click", function () {
+      on[i] = !on[i];
+      drawFactors();
+    });
+    fRow.appendChild(btn);
+  });
+  var allBtn = document.createElement("button");
+  allBtn.type = "button";
+  allBtn.className = "choice";
+  allBtn.textContent = "Все корни";
+  allBtn.addEventListener("click", function () {
+    on = [true, true, true];
+    drawFactors();
+  });
+  fRow.appendChild(allBtn);
+
+  function drawFactors() {
+    var marks = "";
+    var lines = [];
+    var roots = [];
+    factors.forEach(function (f, i) {
+      if (!on[i]) return;
+      marks += '<circle cx="' + X(f.root).toFixed(1) + '" cy="' + yAxis + '" r="8" fill="#e2711d" stroke="#ffffff" stroke-width="3"/>';
+      lines.push(f.line);
+      roots.push(f.root);
+    });
+    dots.innerHTML = marks;
+    fRow.querySelectorAll(".choice.eq").forEach(function (b, i) {
+      b.setAttribute("aria-pressed", on[i] ? "true" : "false");
+    });
+    if (!lines.length) {
+      nRead.textContent = "Ни одна скобка не выбрана. Нажмите на множитель.";
+      nSvg.setAttribute("aria-label", "Координатная прямая без отмеченных корней");
+      return;
+    }
+    roots.sort(function (a, b) { return a - b; });
+    nRead.textContent = lines.join(". ") + ". Отмечены корни: " + roots.join("; ") + ".";
+    nSvg.setAttribute("aria-label", "На прямой отмечены корни " + roots.join(", "));
+  }
+  drawFactors();
+
+  var eqs = [
+    {
+      eq: "x³ − 9x = 0",
+      method: "Общий множитель",
+      steps: [
+        "Выносим x: x(x² − 9) = 0",
+        "Разность квадратов: x(x − 3)(x + 3) = 0"
+      ],
+      roots: ["−3", "0", "3"],
+      count: "три корня"
+    },
+    {
+      eq: "x³ − 3x² − x + 3 = 0",
+      method: "Группировка",
+      steps: [
+        "x²(x − 3) − 1(x − 3) = 0",
+        "(x² − 1)(x − 3) = (x − 1)(x + 1)(x − 3) = 0"
+      ],
+      roots: ["−1", "1", "3"],
+      count: "три корня"
+    },
+    {
+      eq: "x³ + 8 = 0",
+      method: "Сумма кубов",
+      steps: [
+        "x³ + 2³ = (x + 2)(x² − 2x + 4) = 0",
+        "x + 2 = 0 даёт x = −2",
+        "D = 4 − 16 = −12 < 0 — квадратный множитель корней не даёт"
+      ],
+      roots: ["−2"],
+      count: "один корень"
+    },
+    {
+      eq: "x⁴ − 8x = 0",
+      method: "Множитель и разность кубов",
+      steps: [
+        "Выносим x: x(x³ − 8) = 0",
+        "x³ − 2³ = (x − 2)(x² + 2x + 4)",
+        "x = 0 или x = 2. D = 4 − 16 = −12 < 0 — третий множитель отбрасываем"
+      ],
+      roots: ["0", "2"],
+      count: "два корня"
+    }
+  ];
+
+  var eqRow = document.getElementById("eqCases");
+  var chain = document.getElementById("chain");
+  eqs.forEach(function (item, i) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice eq";
+    btn.textContent = item.eq;
+    btn.addEventListener("click", function () { showEq(i); });
+    eqRow.appendChild(btn);
+  });
+
+  function showEq(i) {
+    var item = eqs[i];
+    var steps = item.steps.map(function (s, k) {
+      return '<div class="chain-step"><span class="n">' + (k + 2) + '</span><div><p class="m">' + s + "</p></div></div>";
+    }).join("");
+    var roots = item.roots.map(function (r) { return '<span class="xchip">' + r + "</span>"; }).join("");
+    chain.innerHTML =
+      '<div class="chain-step"><span class="n">1</span><div><div class="lbl">' + item.method + '</div><p class="m">' + item.eq + "</p></div></div>" +
+      steps +
+      '<div class="chain-step"><span class="n">' + (item.steps.length + 2) + '</span><div><div class="lbl">Корни</div><div class="root-row">' + roots + '<span class="count">' + item.count + "</span></div></div></div>";
+    eqRow.querySelectorAll(".choice").forEach(function (b, j) {
+      b.setAttribute("aria-pressed", j === i ? "true" : "false");
+    });
+  }
+  showEq(1);
+
+  var total = 600, left = total, timer = null;
+  var clock = document.getElementById("clock");
+  var go = document.getElementById("go");
+  function showClock() {
+    var m = Math.floor(left / 60), s = left % 60;
+    clock.textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    clock.className = "clock" + (left === 0 ? " end" : "");
+  }
+  function stop() { clearInterval(timer); timer = null; go.textContent = "Старт"; }
+  go.addEventListener("click", function () {
+    if (timer) { stop(); return; }
+    if (left === 0) left = total;
+    go.textContent = "Пауза";
+    timer = setInterval(function () {
+      left--;
+      showClock();
+      if (left <= 0) { left = 0; showClock(); stop(); }
+    }, 1000);
+  });
+  document.getElementById("rst").addEventListener("click", function () {
+    stop();
+    left = total;
+    showClock();
+  });
+})();
+</script>
+</body>
+</html>

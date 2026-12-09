@@ -26,6 +26,15 @@
       "summary": "Образец. Общий знаменатель и проверка ответа."
     },
     {
+      "id": "uravneniya-stepeni",
+      "title": "Уравнения третьей и четвёртой степени",
+      "subject": "algebra",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/algebra/9/uravneniya-stepeni/index.html",
+      "summary": "Разложение на множители: общая формула не нужна, каждый множитель приравнивается к нулю."
+    },
+    {
       "id": "ugly-treugolnika",
       "title": "Сумма углов треугольника",
       "subject": "geometriya",
