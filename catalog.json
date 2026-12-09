@@ -1,11 +1,29 @@
 {
   "subjects": [
-    { "id": "informatika", "title": "Информатика" },
-    { "id": "algebra", "title": "Алгебра" },
-    { "id": "geometriya", "title": "Геометрия" },
-    { "id": "vis", "title": "ВИС" }
+    {
+      "id": "informatika",
+      "title": "Информатика"
+    },
+    {
+      "id": "algebra",
+      "title": "Алгебра"
+    },
+    {
+      "id": "geometriya",
+      "title": "Геометрия"
+    },
+    {
+      "id": "vis",
+      "title": "ВИС"
+    }
   ],
-  "grades": [5, 6, 7, 8, 9],
+  "grades": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
   "materials": [
     {
       "id": "algoritmy",
@@ -168,6 +186,51 @@
       "type": "html",
       "href": "/materials/geometriya/9/kontrolnaya/index.html",
       "summary": "Шесть задач по тригонометрии и решению треугольников. Максимум 12 баллов."
+    },
+    {
+      "id": "opisatelnaya-statistika",
+      "title": "Описательная статистика и операции над событиями",
+      "subject": "vis",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/vis/9/opisatelnaya-statistika/index.html",
+      "summary": "Среднее, мода, медиана, размах; классическая вероятность; объединение, пересечение и несовместные события."
+    },
+    {
+      "id": "zadachi-statistika",
+      "title": "Задачи по теме «Описательная статистика и операции над событиями»",
+      "subject": "vis",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/vis/9/zadachi-statistika/index.html",
+      "summary": "Практика: описательная статистика, вероятность и операции над событиями с разборами."
+    },
+    {
+      "id": "nezavisimost-sobytiy",
+      "title": "Независимость событий. Комбинаторное правило умножения",
+      "subject": "vis",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/vis/9/nezavisimost-sobytiy/index.html",
+      "summary": "Правило умножения, независимые события и смешанные вероятностные задачи."
+    },
+    {
+      "id": "treugolnik-paskalya",
+      "title": "Треугольник Паскаля",
+      "subject": "vis",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/vis/9/treugolnik-paskalya/index.html",
+      "summary": "Построение треугольника Паскаля, сочетания и вероятности; повторение пройденных тем."
+    },
+    {
+      "id": "kontrolnaya-vis",
+      "title": "Контрольная работа",
+      "subject": "vis",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/vis/9/kontrolnaya/index.html",
+      "summary": "10 задач по статистике, событиям, правилу умножения, независимости и треугольнику Паскаля."
     }
   ]
 }

@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Описательная статистика и операции над событиями</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7faf6;
+    --paper: #ffffff;
+    --grid-line: #dde8d8;
+    --ink: #1a2a1c;
+    --ink-soft: #3f543f;
+    --ink-faint: #7a8f78;
+    --navy: #2f5d3a;
+    --navy-deep: #1e3f28;
+    --amber: #c4781a;
+    --amber-soft: #f5ead4;
+    --teal: #3d7a5a;
+    --teal-soft: #e3f0e8;
+    --violet: #4a6b52;
+    --violet-soft: #e6efe8;
+    --line: #d4e0d0;
+    --shadow: 0 1px 0 rgba(22,35,58,0.04);
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 22px;
+    --font-head: "Unbounded", "Segoe UI", sans-serif;
+    --font-body: "Inter", "Segoe UI", sans-serif;
+    --font-mono: "Fira Code", ui-monospace, monospace;
+  }
+  :root:not([data-theme="light"]) {
+    /* light theme is a deliberate, fixed requirement for projector display */
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #f7faf6; --paper: #ffffff; --ink: #1a2a1c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 19px;
+    line-height: 1.55;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  img, svg { max-width: 100%; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px 100px; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    background: var(--navy);
+    background-image:
+      radial-gradient(circle at 85% 15%, rgba(255,255,255,0.07), transparent 55%),
+      radial-gradient(circle at 10% 90%, rgba(255,255,255,0.05), transparent 45%);
+    color: #fff;
+    padding: 56px 28px 64px;
+    border-bottom: 6px solid var(--amber);
+  }
+  .hero-inner { max-width: 1080px; margin: 0 auto; }
+  .eyebrow-row {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px;
+  }
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #e8f2e9;
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(34px, 4.4vw, 52px);
+    line-height: 1.12;
+    margin: 0;
+    max-width: 15ch;
+  }
+  .hero p.lede {
+    font-size: 21px;
+    color: #d5e5d6;
+    max-width: 62ch;
+    margin: 0;
+  }
+  .hero-meta {
+    display: flex; gap: 36px; flex-wrap: wrap;
+    margin-top: 34px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(255,255,255,0.16);
+  }
+  .hero-meta div { min-width: 140px; }
+  .hero-meta .num { font-family: var(--font-head); font-size: 26px; font-weight: 700; color: #fff; }
+  .hero-meta .lbl { font-size: 15px; color: #8fb096; margin-top: 2px; }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section.block { padding-top: 64px; }
+  .block-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+  .block-head .idx {
+    font-family: var(--font-head);
+    font-size: 46px;
+    font-weight: 800;
+    color: var(--amber);
+    line-height: 1;
+  }
+  .block-head h2 {
+    font-family: var(--font-head);
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+    margin: 0;
+    color: var(--navy-deep);
+  }
+  .block-head .sub { color: var(--ink-faint); font-size: 17px; margin-top: 4px; }
+
+  /* ---------- GOALS ---------- */
+  .goals-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .goal-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    padding: 26px 28px;
+  }
+  .goal-card h3 {
+    font-family: var(--font-head);
+    font-size: 18px;
+    margin: 0 0 12px;
+    color: var(--teal);
+  }
+  .goal-card ul { margin: 0; padding-left: 20px; }
+  .goal-card li { margin-bottom: 8px; }
+  .goal-card li:last-child { margin-bottom: 0; }
+  .fgos-note {
+    margin-top: 18px;
+    font-size: 16px;
+    color: var(--ink-soft);
+    background: var(--teal-soft);
+    border-left: 4px solid var(--teal);
+    padding: 14px 20px;
+    border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  }
+
+  /* ---------- DEFINITION CARDS ---------- */
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .def-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    padding: 24px 26px;
+    position: relative;
+  }
+  .def-card .term {
+    font-family: var(--font-head);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .def-card p { margin: 0 0 12px; color: var(--ink-soft); }
+  .def-card p:last-child { margin-bottom: 0; }
+  .formula {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 19px;
+    font-weight: 600;
+    background: var(--amber-soft);
+    color: #8a5510;
+    padding: 10px 16px;
+    border-radius: var(--radius-s);
+    margin: 4px 0;
+  }
+  .formula sup, .formula sub { font-size: 0.7em; }
+
+  /* ---------- WORKED EXAMPLE ---------- */
+  .example {
+    background: var(--navy-deep);
+    color: #eaf2eb;
+    border-radius: var(--radius-l);
+    padding: 32px 34px;
+    margin: 32px 0 8px;
+  }
+  .example .tag {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: #a8c4ad;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  .example h4 { font-family: var(--font-head); font-size: 20px; margin: 0; color: #fff; }
+  .data-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .data-chip {
+    font-family: var(--font-mono);
+    font-size: 19px;
+    font-weight: 600;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: var(--radius-s);
+    padding: 8px 16px;
+  }
+  .example .steps { display: grid; gap: 12px; }
+  .example .step {
+    display: grid;
+    grid-template-columns: 30px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.05);
+    border-radius: var(--radius-s);
+  }
+  .example .step .n { font-family: var(--font-head); color: var(--amber); font-weight: 700; }
+  .example .step .res { font-family: var(--font-mono); font-weight: 700; color: #fff; }
+
+  /* ---------- VENN SECTION ---------- */
+  .venn-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0 10px;
+  }
+  .venn-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    padding: 20px 18px 22px;
+    text-align: center;
+  }
+  .venn-card .vlabel {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--navy-deep);
+    margin-top: 8px;
+  }
+  .venn-card .vformula {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--ink-faint);
+    margin-top: 4px;
+  }
+
+  .op-list { display: grid; gap: 14px; margin-top: 28px; }
+  .op-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
+    align-items: center;
+    padding: 16px 22px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+  }
+  .op-row .op-name { font-weight: 700; color: var(--violet); font-family: var(--font-head); font-size: 16px; }
+  .op-row .op-desc { color: var(--ink-soft); }
+  .op-row .op-desc b { color: var(--ink); }
+
+  /* ---------- PROBLEMS ---------- */
+  .problem {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: 0;
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+  .problem-head {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 26px 28px;
+  }
+  .problem-num {
+    flex: none;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 19px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .problem-body { flex: 1; }
+  .problem-body .ptype {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+  .problem-body p { margin: 0; font-size: 19px; }
+  details.answer { border-top: 1px solid var(--line); }
+  details.answer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--navy);
+    background: #f3f7f3;
+    user-select: none;
+  }
+  details.answer > summary::-webkit-details-marker { display: none; }
+  details.answer > summary::before {
+    content: "▸";
+    color: var(--amber);
+    transition: transform 0.15s ease;
+    font-size: 14px;
+  }
+  details.answer[open] > summary::before { transform: rotate(90deg); }
+  details.answer[open] > summary { border-bottom: 1px solid var(--line); }
+  .answer-content {
+    padding: 22px 28px 26px;
+    color: var(--ink-soft);
+    background: #f7fbf7;
+  }
+  .answer-content .solve-line { margin-bottom: 10px; }
+  .answer-content .final {
+    display: inline-block;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--teal);
+    background: var(--teal-soft);
+    padding: 8px 16px;
+    border-radius: var(--radius-s);
+  }
+
+  /* ---------- CHEAT SHEET ---------- */
+  .cheat {
+    background: linear-gradient(135deg, var(--violet-soft), #fff);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: 34px 36px;
+    margin-top: 10px;
+  }
+  .cheat h2 {
+    font-family: var(--font-head);
+    font-size: 26px;
+    margin: 0 0 22px;
+    color: var(--violet);
+  }
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 40px;
+  }
+  .cheat-item {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 18px;
+  }
+  .cheat-item .k { color: var(--ink-soft); }
+  .cheat-item .v { font-family: var(--font-mono); font-weight: 700; color: var(--navy-deep); white-space: nowrap; }
+
+  footer {
+    text-align: center;
+    color: var(--ink-faint);
+    font-size: 15px;
+    margin-top: 70px;
+  }
+
+  @media (max-width: 760px) {
+    .goals-grid, .def-grid, .venn-grid, .cheat-grid { grid-template-columns: 1fr; }
+    .op-row { grid-template-columns: 1fr; }
+    body { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+        <h1>Описательная статистика и операции над событиями</h1>
+    
+      </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ЦЕЛИ -->
+  <section class="block">
+    <div class="block-head">
+      <span class="idx">0</span>
+      <div>
+        <h2>Цели урока</h2>
+        <div class="sub">Что должно остаться в тетради у каждого ученика</div>
+      </div>
+    </div>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <h3>Знать</h3>
+        <ul>
+          <li>Определения среднего арифметического, моды, медианы и размаха ряда данных</li>
+          <li>Понятия события, элементарного исхода и пространства элементарных событий</li>
+          <li>Определения объединения, пересечения и противоположного события</li>
+        </ul>
+      </div>
+      <div class="goal-card">
+        <h3>Уметь</h3>
+        <ul>
+          <li>Находить статистические характеристики произвольного ряда чисел</li>
+          <li>Строить пространство элементарных событий для простого испытания</li>
+          <li>Находить вероятности объединения, пересечения и противоположного события</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fgos-note">Оба блока входят в содержательную линию «Вероятность и статистика» ФГОС ООО и регулярно проверяются в заданиях №10–14 ОГЭ по математике.</div>
+  </section>
+
+  <!-- БЛОК 1: СТАТИСТИКА -->
+  <section class="block" id="stat">
+    <div class="block-head">
+      <span class="idx">1</span>
+      <div>
+        <h2>Описательная статистика</h2>
+        <div class="sub">Четыре характеристики числового ряда</div>
+      </div>
+    </div>
+
+    <div class="def-grid">
+      <div class="def-card">
+        <div class="term">Среднее арифметическое</div>
+        <p>Сумма всех значений ряда, делённая на их количество.</p>
+        <div class="formula">x̄ = (x₁ + x₂ + … + xₙ) / n</div>
+      </div>
+      <div class="def-card">
+        <div class="term">Мода</div>
+        <p>Значение, которое встречается в ряду чаще остальных. Мод может быть несколько или не быть совсем.</p>
+        <div class="formula">Mo = самое частое значение</div>
+      </div>
+      <div class="def-card">
+        <div class="term">Медиана</div>
+        <p>Значение, стоящее в середине ряда, упорядоченного по возрастанию. Если чисел чётное количество — среднее двух средних.</p>
+        <div class="formula">Me = среднее member(ряда)</div>
+      </div>
+      <div class="def-card">
+        <div class="term">Размах</div>
+        <p>Разница между наибольшим и наименьшим значением ряда — показывает, насколько разбросаны данные.</p>
+        <div class="formula">R = xₘₐₓ − xₘᵢₙ</div>
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="tag">Разбор у доски</div>
+      <h4>Оценки 10 учеников за контрольную работу</h4>
+      <div class="data-row">
+        <span class="data-chip">3</span><span class="data-chip">4</span><span class="data-chip">4</span>
+        <span class="data-chip">5</span><span class="data-chip">5</span><span class="data-chip">5</span>
+        <span class="data-chip">4</span><span class="data-chip">3</span><span class="data-chip">5</span>
+        <span class="data-chip">4</span>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><span>Упорядочим ряд: 3, 3, 4, 4, 4, 4, 5, 5, 5, 5</span><span class="res"></span></div>
+        <div class="step"><span class="n">2</span><span>Среднее: (3·2 + 4·4 + 5·4) / 10 = 42 / 10</span><span class="res">x̄ = 4,2</span></div>
+        <div class="step"><span class="n">3</span><span>Мода — оценка, встретившаяся чаще всего (4 и 5 — по 4 раза)</span><span class="res">Mo = 4 и 5</span></div>
+        <div class="step"><span class="n">4</span><span>Медиана — среднее 5-го и 6-го членов ряда: (4+4)/2</span><span class="res">Me = 4</span></div>
+        <div class="step"><span class="n">5</span><span>Размах: 5 − 3</span><span class="res">R = 2</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК 2: СОБЫТИЯ -->
+  <section class="block" id="events">
+    <div class="block-head">
+      <span class="idx">2</span>
+      <div>
+        <h2>Операции над событиями</h2>
+        <div class="sub">Пространство элементарных событий и действия с событиями</div>
+      </div>
+    </div>
+
+    <div class="def-grid">
+      <div class="def-card">
+        <div class="term">Испытание и исход</div>
+        <p>Испытание — действие с несколькими возможными результатами (бросок кубика, вытягивание шара). Каждый отдельный результат — элементарное событие (исход).</p>
+      </div>
+      <div class="def-card">
+        <div class="term">Пространство элементарных событий</div>
+        <p>Множество всех возможных исходов испытания, обозначается Ω. Само событие A — это часть (подмножество) этого пространства.</p>
+      </div>
+    </div>
+
+    <div class="venn-grid">
+      <div class="venn-card">
+        <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="212" height="142" rx="12" fill="#f7fbf7" stroke="#d4e0d0"/>
+          <circle cx="90" cy="75" r="46" fill="#c4781a" fill-opacity="0.55" stroke="#c4781a" stroke-width="2"/>
+          <circle cx="140" cy="75" r="46" fill="#2f5d3a" fill-opacity="0.55" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="60" y="40" font-family="Fira Code, monospace" font-size="15" fill="#8a5510" font-weight="600">A</text>
+          <text x="165" y="40" font-family="Fira Code, monospace" font-size="15" fill="#2f5d3a" font-weight="600">B</text>
+        </svg>
+        <div class="vlabel">Объединение A ∪ B</div>
+        <div class="vformula">произошло хотя бы одно из событий</div>
+      </div>
+      <div class="venn-card">
+        <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="212" height="142" rx="12" fill="#f7fbf7" stroke="#d4e0d0"/>
+          <circle cx="90" cy="75" r="46" fill="none" stroke="#c4781a" stroke-width="2"/>
+          <circle cx="140" cy="75" r="46" fill="none" stroke="#2f5d3a" stroke-width="2"/>
+          <clipPath id="clipA"><circle cx="90" cy="75" r="46"/></clipPath>
+          <circle cx="140" cy="75" r="46" fill="#4a6b52" fill-opacity="0.6" clip-path="url(#clipA)"/>
+          <text x="60" y="40" font-family="Fira Code, monospace" font-size="15" fill="#8a5510" font-weight="600">A</text>
+          <text x="165" y="40" font-family="Fira Code, monospace" font-size="15" fill="#2f5d3a" font-weight="600">B</text>
+        </svg>
+        <div class="vlabel">Пересечение A ∩ B</div>
+        <div class="vformula">произошли оба события сразу</div>
+      </div>
+      <div class="venn-card">
+        <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="212" height="142" rx="12" fill="#3d7a5a" fill-opacity="0.5" stroke="#d4e0d0"/>
+          <circle cx="110" cy="75" r="46" fill="#f7fbf7" stroke="#3d7a5a" stroke-width="2"/>
+          <text x="97" y="40" font-family="Fira Code, monospace" font-size="15" fill="#3d7a5a" font-weight="600">A</text>
+        </svg>
+        <div class="vlabel">Противоположное Ā</div>
+        <div class="vformula">событие A не произошло</div>
+      </div>
+    </div>
+
+    <div class="op-list">
+      <div class="op-row">
+        <div class="op-name">Несовместные события</div>
+        <div class="op-desc">Не могут произойти одновременно: <b>A ∩ B = ∅</b>. Тогда вероятность объединения складывается: <b>P(A ∪ B) = P(A) + P(B)</b></div>
+      </div>
+      <div class="op-row">
+        <div class="op-name">Противоположные события</div>
+        <div class="op-desc">Всегда происходит ровно одно из двух: <b>P(A) + P(Ā) = 1</b>, откуда <b>P(Ā) = 1 − P(A)</b></div>
+      </div>
+      <div class="op-row">
+        <div class="op-name">Классическая вероятность</div>
+        <div class="op-desc">Если все исходы равновозможны: <b>P(A) = m / n</b>, где m — число благоприятных исходов, n — число всех исходов</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТИПОВЫЕ ЗАДАЧИ -->
+  <section class="block" id="problems">
+    <div class="block-head">
+      <span class="idx">3</span>
+      <div>
+        <h2>Типовые задачи ОГЭ</h2>
+        <div class="sub">Нажмите на задачу, чтобы открыть решение на проекторе</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">1</div>
+        <div class="problem-body">
+          <div class="ptype">Описательная статистика</div>
+          <p>Найдите среднее арифметическое, моду и размах ряда чисел: 12, 14, 14, 15, 18, 14, 12, 20.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Сумма чисел: 12+14+14+15+18+14+12+20 = 119, количество чисел n = 8.</div>
+          <div class="solve-line">Среднее арифметическое: 119 / 8 = 14,875.</div>
+          <div class="solve-line">Число 14 встречается 3 раза — чаще остальных, значит мода Mo = 14.</div>
+          <div class="solve-line">Размах: 20 − 12 = 8.</div>
+          <span class="final">x̄ = 14,875;  Mo = 14;  R = 8</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">2</div>
+        <div class="problem-body">
+          <div class="ptype">Медиана ряда</div>
+          <p>В таблице показано, сколько раз ученики получили каждую оценку за диктант: «3» — 4 раза, «4» — 9 раз, «5» — 5 раз. Найдите медиану ряда оценок.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Всего оценок: 4 + 9 + 5 = 18 — ряд из 18 чисел, значит медиана равна среднему 9-го и 10-го членов упорядоченного ряда.</div>
+          <div class="solve-line">Первые 4 места занимают тройки, места с 5-го по 13-е — четвёрки. И 9-е, и 10-е место попадают в этот промежуток.</div>
+          <div class="solve-line">Значит оба «средних» члена равны 4, медиана равна их среднему.</div>
+          <span class="final">Me = 4</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">3</div>
+        <div class="problem-body">
+          <div class="ptype">Классическая вероятность и противоположное событие</div>
+          <p>В коробке лежат 5 красных, 3 синих и 2 жёлтых шара. Наугад вынимают один шар. Найдите вероятность того, что он <b>не</b> окажется красным.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Всего шаров: 5 + 3 + 2 = 10.</div>
+          <div class="solve-line">Событие A — «вынут красный шар»: P(A) = 5/10 = 0,5.</div>
+          <div class="solve-line">Событие «не красный» — это событие Ā, противоположное A.</div>
+          <div class="solve-line">P(Ā) = 1 − P(A) = 1 − 0,5.</div>
+          <span class="final">P(Ā) = 0,5</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">4</div>
+        <div class="problem-body">
+          <div class="ptype">Объединение и пересечение событий</div>
+          <p>Бросают игральный кубик. Событие A — «выпало чётное число», событие B — «выпало число больше 4». Опишите события A ∩ B и A ∪ B и найдите их вероятности.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Пространство элементарных событий: Ω = {1, 2, 3, 4, 5, 6}, n = 6.</div>
+          <div class="solve-line">Событие A = {2, 4, 6}, событие B = {5, 6}.</div>
+          <div class="solve-line">Пересечение A ∩ B — числа, входящие в оба множества: {6}, значит P(A ∩ B) = 1/6.</div>
+          <div class="solve-line">Объединение A ∪ B — числа из A или из B: {2, 4, 5, 6}, значит P(A ∪ B) = 4/6 = 2/3.</div>
+          <span class="final">P(A ∩ B) = 1/6;  P(A ∪ B) = 2/3</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">5</div>
+        <div class="problem-body">
+          <div class="ptype">Несовместные события</div>
+          <p>Стрелок один раз стреляет по мишени. Вероятность попадания в «десятку» равна 0,1, а вероятность попадания в «девятку» равна 0,15. Найдите вероятность того, что стрелок выбьет 9 или 10 очков.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Попадание в «десятку» и попадание в «девятку» одним выстрелом одновременно невозможны — события несовместны.</div>
+          <div class="solve-line">Для несовместных событий вероятность объединения равна сумме вероятностей: P(A ∪ B) = P(A) + P(B).</div>
+          <div class="solve-line">P(A ∪ B) = 0,1 + 0,15.</div>
+          <span class="final">P(9 или 10) = 0,25</span>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ШПАРГАЛКА -->
+  <section class="block" id="cheat">
+    <div class="cheat">
+      <h2>Опорный конспект урока</h2>
+      <div class="cheat-grid">
+        <div class="cheat-item"><span class="k">Среднее арифметическое</span><span class="v">x̄ = Σxᵢ / n</span></div>
+        <div class="cheat-item"><span class="k">Мода</span><span class="v">Mo = самое частое</span></div>
+        <div class="cheat-item"><span class="k">Медиана</span><span class="v">середина ряда</span></div>
+        <div class="cheat-item"><span class="k">Размах</span><span class="v">R = max − min</span></div>
+        <div class="cheat-item"><span class="k">Классическая вероятность</span><span class="v">P(A) = m / n</span></div>
+        <div class="cheat-item"><span class="k">Противоположное событие</span><span class="v">P(Ā) = 1 − P(A)</span></div>
+        <div class="cheat-item"><span class="k">Несовместные события</span><span class="v">P(A∪B) = P(A)+P(B)</span></div>
+        <div class="cheat-item"><span class="k">Пересечение</span><span class="v">A ∩ B — оба сразу</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Описательная статистика и операции над событиями</footer>
+</div>
+
+</body>
+</html>
