@@ -15,6 +15,7 @@ import {
   type LibraryLocation,
 } from './session'
 import { useInstallPrompt } from './useInstallPrompt'
+import { useLibraryDownload } from './useLibraryDownload'
 
 const ACCENTS: Record<string, string> = {
   informatika: '#1a5c4e',
@@ -29,6 +30,8 @@ export function App({ catalog }: { catalog: Catalog }) {
   )
   const locationRef = useRef(location)
   const { canInstall, install } = useInstallPrompt()
+  const libraryHrefs = useMemo(() => catalog.materials.map((material) => material.href), [catalog])
+  const library = useLibraryDownload(libraryHrefs)
 
   const materialsById = useMemo(() => {
     const map = new Map<string, Material>()
@@ -112,11 +115,30 @@ export function App({ catalog }: { catalog: Catalog }) {
             )
           }
         />
-        {canInstall && (
-          <button type="button" className="install" onClick={() => void install()}>
-            Установить
-          </button>
-        )}
+        <div className="header-actions">
+          <div className="header-buttons">
+            <button
+              type="button"
+              className={library.phase === 'stored' ? 'install is-stored' : 'install'}
+              onClick={() => void library.download()}
+              disabled={library.phase === 'saving'}
+              aria-busy={library.phase === 'saving'}
+              title={library.phase === 'stored' ? 'Нажмите, чтобы обновить копию' : undefined}
+            >
+              {library.label}
+            </button>
+            {canInstall && (
+              <button type="button" className="install" onClick={() => void install()}>
+                Установить
+              </button>
+            )}
+          </div>
+          {library.note ? (
+            <p className="cache-note" role="status">
+              {library.note}
+            </p>
+          ) : null}
+        </div>
       </header>
       <GradeRail
         grades={catalog.grades}
