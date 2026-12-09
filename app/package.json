@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit && vite build",
+    "build:pages": "PAGES_BASE=/infurok/ npm run build",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {

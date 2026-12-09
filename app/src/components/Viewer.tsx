@@ -1,4 +1,5 @@
 import type { Material } from '../catalog'
+import { publicUrl } from '../publicUrl'
 
 type Props = {
   material: Material
@@ -16,13 +17,17 @@ export function Viewer({ material, hidden }: Props) {
     >
       <div className="viewer-bar">
         <p className="viewer-title">{material.title}</p>
-        <a className="open-file" href={material.href} target="_blank" rel="noopener noreferrer">
+        <a className="open-file" href={publicUrl(material.href)} target="_blank" rel="noopener noreferrer">
           Открыть файл
         </a>
       </div>
       <iframe
         title={material.title}
-        src={material.type === 'pdf' ? `${material.href}#toolbar=0&navpanes=0&view=FitH` : material.href}
+        src={
+          material.type === 'pdf'
+            ? `${publicUrl(material.href)}#toolbar=0&navpanes=0&view=FitH`
+            : publicUrl(material.href)
+        }
         referrerPolicy="no-referrer"
       />
     </section>
