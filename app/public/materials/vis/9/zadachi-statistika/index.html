@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Задачи по теме «Описательная статистика и операции над событиями»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7faf6;
+    --paper: #ffffff;
+    --grid-line: #dde8d8;
+    --ink: #1a2a1c;
+    --ink-soft: #3f543f;
+    --ink-faint: #7a8f78;
+    --navy: #2f5d3a;
+    --navy-deep: #1e3f28;
+    --amber: #c4781a;
+    --amber-soft: #f5ead4;
+    --teal: #3d7a5a;
+    --teal-soft: #e3f0e8;
+    --violet: #4a6b52;
+    --violet-soft: #e6efe8;
+    --coral: #c2410c;
+    --line: #d4e0d0;
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 22px;
+    --font-head: "Unbounded", "Segoe UI", sans-serif;
+    --font-body: "Inter", "Segoe UI", sans-serif;
+    --font-mono: "Fira Code", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #f7faf6; --paper: #ffffff; --ink: #1a2a1c; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 19px;
+    line-height: 1.55;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px 100px; }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    background-image:
+      radial-gradient(circle at 85% 15%, rgba(255,255,255,0.07), transparent 55%),
+      radial-gradient(circle at 10% 90%, rgba(255,255,255,0.05), transparent 45%);
+    color: #fff;
+    padding: 52px 28px 40px;
+    border-bottom: 6px solid var(--amber);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .hero-inner { max-width: 1080px; margin: 0 auto; }
+  .eyebrow-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .pill {
+    font-family: var(--font-mono); font-size: 14px; font-weight: 600;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+    color: #e8f2e9;
+  }
+  .hero h1 {
+    font-family: var(--font-head); font-weight: 700;
+    font-size: clamp(28px, 3.6vw, 42px); line-height: 1.15;
+    margin: 0 0 10px; max-width: 22ch;
+  }
+  .hero p.lede { font-size: 18px; color: #d5e5d6; max-width: 70ch; margin: 0 0 24px; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+  .tab-btn {
+    font-family: var(--font-body); font-weight: 700; font-size: 16px;
+    padding: 11px 20px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+    color: #dfe8f8; cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.16); }
+  .tab-btn.active { background: var(--amber); border-color: var(--amber); color: #2a1400; }
+  .tab-btn .count {
+    font-family: var(--font-mono); font-size: 13px; opacity: 0.85; margin-left: 6px;
+  }
+
+  .toolbar {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+    padding: 22px 0 8px;
+  }
+  .toolbar .status { color: var(--ink-faint); font-size: 16px; }
+  .toolbar .status b { color: var(--ink); font-family: var(--font-mono); }
+  .toggle-all {
+    font-family: var(--font-body); font-weight: 700; font-size: 15px;
+    padding: 10px 18px; border-radius: var(--radius-s);
+    background: var(--paper); border: 1px solid var(--line); color: var(--navy);
+    cursor: pointer;
+  }
+  .toggle-all:hover { border-color: var(--navy); }
+
+  /* SECTION HEADERS */
+  .cat-head {
+    display: flex; align-items: baseline; gap: 14px;
+    margin: 46px 0 22px;
+  }
+  .cat-head .idx {
+    font-family: var(--font-head); font-size: 34px; font-weight: 800; color: var(--amber); line-height: 1;
+  }
+  .cat-head h2 { font-family: var(--font-head); font-size: 24px; font-weight: 700; margin: 0; color: var(--navy-deep); }
+  .cat-head .sub { color: var(--ink-faint); font-size: 15px; margin-top: 2px; }
+
+  /* PROBLEMS */
+  .problem {
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-l);
+    margin-bottom: 18px; overflow: hidden;
+  }
+  .problem-head { display: flex; gap: 16px; align-items: flex-start; padding: 22px 26px; }
+  .problem-num {
+    flex: none; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--teal-soft); color: var(--teal);
+    font-family: var(--font-head); font-weight: 700; font-size: 17px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .problem-body { flex: 1; }
+  .problem-body p { margin: 0; font-size: 18px; }
+  details.answer { border-top: 1px solid var(--line); }
+  details.answer > summary {
+    list-style: none; cursor: pointer; padding: 14px 26px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-head); font-weight: 700; font-size: 14px;
+    color: var(--navy); background: #f3f7f3; user-select: none;
+  }
+  details.answer > summary::-webkit-details-marker { display: none; }
+  details.answer > summary::before { content: "▸"; color: var(--amber); font-size: 13px; transition: transform 0.15s ease; }
+  details.answer[open] > summary::before { transform: rotate(90deg); }
+  details.answer[open] > summary { border-bottom: 1px solid var(--line); }
+  .answer-content { padding: 18px 26px 22px; color: var(--ink-soft); background: #f7fbf7; }
+  .answer-content .solve-line { margin-bottom: 8px; font-size: 16.5px; }
+  .answer-content .final {
+    display: inline-block; margin-top: 6px; font-family: var(--font-mono); font-weight: 700;
+    color: var(--teal); background: var(--teal-soft); padding: 7px 14px; border-radius: var(--radius-s);
+  }
+
+  footer { text-align: center; color: var(--ink-faint); font-size: 15px; margin-top: 60px; }
+
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    .hero { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+        <h1>Задачи по теме «Описательная статистика и операции над событиями»</h1>
+    
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-cat="all">Все задачи <span class="count">30</span></button>
+      <button class="tab-btn" data-cat="A">Статистика <span class="count">8</span></button>
+      <button class="tab-btn" data-cat="B">Вероятность <span class="count">8</span></button>
+      <button class="tab-btn" data-cat="C">Операции над событиями <span class="count">8</span></button>
+      <button class="tab-btn" data-cat="D">Смешанные <span class="count">6</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="toolbar">
+    <div class="status">Показано: <b id="visibleCount">30</b> из <b>30</b> задач</div>
+    <button class="toggle-all" id="toggleAll">Показать все ответы</button>
+  </div>
+
+  <!-- КАТЕГОРИЯ A -->
+  <div class="cat-section" data-cat="A">
+    <div class="cat-head">
+      <span class="idx">A</span>
+      <div><h2>Описательная статистика</h2><div class="sub">Среднее арифметическое, мода, медиана, размах</div></div>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">1</div><div class="problem-body"><p>Найдите среднее арифметическое, моду, медиану и размах ряда чисел: 7, 9, 9, 10, 12, 9, 7.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Сумма: 7+9+9+10+12+9+7 = 63, n = 7. Среднее: 63/7 = 9.</div>
+        <div class="solve-line">Упорядоченный ряд: 7, 7, 9, 9, 9, 10, 12. Медиана — 4-й член: 9.</div>
+        <div class="solve-line">Число 9 встречается чаще всех (3 раза) — мода равна 9.</div>
+        <div class="solve-line">Размах: 12 − 7 = 5.</div>
+        <span class="final">x̄ = 9;  Mo = 9;  Me = 9;  R = 5</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">2</div><div class="problem-body"><p>Рост восьми учеников (в см): 152, 158, 158, 160, 165, 158, 170, 160. Найдите среднее, моду, медиану и размах.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Сумма: 152+158+158+160+165+158+170+160 = 1281, n = 8. Среднее: 1281/8 = 160,125.</div>
+        <div class="solve-line">Упорядоченный ряд: 152, 158, 158, 158, 160, 160, 165, 170. Мода: 158 (встречается 3 раза).</div>
+        <div class="solve-line">Медиана — среднее 4-го и 5-го членов: (158+160)/2 = 159.</div>
+        <div class="solve-line">Размах: 170 − 152 = 18.</div>
+        <span class="final">x̄ = 160,125;  Mo = 158;  Me = 159;  R = 18</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">3</div><div class="problem-body"><p>Среднее арифметическое пяти чисел 4, 6, x, 10, 12 равно 8. Найдите x.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Сумма пяти чисел должна равняться 8 · 5 = 40.</div>
+        <div class="solve-line">4 + 6 + 10 + 12 = 32, значит x = 40 − 32.</div>
+        <span class="final">x = 8</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">4</div><div class="problem-body"><p>Упорядоченный ряд чисел 4, 8, x, 15, 20 имеет медиану 12. Найдите x.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">В ряду из пяти чисел медиана — это средний, третий член ряда.</div>
+        <div class="solve-line">Значит третий член равен 12, и это как раз x (порядок 4, 8, x, 15, 20 сохраняется, так как 8 &lt; 12 &lt; 15).</div>
+        <span class="final">x = 12</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">5</div><div class="problem-body"><p>Кубик бросили 30 раз. Результаты: «1» — 4 раза, «2» — 6 раз, «3» — 5 раз, «4» — 5 раз, «5» — 6 раз, «6» — 4 раза. Найдите моду и среднее значение выпавших очков.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Значения «2» и «5» встречаются чаще всех — по 6 раз. Значит мод две: 2 и 5.</div>
+        <div class="solve-line">Среднее: (1·4 + 2·6 + 3·5 + 4·5 + 5·6 + 6·4) / 30 = (4+12+15+20+30+24)/30 = 105/30.</div>
+        <span class="final">Mo = 2 и 5;  x̄ = 3,5</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">6</div><div class="problem-body"><p>Размах ряда чисел равен 15, а наименьшее значение ряда равно 8. Найдите наибольшее значение ряда.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Размах — это разность наибольшего и наименьшего значений: R = xₘₐₓ − xₘᵢₙ.</div>
+        <div class="solve-line">15 = xₘₐₓ − 8, значит xₘₐₓ = 15 + 8.</div>
+        <span class="final">xₘₐₓ = 23</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">7</div><div class="problem-body"><p>Найдите среднее арифметическое первых десяти натуральных чисел.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Числа: 1, 2, 3, …, 10. Их сумма: 1+2+…+10 = 55.</div>
+        <div class="solve-line">Среднее: 55 / 10.</div>
+        <span class="final">x̄ = 5,5</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">8</div><div class="problem-body"><p>Результаты шести бросков дротика (очки): 25, 18, 25, 30, 18, 25. Найдите моду, медиану и размах.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Упорядоченный ряд: 18, 18, 25, 25, 25, 30. Мода: 25 (встречается 3 раза).</div>
+        <div class="solve-line">Медиана — среднее 3-го и 4-го членов: (25+25)/2 = 25.</div>
+        <div class="solve-line">Размах: 30 − 18 = 12.</div>
+        <span class="final">Mo = 25;  Me = 25;  R = 12</span>
+      </div></details>
+    </div>
+  </div>
+
+  <!-- КАТЕГОРИЯ B -->
+  <div class="cat-section" data-cat="B">
+    <div class="cat-head">
+      <span class="idx">B</span>
+      <div><h2>Классическая вероятность</h2><div class="sub">Формула P(A) = m / n</div></div>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">1</div><div class="problem-body"><p>В урне 4 белых и 6 чёрных шаров. Наугад вынимают один шар. Найдите вероятность того, что он окажется белым.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Всего шаров: 4 + 6 = 10. Благоприятных исходов (белых): 4.</div>
+        <div class="solve-line">P(A) = 4/10.</div>
+        <span class="final">P(A) = 0,4</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">2</div><div class="problem-body"><p>Бросают игральный кубик. Найдите вероятность того, что выпадет число, кратное 3.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Всего исходов: 6. Кратные 3 среди них: 3 и 6 — 2 исхода.</div>
+        <div class="solve-line">P(A) = 2/6.</div>
+        <span class="final">P(A) = 1/3</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">3</div><div class="problem-body"><p>В классе 28 учеников, из них 16 девочек. Случайно выбирают одного дежурного. Какова вероятность, что дежурным окажется мальчик?</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Мальчиков в классе: 28 − 16 = 12.</div>
+        <div class="solve-line">P(мальчик) = 12/28 = 3/7.</div>
+        <span class="final">P = 3/7 ≈ 0,43</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">4</div><div class="problem-body"><p>Игральную кость бросают один раз. Найдите вероятность того, что выпадет число больше 4.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Больше 4 — это числа 5 и 6, то есть 2 благоприятных исхода из 6.</div>
+        <div class="solve-line">P(A) = 2/6.</div>
+        <span class="final">P(A) = 1/3</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">5</div><div class="problem-body"><p>В лотерее 1000 билетов, из них 50 выигрышных. Какова вероятность того, что случайно купленный билет окажется выигрышным?</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Благоприятных исходов: 50, всего исходов: 1000.</div>
+        <div class="solve-line">P(A) = 50/1000.</div>
+        <span class="final">P(A) = 0,05</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">6</div><div class="problem-body"><p>Из колоды в 36 карт наугад вынимают одну карту. Найдите вероятность того, что это туз.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">В колоде 4 туза (по одному каждой масти) из 36 карт.</div>
+        <div class="solve-line">P(A) = 4/36.</div>
+        <span class="final">P(A) = 1/9</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">7</div><div class="problem-body"><p>Монету бросают дважды. Найдите вероятность того, что оба раза выпадет орёл.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Все равновозможные исходы: ОО, ОР, РО, РР — всего 4.</div>
+        <div class="solve-line">Благоприятный исход только один — ОО.</div>
+        <span class="final">P(A) = 1/4</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">8</div><div class="problem-body"><p>В коробке 3 красных, 4 синих и 5 зелёных карандашей. Наугад берут один карандаш. Найдите вероятность того, что он окажется не зелёным.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Всего карандашей: 3 + 4 + 5 = 12. Не зелёных: 3 + 4 = 7.</div>
+        <div class="solve-line">P(не зелёный) = 7/12.</div>
+        <span class="final">P = 7/12 ≈ 0,58</span>
+      </div></details>
+    </div>
+  </div>
+
+  <!-- КАТЕГОРИЯ C -->
+  <div class="cat-section" data-cat="C">
+    <div class="cat-head">
+      <span class="idx">C</span>
+      <div><h2>Операции над событиями</h2><div class="sub">Объединение, пересечение, противоположное событие</div></div>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">1</div><div class="problem-body"><p>Бросают кубик. A — «выпало чётное число», B — «выпало число, кратное 3». Найдите событие A ∩ B и его вероятность.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">A = {2, 4, 6}, B = {3, 6}. Общий элемент только один: 6.</div>
+        <div class="solve-line">A ∩ B = {6}, P(A ∩ B) = 1/6.</div>
+        <span class="final">P(A ∩ B) = 1/6</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">2</div><div class="problem-body"><p>Для тех же событий A и B (см. предыдущую задачу) найдите A ∪ B и его вероятность.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">A ∪ B — все числа, входящие хотя бы в одно множество: {2, 3, 4, 6}.</div>
+        <div class="solve-line">P(A ∪ B) = 4/6.</div>
+        <span class="final">P(A ∪ B) = 2/3</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">3</div><div class="problem-body"><p>Вероятность события A равна 0,35. Найдите вероятность противоположного события Ā.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Для противоположных событий P(A) + P(Ā) = 1.</div>
+        <div class="solve-line">P(Ā) = 1 − 0,35.</div>
+        <span class="final">P(Ā) = 0,65</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">4</div><div class="problem-body"><p>Случайно выбирают число от 1 до 20. Событие A — «число делится на 4». Найдите P(A) и вероятность того, что число не делится на 4.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Числа от 1 до 20, делящиеся на 4: 4, 8, 12, 16, 20 — всего 5.</div>
+        <div class="solve-line">P(A) = 5/20 = 0,25. Вероятность «не делится на 4»: P(Ā) = 1 − 0,25.</div>
+        <span class="final">P(A) = 0,25;  P(Ā) = 0,75</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">5</div><div class="problem-body"><p>Шары в урне пронумерованы от 1 до 10. Наугад вынимают один. Событие A — «номер чётный», событие B — «номер больше 7». Найдите A ∩ B и A ∪ B с их вероятностями.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">A = {2, 4, 6, 8, 10}, B = {8, 9, 10}.</div>
+        <div class="solve-line">A ∩ B = {8, 10}, P(A ∩ B) = 2/10 = 0,2.</div>
+        <div class="solve-line">A ∪ B = {2, 4, 6, 8, 9, 10}, P(A ∪ B) = 6/10 = 0,6.</div>
+        <span class="final">P(A ∩ B) = 0,2;  P(A ∪ B) = 0,6</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">6</div><div class="problem-body"><p>При бросании кубика событие A — «выпало число не больше 2», событие B — «выпало число не меньше 5». Докажите, что A и B несовместны, и найдите P(A ∪ B).</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">A = {1, 2}, B = {5, 6}. Общих элементов нет, значит A ∩ B = ∅ — события несовместны.</div>
+        <div class="solve-line">Для несовместных событий: P(A ∪ B) = P(A) + P(B) = 2/6 + 2/6 = 4/6.</div>
+        <span class="final">P(A ∪ B) = 2/3</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">7</div><div class="problem-body"><p>Случайно выбирают двузначное число (от 10 до 99). Найдите вероятность того, что оно делится на 5, и вероятность того, что оно НЕ делится на 5.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Всего двузначных чисел: 99 − 10 + 1 = 90.</div>
+        <div class="solve-line">Делящихся на 5 (10, 15, …, 95): (95−10)/5 + 1 = 18.</div>
+        <div class="solve-line">P(A) = 18/90 = 0,2, значит P(Ā) = 1 − 0,2.</div>
+        <span class="final">P(A) = 0,2;  P(Ā) = 0,8</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">8</div><div class="problem-body"><p>События A и B несовместны, P(A) = 0,2, P(B) = 0,45. Найдите P(A ∪ B) и вероятность того, что не произойдёт ни A, ни B.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Так как события несовместны: P(A ∪ B) = P(A) + P(B) = 0,2 + 0,45 = 0,65.</div>
+        <div class="solve-line">«Не произойдёт ни A, ни B» — событие, противоположное A ∪ B: P = 1 − 0,65.</div>
+        <span class="final">P(A ∪ B) = 0,65;  P(ни A, ни B) = 0,35</span>
+      </div></details>
+    </div>
+  </div>
+
+  <!-- КАТЕГОРИЯ D -->
+  <div class="cat-section" data-cat="D">
+    <div class="cat-head">
+      <span class="idx">D</span>
+      <div><h2>Смешанные задачи</h2><div class="sub">Повышенный уровень — комбинация тем</div></div>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">1</div><div class="problem-body"><p>По результатам контрольной работы 25 учеников получили: «2» — 2 человека, «3» — 8, «4» — 10, «5» — 5. Найдите среднее, моду и медиану оценок.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Сумма баллов: 2·2 + 3·8 + 4·10 + 5·5 = 4+24+40+25 = 93. Среднее: 93/25 = 3,72.</div>
+        <div class="solve-line">Оценка «4» встречается чаще всех (10 раз) — это мода.</div>
+        <div class="solve-line">Медиана — 13-й член упорядоченного ряда из 25 оценок. Места 1–2 — двойки, 3–10 — тройки, 11–20 — четвёрки. 13-е место попадает в группу четвёрок.</div>
+        <span class="final">x̄ = 3,72;  Mo = 4;  Me = 4</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">2</div><div class="problem-body"><p>Среднее арифметическое пяти чисел равно 12. После добавления шестого числа среднее стало равно 13. Найдите добавленное число.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Сумма первых пяти чисел: 12 · 5 = 60.</div>
+        <div class="solve-line">Сумма всех шести чисел: 13 · 6 = 78.</div>
+        <div class="solve-line">Добавленное число: 78 − 60.</div>
+        <span class="final">Добавленное число равно 18</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">3</div><div class="problem-body"><p>Жетоны пронумерованы от 1 до 30. Наугад вынимают один жетон. Событие A — «номер делится на 6», событие B — «номер делится на 9». Найдите P(A ∪ B), учитывая, что события совместны.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Делятся на 6: 6, 12, 18, 24, 30 — 5 чисел. Делятся на 9: 9, 18, 27 — 3 числа.</div>
+        <div class="solve-line">Делятся и на 6, и на 9 (то есть на 18): только 18 — 1 число, это A ∩ B.</div>
+        <div class="solve-line">P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 5/30 + 3/30 − 1/30.</div>
+        <span class="final">P(A ∪ B) = 7/30</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">4</div><div class="problem-body"><p>Ряд 1: 5, 7, 9, 11, 13. Ряд 2 получен прибавлением 3 к каждому числу ряда 1. Как изменятся среднее и размах?</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">Среднее ряда 1: (5+7+9+11+13)/5 = 45/5 = 9. Размах ряда 1: 13 − 5 = 8.</div>
+        <div class="solve-line">При прибавлении одного и того же числа к каждому значению среднее увеличивается на это число: новое среднее 9 + 3 = 12.</div>
+        <div class="solve-line">Разброс данных не меняется, поэтому размах остаётся прежним.</div>
+        <span class="final">Среднее увеличилось на 3 (стало 12), размах не изменился (остался 8)</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">5</div><div class="problem-body"><p>Вероятность того, что ученик пойдёт на олимпиаду по математике, равна 0,3, а вероятность того, что пойдёт на олимпиаду по физике, равна 0,25. Эти события несовместны. Найдите вероятность того, что ученик пойдёт хотя бы на одну из олимпиад.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">«Хотя бы на одну» — это объединение событий.</div>
+        <div class="solve-line">Так как события несовместны: P(A ∪ B) = P(A) + P(B) = 0,3 + 0,25.</div>
+        <span class="final">P(A ∪ B) = 0,55</span>
+      </div></details>
+    </div>
+
+    <div class="problem"><div class="problem-head"><div class="problem-num">6</div><div class="problem-body"><p>В соревновании 40 спортсменов, из них 15 представляют город А, остальные — город Б. Случайно определяют, кто выступит первым. Найдите вероятность того, что первым выступит спортсмен не из города А.</p></div></div>
+      <details class="answer"><summary>Показать решение</summary><div class="answer-content">
+        <div class="solve-line">P(спортсмен из А) = 15/40. Событие «не из А» противоположно этому.</div>
+        <div class="solve-line">P(не из А) = 1 − 15/40 = 25/40.</div>
+        <span class="final">P(не из А) = 5/8 = 0,625</span>
+      </div></details>
+    </div>
+  </div>
+
+  <footer>Задачи по теме «Описательная статистика и операции над событиями»</footer>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('.cat-section');
+  const visibleCountEl = document.getElementById('visibleCount');
+  const counts = { A: 8, B: 8, C: 8, D: 6, all: 30 };
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      sections.forEach(sec => {
+        sec.style.display = (cat === 'all' || sec.dataset.cat === cat) ? '' : 'none';
+      });
+      visibleCountEl.textContent = counts[cat];
+    });
+  });
+
+  const toggleBtn = document.getElementById('toggleAll');
+  let allOpen = false;
+  toggleBtn.addEventListener('click', () => {
+    allOpen = !allOpen;
+    document.querySelectorAll('details.answer').forEach(d => { d.open = allOpen; });
+    toggleBtn.textContent = allOpen ? 'Скрыть все ответы' : 'Показать все ответы';
+  });
+</script>
+
+</body>
+</html>

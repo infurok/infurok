@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Контрольная работа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7faf6; --paper: #fff; --grid-line: #dde8d8;
+    --ink: #1a2a1c; --ink-soft: #3f543f; --ink-faint: #7a8f78;
+    --navy: #2f5d3a; --navy-deep: #1e3f28;
+    --amber: #c4781a; --amber-soft: #f5ead4;
+    --teal: #3d7a5a; --teal-soft: #e3f0e8;
+    --violet: #4a6b52; --violet-soft: #e6efe8;
+    --line: #d4e0d0;
+    --radius-s: 8px; --radius-m: 14px; --radius-l: 22px;
+    --font-head: "Unbounded", "Segoe UI", sans-serif;
+    --font-body: "Inter", "Segoe UI", sans-serif;
+    --font-mono: "Fira Code", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color: var(--ink); font-family: var(--font-body); font-size: 19px; line-height: 1.55;
+  }
+  button { font: inherit; }
+  button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .m { font-family: var(--font-mono); font-weight: 600; }
+  .hero {
+    background: var(--navy);
+    background-image: radial-gradient(circle at 85% 15%, rgba(255,255,255,.07), transparent 55%);
+    color: #fff; padding: 52px 28px 56px; border-bottom: 6px solid var(--amber);
+  }
+  .hero-inner { max-width: 1080px; margin: 0 auto; }
+  h1 {
+    font-family: var(--font-head); font-weight: 700;
+    font-size: clamp(32px, 4.2vw, 48px); line-height: 1.12; margin: 0; max-width: 16ch;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 28px 100px; }
+  .topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 28px; }
+  .tag {
+    font-size: 15px; color: var(--navy); background: var(--paper);
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+  }
+  .note {
+    font-size: 16px; color: var(--ink-soft); background: var(--teal-soft);
+    border-left: 4px solid var(--teal); padding: 14px 20px;
+    border-radius: 0 var(--radius-s) var(--radius-s) 0; margin-bottom: 26px;
+  }
+  .note b { color: var(--ink); }
+  .problem { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-l); margin-bottom: 18px; overflow: hidden; }
+  .ph { display: flex; gap: 18px; align-items: flex-start; padding: 22px 26px; }
+  .pn {
+    flex: none; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--teal-soft); color: var(--teal);
+    font-family: var(--font-head); font-weight: 700; font-size: 19px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pt { font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--amber); margin-bottom: 6px; }
+  .ph p { margin: 0; }
+  .ph .subq { margin-top: 8px; }
+  details.answer { border-top: 1px solid var(--line); }
+  details.answer > summary {
+    list-style: none; cursor: pointer; padding: 14px 26px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-head); font-weight: 700; font-size: 15px;
+    color: var(--navy); background: #f3f7f3; user-select: none;
+  }
+  details.answer > summary::-webkit-details-marker { display: none; }
+  details.answer > summary::before { content: "▸"; color: var(--amber); transition: transform .15s; }
+  details.answer[open] > summary::before { transform: rotate(90deg); }
+  details.answer[open] > summary { border-bottom: 1px solid var(--line); }
+  .ac { padding: 18px 26px 22px; color: var(--ink-soft); background: #f7fbf7; }
+  .ac div { margin-bottom: 8px; }
+  .final {
+    display: inline-block; margin-top: 4px; font-family: var(--font-mono); font-weight: 700;
+    color: var(--teal); background: var(--teal-soft); padding: 8px 16px; border-radius: var(--radius-s);
+  }
+  footer { text-align: center; color: var(--ink-faint); font-size: 15px; margin-top: 48px; }
+  @media (max-width: 760px) { body { font-size: 17px; } }
+</style>
+</head>
+<body>
+<div class="hero"><div class="hero-inner">
+    <h1>Контрольная работа</h1>
+</div></div>
+
+<div class="wrap">
+  <div class="topics">
+    <span class="tag">описательная статистика</span><span class="tag">операции над событиями</span>
+    <span class="tag">классическая вероятность</span><span class="tag">правило умножения</span>
+    <span class="tag">независимость событий</span><span class="tag">треугольник Паскаля</span>
+  </div>
+  <div class="note">Каждая задача оценивается в <b>1 балл</b>. Итого 10 баллов. В задачах на вероятность ответ можно записывать обыкновенной дробью или десятичной.</div>
+
+  <div class="problem"><div class="ph"><div class="pn">1</div><div>
+    <div class="pt">описательная статистика · 1 балл</div>
+    <p>Дан ряд: 5, 8, 8, 9, 11, 8, 13. Найдите среднее арифметическое, моду, медиану и размах.</p>
+  </div></div>
+  <details class="answer"><summary>Показать решение</summary><div class="ac">
+    <div>Сумма: 5+8+8+9+11+8+13 = 62, n = 7, среднее 62/7 ≈ 8,86.</div>
+    <div>Чаще всего (3 раза) встречается 8 — это мода.</div>
+    <div>Упорядоченный ряд: 5, 8, 8, 8, 9, 11, 13. Средний (4-й) член равен 8. Размах: 13 − 5 = 8.</div>
+    <span class="final">x̄ = 62/7; Mo = 8; Me = 8; R = 8</span>
+  </div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">2</div><div>
+    <div class="pt">медиана · 1 балл</div>
+    <p>Упорядоченный ряд чисел 3, 6, x, 12, 15 имеет медиану 10. Найдите x.</p>
+  </div></div>
+  <details class="answer"><summary>Показать решение</summary><div class="ac">
+    <div>В ряду из пяти чисел медиана — средний (3-й) член, то есть x.</div>
+    <div>По условию медиана равна 10, значит x = 10.</div>
+    <span class="final">x = 10</span>
+  </div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">3</div><div>
+    <div class="pt">классическая вероятность · 1 балл</div>
+    <p>В коробке 4 красных, 3 синих и 5 зелёных шаров. Наугад вынимают один шар. Найдите вероятность того, что он <b>не</b> красный.</p>
+  </div></div>
+  <details class="answer"><summary>Показать решение</summary><div class="ac">
+    <div>Всего шаров: 4 + 3 + 5 = 12.</div>
+    <div>Не красных: 3 + 5 = 8, поэтому P = 8/12 = 2/3.</div>
+    <div>Иначе: P(красный) = 4/12 = 1/3, противоположное событие даёт 1 − 1/3 = 2/3.</div>
+    <span class="final">P = 2/3</span>
+  </div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">4</div><div>
+    <div class="pt">операции над событиями · 1 балл</div>
+    <p>Кубик бросают один раз. A — «выпало чётное число», B — «выпало число больше 3». Найдите P(A ∩ B) и P(A ∪ B).</p>
+  </div></div>
+  <details class="answer"><summary>Показать решение</summary><div class="ac">
+    <div>A = {2, 4, 6}, B = {4, 5, 6}.</div>
+    <div>A ∩ B = {4, 6}, значит P(A ∩ B) = 2/6 = 1/3.</div>
+    <div>A ∪ B = {2, 4, 5, 6}, значит P(A ∪ B) = 4/6 = 2/3.</div>
+    <span class="final">P(A ∩ B) = 1/3; P(A ∪ B) = 2/3</span>
+  </div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">5</div><div>
+    <div class="pt">несовместные события · 1 балл</div>
+    <p>Стрелок один раз стреляет по мишени. Вероятность попадания в «десятку» равна 0,15, а в «девятку» — 0,25. Эти исходы несовместны. Найдите вероятность попадания в «девятку» или в «десятку».</p>
+  </div></div>
+  <details class="answer"><summary>Показать решение</summary><div class="ac">
+    <div>Для несовместных событий P(A ∪ B) = P(A) + P(B).</div>
+    <div>P = 0,15 + 0,25 = 0,4.</div>
+    <span class="final">P = 0,4</span>
+  </div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">6</div><div>
+    <div class="pt">правило умножения · 1 балл</div>
+    <p>Сколько трёхзначных чисел можно составить из цифр 1, 2, 3, 4, 5, 6, если цифры в записи не повторяются?</p>
+  </div></div>
+  <details class="answer"><summary>Показать решение</summary><div class="ac">
+    <div>Первую цифру выбираем 6 способами, вторую — 5, третью — 4.</div>
+    <div>6 · 5 · 4 = 120.</div>
+    <span class="final">120 чисел</span>
+  </div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">7</div><div>
+    <div class="pt">независимость событий · 1 балл</div>
+    <p>Две монеты бросают независимо. Найдите вероятность того, что обе упадут орлом.</p>
+  </div></div>
+  <details class="answer"><summary>Показать решение</summary><div class="ac">
+    <div>Для каждой монеты P(орёл) = 1/2. Броски независимы.</div>
+    <div>P = 1/2 · 1/2 = 1/4.</div>
+    <span class="final">P = 1/4</span>
+  </div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">8</div><div>
+    <div class="pt">независимость · хотя бы одно · 1 балл</div>
+    <p>Стрелок попадает в мишень с вероятностью 0,7 при каждом выстреле. Он делает два независимых выстрела. Найдите вероятность того, что он попадёт хотя бы один раз.</p>
+  </div></div>
+  <details class="answer"><summary>Показать решение</summary><div class="ac">
+    <div>Вероятность промаха: 1 − 0,7 = 0,3.</div>
+    <div>Два промаха: 0,3 · 0,3 = 0,09.</div>
+    <div>«Хотя бы одно попадание» = 1 − 0,09 = 0,91.</div>
+    <span class="final">P = 0,91</span>
+  </div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">9</div><div>
+    <div class="pt">треугольник Паскаля · вероятность · 1 балл</div>
+    <p>Монету бросают 5 раз. Найдите вероятность того, что орёл выпадет ровно 2 раза.</p>
+  </div></div>
+  <details class="answer"><summary>Показать решение</summary><div class="ac">
+    <div>Всего исходов: 2⁵ = 32.</div>
+    <div>Строка n = 5 треугольника Паскаля: 1, 5, 10, 10, 5, 1. Число с k = 2 равно 10.</div>
+    <div>P = 10/32 = 5/16.</div>
+    <span class="final">P = 5/16</span>
+  </div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">10</div><div>
+    <div class="pt">сочетания · треугольник Паскаля · 1 балл</div>
+    <p>Из 6 учеников нужно выбрать трёх дежурных. Сколькими способами это можно сделать?</p>
+  </div></div>
+  <details class="answer"><summary>Показать решение</summary><div class="ac">
+    <div>Порядок выбора не важен — берём число сочетаний C(6, 3) из строки n = 6.</div>
+    <div>Строка n = 6: 1, 6, 15, 20, 15, 6, 1. На месте k = 3 стоит 20.</div>
+    <div>Проверка: 6·5·4 / (1·2·3) = 20.</div>
+    <span class="final">20 способов</span>
+  </div></details></div>
+
+  <footer>Контрольная работа</footer>
+</div>
+</body>
+</html>
