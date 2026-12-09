@@ -1,0 +1,47 @@
+{
+  "subjects": [
+    { "id": "informatika", "title": "Информатика" },
+    { "id": "algebra", "title": "Алгебра" },
+    { "id": "geometriya", "title": "Геометрия" },
+    { "id": "vis", "title": "ВИС" }
+  ],
+  "grades": [5, 6, 7, 8, 9],
+  "materials": [
+    {
+      "id": "algoritmy",
+      "title": "Линейный алгоритм",
+      "subject": "informatika",
+      "grade": 7,
+      "type": "html",
+      "href": "/materials/informatika/7/algoritmy/index.html",
+      "summary": "Образец. Пошаговое исполнение короткого алгоритма с тремя стаканами."
+    },
+    {
+      "id": "drobi",
+      "title": "Сложение дробей",
+      "subject": "algebra",
+      "grade": 6,
+      "type": "html",
+      "href": "/materials/algebra/6/drobi/index.html",
+      "summary": "Образец. Общий знаменатель и проверка ответа."
+    },
+    {
+      "id": "uravneniya-stepeni",
+      "title": "Уравнения третьей и четвёртой степени",
+      "subject": "algebra",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/algebra/9/uravneniya-stepeni/index.html",
+      "summary": "Разложение на множители: общая формула не нужна, каждый множитель приравнивается к нулю."
+    },
+    {
+      "id": "ugly-treugolnika",
+      "title": "Сумма углов треугольника",
+      "subject": "geometriya",
+      "grade": 8,
+      "type": "pdf",
+      "href": "/materials/geometriya/8/ugly-treugolnika/list.pdf",
+      "summary": "Образец. Короткий лист с формулировкой и упражнением."
+    }
+  ]
+}

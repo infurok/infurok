@@ -4,6 +4,8 @@
  * 2. В public/catalog.json, в массив materials, дописывается объект.
  */
 
+import { publicUrl } from './publicUrl'
+
 export type Subject = {
   id: string
   title: string
@@ -130,7 +132,7 @@ export function parseCatalog(input: unknown): Catalog {
 }
 
 export async function loadCatalog(): Promise<Catalog> {
-  const response = await fetch('/catalog.json')
+  const response = await fetch(publicUrl('/catalog.json'))
   if (!response.ok) throw new Error('Каталог недоступен')
   return parseCatalog(await response.json())
 }
