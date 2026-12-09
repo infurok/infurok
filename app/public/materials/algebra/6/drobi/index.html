@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Сложение дробей</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <p class="sample">Образец</p>
+      <h1>Сложение дробей</h1>
+      <p>Чтобы сложить дроби с разными знаменателями, их приводят к общему знаменателю.</p>
+      <p class="work">1/2 + 1/3 = 3/6 + 2/6 = 5/6</p>
+      <form id="practice">
+        <label for="answer">Найдите сумму 1/4 + 1/6</label>
+        <div class="row">
+          <input id="answer" name="answer" type="text" inputmode="text" autocomplete="off" />
+          <button type="submit">Проверить</button>
+        </div>
+      </form>
+      <p class="result" id="result" role="status"></p>
+    </main>
+    <script src="check.js"></script>
+  </body>
+</html>
