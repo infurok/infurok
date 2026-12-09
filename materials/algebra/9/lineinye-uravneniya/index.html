@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Линейные уравнения. Решение линейных уравнений</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfdfb;--paper:#fff;--grid:#e7ecef;--ink:#16233a;--soft:#3f4f66;--faint:#7c8aa0;--navy:#1e3a5f;--deep:#142a45;--amber:#e2711d;--amber-s:#fdeee0;--teal:#0f766e;--teal-s:#e3f4f1;--violet:#5b4b8a;--violet-s:#ece8f6;--line:#dfe4ea;--rs:8px;--rm:14px;--rl:22px;--head:"Unbounded","Segoe UI",sans-serif;--body:"Inter","Segoe UI",sans-serif;--mono:"Fira Code",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#fdfdfb;--paper:#fff;--ink:#16233a}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/40px 40px,var(--bg);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.55;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 100px}
+.hero{background:var(--navy);background-image:radial-gradient(circle at 85% 15%,rgba(255,255,255,.07),transparent 55%);color:#fff;padding:56px 28px 64px;border-bottom:6px solid var(--amber)}
+.hero-inner{max-width:1080px;margin:0 auto}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.pill{font-family:var(--mono);font-size:15px;font-weight:600;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#eaf0fb}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(32px,4.2vw,50px);line-height:1.12;margin:0;max-width:18ch}
+.lede{font-size:21px;color:#cbd8ee;max-width:62ch;margin:0}
+.meta{display:flex;gap:36px;flex-wrap:wrap;margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.16)}
+.meta .num{font-family:var(--head);font-size:26px;font-weight:700}
+.meta .lbl{font-size:15px;color:#a9b9d6}
+section.block{padding-top:64px}
+.bh{display:flex;align-items:baseline;gap:18px;margin-bottom:30px}
+.idx{font-family:var(--head);font-size:46px;font-weight:800;color:var(--amber);line-height:1}
+.bh h2{font-family:var(--head);font-size:clamp(24px,3vw,32px);font-weight:700;margin:0;color:var(--deep)}
+.sub{color:var(--faint);font-size:17px;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--rm);padding:24px 26px}
+.card h3{font-family:var(--head);font-size:18px;margin:0 0 12px;color:var(--teal)}
+.card ul{margin:0;padding-left:20px}.card li{margin-bottom:8px}.card li:last-child{margin:0}
+.card .term{font-family:var(--head);font-size:19px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.card p{margin:0 0 12px;color:var(--soft)}.card p:last-child{margin:0}
+.note{margin-top:18px;font-size:16px;color:var(--soft);background:var(--teal-s);border-left:4px solid var(--teal);padding:14px 20px;border-radius:0 var(--rs) var(--rs) 0}
+.note.am{background:var(--amber-s);border-color:var(--amber)}
+.formula{display:inline-block;font-family:var(--mono);font-size:19px;font-weight:600;background:var(--amber-s);color:#8a4409;padding:10px 16px;border-radius:var(--rs);margin:4px 0}
+.plan{display:grid;gap:10px}
+.plan div{display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--rm);padding:12px 20px}
+.plan b{font-family:var(--mono);color:var(--amber);font-size:18px}
+.plan .hl{background:var(--violet-s);border-color:#cfc6e8}.plan .hl b{color:var(--violet)}
+.cases .card{text-align:center}
+.cases .cond{font-family:var(--mono);font-weight:700;font-size:18px;color:var(--navy-deep,#142a45);background:var(--amber-s);display:inline-block;padding:6px 14px;border-radius:var(--rs);margin-bottom:12px}
+.cases .res{font-weight:700;color:var(--teal)}
+.example{background:var(--deep);color:#eef2fa;border-radius:var(--rl);padding:32px 34px;margin:32px 0 8px}
+.tag{font-family:var(--mono);font-size:14px;color:#9db3d9;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.example h4{font-family:var(--head);font-size:20px;margin:0;color:#fff}
+.steps{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:30px 1fr auto;gap:14px;align-items:center;padding:12px 16px;background:rgba(255,255,255,.05);border-radius:var(--rs)}
+.step .n{font-family:var(--head);color:var(--amber);font-weight:700}
+.step .res{font-family:var(--mono);font-weight:700;color:#fff}
+.alg{counter-reset:s;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.alg li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--rm);padding:16px 22px}
+.alg li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--teal-s);color:var(--teal);font-family:var(--head);font-weight:700;display:flex;align-items:center;justify-content:center}
+.alg b{color:var(--navy)}.alg i{font-style:normal;font-family:var(--mono);font-size:16px;color:var(--faint)}
+.problem{background:var(--paper);border:1px solid var(--line);border-radius:var(--rl);margin-bottom:22px;overflow:hidden}
+.ph{display:flex;gap:18px;align-items:flex-start;padding:26px 28px}
+.pn{flex:none;width:48px;height:48px;border-radius:50%;background:var(--teal-s);color:var(--teal);font-family:var(--head);font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center}
+.pt{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--amber);margin-bottom:6px}
+.ph p{margin:0}
+.rev .pn{background:var(--violet-s);color:var(--violet)}
+.m{font-family:var(--mono);font-weight:600;white-space:nowrap}
+details.answer{border-top:1px solid var(--line)}
+details.answer>summary{list-style:none;cursor:pointer;padding:16px 28px;display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;font-size:15px;color:var(--navy);background:#f7f9fc;user-select:none}
+details.answer>summary::-webkit-details-marker{display:none}
+details.answer>summary::before{content:"▸";color:var(--amber);transition:transform .15s;font-size:14px}
+details.answer[open]>summary::before{transform:rotate(90deg)}
+details.answer[open]>summary{border-bottom:1px solid var(--line)}
+.ac{padding:22px 28px 26px;color:var(--soft);background:#fbfcfe}
+.ac div{margin-bottom:10px}
+.final{display:inline-block;margin-top:6px;font-family:var(--mono);font-weight:700;color:var(--teal);background:var(--teal-s);padding:8px 16px;border-radius:var(--rs)}
+.timer{display:flex;align-items:center;gap:24px;flex-wrap:wrap;background:var(--violet);color:#fff;border-radius:var(--rl);padding:24px 32px;margin-bottom:26px}
+.timer .clock{font-family:var(--mono);font-weight:600;font-size:64px;line-height:1;min-width:190px}
+.timer .clock.end{color:#ffd9b8}
+.timer p{margin:0;flex:1;min-width:200px;color:#e6e0f6;font-size:17px}
+.timer button{font-family:var(--head);font-size:14px;font-weight:700;border:0;border-radius:var(--rs);padding:12px 20px;cursor:pointer;background:#fff;color:var(--violet)}
+.timer button.ghost{background:rgba(255,255,255,.15);color:#fff}
+.cheat{background:linear-gradient(135deg,var(--violet-s),#fff);border:1px solid var(--line);border-radius:var(--rl);padding:34px 36px;margin-top:10px}
+.cheat h2{font-family:var(--head);font-size:26px;margin:0 0 22px;color:var(--violet)}
+.ci{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:18px}
+.ci .k{color:var(--soft)}.ci .v{font-family:var(--mono);font-weight:700;color:var(--deep);white-space:nowrap}
+.cg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 40px}
+footer{text-align:center;color:var(--faint);font-size:15px;margin-top:70px}
+@media(max-width:760px){.grid2,.grid3,.cg{grid-template-columns:1fr}body{font-size:17px}.plan div{grid-template-columns:70px 1fr}.timer .clock{font-size:48px}}
+</style>
+</head>
+<body>
+
+<div class="hero"><div class="hero-inner">
+    <h1>Линейные уравнения. Решение линейных уравнений</h1>
+  
+  </div></div>
+
+<div class="wrap">
+
+<section class="block">
+  <div class="bh"><span class="idx">0</span><div><h2>Цели</h2><div class="sub">Что должно остаться в тетради у каждого ученика</div></div></div>
+  <div class="grid2">
+    <div class="card"><h3>Знать</h3><ul>
+      <li>Определения уравнения, корня уравнения, линейного уравнения</li>
+      <li>Свойства равносильных преобразований уравнений</li>
+      <li>Три случая для уравнения <span class="m">ax = b</span></li></ul></div>
+    <div class="card"><h3>Уметь</h3><ul>
+      <li>Решать линейные уравнения со скобками и дробями</li>
+      <li>Определять, сколько корней имеет уравнение</li>
+      <li>Составлять линейное уравнение по условию задачи</li></ul></div>
+  </div>
+  <div class="note">Тема относится к содержательной линии «Уравнения и неравенства» ФГОС ООО и лежит в основе заданий ОГЭ, где нужно решить уравнение или составить его по тексту.</div>
+  </section>
+
+<section class="block">
+  <div class="bh"><span class="idx">1</span><div><h2>Что такое линейное уравнение</h2><div class="sub">Определения и три случая</div></div></div>
+  <div class="grid2">
+    <div class="card"><div class="term">Корень уравнения</div><p>Значение переменной, при подстановке которого уравнение обращается в верное числовое равенство. Решить уравнение — найти все его корни или показать, что их нет.</p></div>
+    <div class="card"><div class="term">Линейное уравнение</div><p>Уравнение вида</p><div class="formula">ax = b</div><p style="margin-top:10px">где x — переменная, a и b — некоторые числа. Любое уравнение с одной переменной, которое преобразованиями сводится к такому виду, тоже называют линейным.</p></div>
+  </div>
+  <div class="card" style="margin-top:20px"><div class="term">Равносильные преобразования</div>
+    <p>Корни уравнения не изменятся, если:</p>
+    <ul style="margin:0;padding-left:20px;color:var(--soft)">
+      <li style="margin-bottom:6px">перенести слагаемое из одной части в другую, <b>изменив его знак</b>;</li>
+      <li style="margin-bottom:6px">обе части умножить или разделить на <b>одно и то же число, не равное нулю</b>;</li>
+      <li>раскрыть скобки и привести подобные слагаемые.</li></ul></div>
+
+  <h3 style="font-family:var(--head);font-size:22px;color:var(--deep);margin:38px 0 6px">Сколько корней у уравнения ax = b</h3>
+  <div class="grid3 cases" style="margin-top:16px">
+    <div class="card"><span class="cond">a ≠ 0</span><p class="res">один корень</p><p>Делим обе части на a:</p><div class="formula">x = b / a</div><p style="margin-top:10px">Пример: 5x = 20, x = 4</p></div>
+    <div class="card"><span class="cond">a = 0, b = 0</span><p class="res">корней бесконечно много</p><p>Уравнение 0·x = 0 верно при любом x.</p><p>Корень — <b>любое число</b></p></div>
+    <div class="card"><span class="cond">a = 0, b ≠ 0</span><p class="res">корней нет</p><p>Уравнение 0·x = 5 не обращается в верное равенство ни при каком x.</p><p>Ответ: <b>корней нет</b></p></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="bh"><span class="idx">2</span><div><h2>Алгоритм решения</h2><div class="sub">Одна схема для любого линейного уравнения</div></div></div>
+  <ol class="alg">
+    <li><span><b>Избавиться от дробей:</b> умножить обе части на общий знаменатель. <i>(если дробей нет — пропустить)</i></span></li>
+    <li><span><b>Раскрыть скобки</b>, помня о знаках перед ними.</span></li>
+    <li><span><b>Перенести</b> слагаемые с x влево, числа вправо, меняя знаки.</span></li>
+    <li><span><b>Привести подобные</b> и получить уравнение вида ax = b.</span></li>
+    <li><span><b>Разобрать случай:</b> a ≠ 0 — разделить на a; a = 0 — смотреть на b.</span></li>
+    <li><span><b>Проверить</b> корень подстановкой в исходное уравнение.</span></li>
+  </ol>
+
+  <div class="example">
+    <div class="tag">Разбор у доски</div>
+    <h4>Решите уравнение 3(x − 2) = 2x + 5</h4>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><span>Раскрываем скобки</span><span class="res">3x − 6 = 2x + 5</span></div>
+      <div class="step"><span class="n">2</span><span>Переносим: 3x − 2x = 5 + 6</span><span class="res">x = 11</span></div>
+      <div class="step"><span class="n">3</span><span>Проверка: 3·(11 − 2) = 27 и 2·11 + 5 = 27</span><span class="res">27 = 27 ✓</span></div>
+    </div>
+  </div>
+  <div class="note am">Самые частые ошибки: забыть сменить знак при переносе и не умножить на общий знаменатель <b>каждое</b> слагаемое, в том числе целое число без дроби.</div>
+</section>
+
+<section class="block">
+  <div class="bh"><span class="idx">3</span><div><h2>Задачи в формате ОГЭ</h2><div class="sub">Сначала решаем сами, затем сверяем ответ</div></div></div>
+
+  <div class="problem"><div class="ph"><div class="pn">1</div><div><div class="pt">решение уравнения</div><p>Решите уравнение <span class="m">7 − 2x = 3x − 8</span>.</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>Переносим: <span class="m">−2x − 3x = −8 − 7</span>, то есть <span class="m">−5x = −15</span>.</div>
+      <div>Делим на −5: <span class="m">x = 3</span>. Проверка: 7 − 6 = 1 и 9 − 8 = 1.</div>
+      <span class="final">Ответ: 3</span></div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">2</div><div><div class="pt">уравнение с дробями</div><p>Решите уравнение <span class="m">(x + 1)/2 − (x − 3)/3 = 2</span>.</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>Общий знаменатель 6. Умножаем обе части: <span class="m">3(x + 1) − 2(x − 3) = 12</span>.</div>
+      <div>Раскрываем скобки: <span class="m">3x + 3 − 2x + 6 = 12</span>, откуда <span class="m">x + 9 = 12</span>.</div>
+      <span class="final">Ответ: 3</span></div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">3</div><div><div class="pt">число корней · бесконечно много</div><p>Решите уравнение <span class="m">2(3x − 1) − 4 = 6x − 6</span>.</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>Раскрываем скобки: <span class="m">6x − 2 − 4 = 6x − 6</span>, то есть <span class="m">6x − 6 = 6x − 6</span>.</div>
+      <div>После переноса: <span class="m">0·x = 0</span> — верно при любом x.</div>
+      <span class="final">Ответ: любое число</span></div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">4</div><div><div class="pt">число корней · корней нет</div><p>Решите уравнение <span class="m">3x + 5 = 3(x − 1)</span>.</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>Раскрываем скобки: <span class="m">3x + 5 = 3x − 3</span>.</div>
+      <div>После переноса: <span class="m">0·x = −8</span> — равенство неверно ни при каком x.</div>
+      <span class="final">Ответ: корней нет</span></div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">5</div><div><div class="pt">текстовая задача</div><p>В трёх коробках 48 карандашей. Во второй на 4 карандаша больше, чем в первой, а в третьей — вдвое больше, чем в первой. Сколько карандашей в первой коробке?</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>Пусть в первой коробке x карандашей, во второй x + 4, в третьей 2x.</div>
+      <div><span class="m">x + (x + 4) + 2x = 48</span>, откуда <span class="m">4x = 44</span>.</div>
+      <span class="final">Ответ: 11 карандашей</span></div></details></div>
+</section>
+
+<section class="block" id="review">
+  <div class="bh"><span class="idx" style="color:var(--violet)">4</span><div><h2>Пять заданий из предыдущих тем</h2><div class="sub">Действительные числа, координатная прямая, приближённые значения и округление</div></div></div>
+  
+  <div class="problem rev"><div class="ph"><div class="pn">1</div><div><div class="pt">оценка значения корня</div><p>Между какими числами заключено число <span class="m">√45</span>? 1) 5 и 6 &nbsp; 2) 6 и 7 &nbsp; 3) 7 и 8 &nbsp; 4) 8 и 9</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div><span class="m">36 &lt; 45 &lt; 49</span>, значит <span class="m">6 &lt; √45 &lt; 7</span>.</div><span class="final">Ответ: 2</span></div></details></div>
+
+  <div class="problem rev"><div class="ph"><div class="pn">2</div><div><div class="pt">сравнение чисел</div><p>Сравните числа <span class="m">2√5</span> и <span class="m">4,5</span>.</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>Оба числа положительные, сравним квадраты: <span class="m">(2√5)² = 20</span>, <span class="m">4,5² = 20,25</span>.</div><span class="final">Ответ: 2√5 &lt; 4,5</span></div></details></div>
+
+  <div class="problem rev"><div class="ph"><div class="pn">3</div><div><div class="pt">вычисление</div><p>Найдите значение выражения <span class="m">(√7 − √3)(√7 + √3)</span>.</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>Формула разности квадратов: <span class="m">7 − 3 = 4</span>.</div><span class="final">Ответ: 4</span></div></details></div>
+
+  <div class="problem rev"><div class="ph"><div class="pn">4</div><div><div class="pt">округление</div><p>Округлите число <span class="m">38 472</span> до сотен, а число <span class="m">6,0749</span> до сотых.</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>38 4|72: решающая цифра 7, значит 4 → 5, остальное заменяем нулями. 6,07|49: решающая цифра 4, цифру 7 не меняем.</div><span class="final">Ответ: 38 500; 6,07</span></div></details></div>
+
+  <div class="problem rev"><div class="ph"><div class="pn">5</div><div><div class="pt">относительная погрешность</div><p>Длину доски измерили и получили 40 см с абсолютной погрешностью 0,4 см. Найдите относительную погрешность измерения.</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div><span class="m">δ = 0,4 / 40 · 100 % = 1 %</span>.</div><span class="final">Ответ: 1 %</span></div></details></div>
+</section>
+
+<section class="block">
+  <div class="cheat"><h2>Шпаргалка урока</h2>
+    <div class="cg">
+      <div class="ci"><span class="k">Вид уравнения</span><span class="v">ax = b</span></div>
+      <div class="ci"><span class="k">a ≠ 0</span><span class="v">x = b / a</span></div>
+      <div class="ci"><span class="k">a = 0, b = 0</span><span class="v">любое x</span></div>
+      <div class="ci"><span class="k">a = 0, b ≠ 0</span><span class="v">корней нет</span></div>
+      <div class="ci"><span class="k">Перенос слагаемого</span><span class="v">знак меняется</span></div>
+      <div class="ci"><span class="k">Дроби в уравнении</span><span class="v">× общий знаменатель</span></div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:26px"><b>Домашнее задание.</b> Решить три уравнения из тетради: одно со скобками, одно с дробями и одно, у которого корней нет или их бесконечно много; составить и решить одну текстовую задачу.</div>
+</section>
+
+<footer>Линейные уравнения. Решение линейных уравнений</footer>
+</div>
+</body>
+</html>

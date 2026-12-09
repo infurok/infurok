@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Приближённые значения. Точность приближения. Округление чисел</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdfdfb;
+    --paper: #ffffff;
+    --grid-line: #e7ecef;
+    --ink: #16233a;
+    --ink-soft: #3f4f66;
+    --ink-faint: #7c8aa0;
+    --navy: #1e3a5f;
+    --navy-deep: #142a45;
+    --amber: #e2711d;
+    --amber-soft: #fdeee0;
+    --amber-ink: #8a4409;
+    --teal: #0f766e;
+    --teal-soft: #e3f4f1;
+    --violet: #5b4b8a;
+    --violet-soft: #ece8f6;
+    --line: #dfe4ea;
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 22px;
+    --font-head: "Unbounded", "Segoe UI", sans-serif;
+    --font-body: "Inter", "Segoe UI", sans-serif;
+    --font-mono: "Fira Code", ui-monospace, monospace;
+  }
+  :root:not([data-theme="light"]) { }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #fdfdfb; --paper: #ffffff; --ink: #16233a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 19px;
+    line-height: 1.55;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  img, svg { max-width: 100%; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px 100px; }
+  .m { font-family: var(--font-mono); font-weight: 600; }
+
+  .hero {
+    background: var(--navy);
+    background-image:
+      radial-gradient(circle at 85% 15%, rgba(255,255,255,0.07), transparent 55%),
+      radial-gradient(circle at 10% 90%, rgba(255,255,255,0.05), transparent 45%);
+    color: #fff;
+    padding: 56px 28px 64px;
+    border-bottom: 6px solid var(--amber);
+  }
+  .hero-inner { max-width: 1080px; margin: 0 auto; }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(32px, 4.2vw, 48px);
+    line-height: 1.12;
+    margin: 0;
+    max-width: 22ch;
+  }
+
+  section.block { padding-top: 64px; }
+  .block-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 30px; }
+  .block-head .idx {
+    font-family: var(--font-head); font-size: 46px; font-weight: 800;
+    color: var(--amber); line-height: 1; min-width: 2ch;
+  }
+  .block-head h2 {
+    font-family: var(--font-head); font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700; margin: 0; color: var(--navy-deep);
+  }
+  .block-head .sub { color: var(--ink-faint); font-size: 17px; margin-top: 4px; }
+
+  .goals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .goals-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .goal-card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-m); padding: 26px 28px;
+  }
+  .goal-card h3 { font-family: var(--font-head); font-size: 18px; margin: 0 0 12px; color: var(--teal); }
+  .goal-card ul, .goal-card ol { margin: 0; padding-left: 20px; }
+  .goal-card li { margin-bottom: 8px; }
+  .goal-card li:last-child { margin-bottom: 0; }
+  .fgos-note {
+    margin-top: 18px; font-size: 16px; color: var(--ink-soft);
+    background: var(--teal-soft); border-left: 4px solid var(--teal);
+    padding: 14px 20px; border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  }
+  .fgos-note.am { background: var(--amber-soft); border-left-color: var(--amber); }
+  .fgos-note.top { margin-top: 0; }
+  .fgos-note b { color: var(--ink); }
+
+  .def-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .def-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .def-card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-m); padding: 24px 26px;
+  }
+  .def-card .term {
+    font-family: var(--font-head); font-size: 20px; font-weight: 700;
+    color: var(--navy); margin-bottom: 10px;
+  }
+  .def-card p { margin: 0 0 12px; color: var(--ink-soft); }
+  .def-card p:last-child { margin-bottom: 0; }
+  .formula {
+    display: inline-block; font-family: var(--font-mono); font-size: 17px; font-weight: 600;
+    background: var(--amber-soft); color: var(--amber-ink);
+    padding: 10px 16px; border-radius: var(--radius-s); margin: 4px 0;
+  }
+  .formula.center { display: table; margin-left: auto; margin-right: auto; }
+  .gap-top { margin-top: 20px; }
+  .mid-h {
+    font-family: var(--font-head); font-size: 22px; color: var(--navy-deep);
+    margin: 36px 0 16px;
+  }
+
+  .alg { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
+  .alg li {
+    counter-increment: s;
+    display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: center;
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-m); padding: 16px 22px;
+  }
+  .alg li::before {
+    content: counter(s); width: 40px; height: 40px; border-radius: 50%;
+    background: var(--teal-soft); color: var(--teal);
+    font-family: var(--font-head); font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .alg b { color: var(--navy); }
+  .split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; }
+  .stack { display: grid; gap: 20px; }
+
+  .example {
+    background: var(--navy-deep); color: #eef2fa;
+    border-radius: var(--radius-l); padding: 32px 34px; margin: 0 0 20px;
+  }
+  .example .tag {
+    font-family: var(--font-mono); font-size: 14px; color: #9db3d9;
+    text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px;
+  }
+  .example h4 { font-family: var(--font-head); font-size: 20px; margin: 0 0 16px; color: #fff; }
+  .data-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .data-chip {
+    font-family: var(--font-mono); font-size: 19px; font-weight: 600;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: var(--radius-s); padding: 8px 16px;
+  }
+  .example .steps { display: grid; gap: 12px; }
+  .example .step {
+    display: grid; grid-template-columns: 30px 1fr auto; gap: 14px; align-items: center;
+    padding: 12px 16px; background: rgba(255,255,255,0.05); border-radius: var(--radius-s);
+  }
+  .example .step .n { font-family: var(--font-head); color: var(--amber); font-weight: 700; }
+  .example .step .res { font-family: var(--font-mono); font-weight: 700; color: #fff; white-space: nowrap; }
+
+  .widget {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-l); padding: 26px 28px 28px; margin-top: 28px;
+  }
+  .widget h3 { font-family: var(--font-head); font-size: 20px; margin: 0 0 6px; color: var(--navy-deep); }
+  .widget .hint { color: var(--ink-faint); margin: 0 0 16px; font-size: 16px; }
+  .choice-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .choice {
+    font-family: var(--font-head); font-size: 15px; font-weight: 700;
+    border: 1px solid var(--line); background: #f7f9fc; color: var(--navy);
+    border-radius: 999px; padding: 10px 18px; cursor: pointer;
+  }
+  .choice.eq { font-family: var(--font-mono); font-weight: 600; font-size: 16px; }
+  .choice:hover { border-color: var(--navy); }
+  .choice[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .stage {
+    background: #f7f9fc; border: 1px solid var(--line); border-radius: var(--radius-m);
+    padding: 8px 12px 4px;
+  }
+  .stage svg { display: block; width: 100%; height: auto; }
+  .wread { margin: 14px 0 0; color: var(--ink-soft); }
+  .center-formula { text-align: center; margin: 14px 0 0; }
+
+  .sv-t { font-family: "Fira Code", ui-monospace, monospace; font-weight: 600; fill: #16233a; }
+  .sv-s { font-family: Inter, "Segoe UI", sans-serif; font-weight: 500; fill: #7c8aa0; }
+  .sv-m { font-family: "Fira Code", ui-monospace, monospace; font-weight: 600; fill: #16233a; }
+  .sv-note { font-family: Inter, "Segoe UI", sans-serif; font-weight: 600; fill: #e2711d; }
+  .ruler-note { display: none; margin: 0 0 10px; color: var(--amber-ink); font-weight: 600; }
+  .ruler-note .m { white-space: nowrap; }
+  .sv-teal { font-family: Inter, "Segoe UI", sans-serif; font-weight: 700; fill: #0f766e; }
+
+  .k { color: var(--teal); font-weight: 700; }
+  .d {
+    background: var(--amber-soft); color: var(--amber-ink); border-radius: 4px;
+    padding: 0 0.2em; box-shadow: inset 0 -2px 0 var(--amber); font-weight: 700;
+  }
+  .x {
+    color: var(--ink-faint); text-decoration: line-through;
+    text-decoration-color: var(--amber); text-decoration-thickness: 2px;
+  }
+  .emph { font-family: var(--font-head); font-weight: 700; color: var(--amber); font-size: 0.92em; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 28px 0 14px; font-weight: 600; color: var(--ink-soft); }
+  .exs { display: grid; gap: 12px; }
+  .ex-row {
+    display: grid; grid-template-columns: minmax(8rem, 1fr) auto minmax(5rem, 0.8fr) 1.6fr;
+    gap: 16px; align-items: center; background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-m); padding: 14px 20px;
+  }
+  .ex-row .n, .ex-row .r { font-size: 22px; }
+  .ex-row .r { color: var(--navy); }
+  .ex-row .ar { color: var(--ink-faint); font-size: 22px; }
+  .ex-row .why { color: var(--ink-soft); font-size: 16px; }
+
+  .note-line {
+    margin: 12px 0 0; padding: 10px 14px; background: var(--amber-soft);
+    border-radius: var(--radius-s); color: var(--amber-ink); font-weight: 600;
+  }
+
+  .qa {
+    display: block; width: 100%; text-align: left; cursor: pointer;
+    background: var(--paper); color: var(--ink); border: 1px solid var(--line);
+    border-radius: var(--radius-m); padding: 16px 18px;
+  }
+  .qa:hover { border-color: var(--navy); }
+  .qa .q { display: block; font-weight: 600; }
+  .qa.big .q { font-size: 20px; line-height: 1.4; }
+  .qa .hint { display: block; margin-top: 6px; color: var(--ink-faint); font-size: 15px; }
+  .qa .a { display: none; margin-top: 10px; font-weight: 600; color: var(--teal); }
+  .qa.open { background: var(--teal-soft); border-color: var(--teal); }
+  .qa.open .a { display: block; }
+  .qa.open .hint { display: none; }
+  .pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .warm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .warm-grid .q { font-size: 22px; }
+
+  .field-label {
+    display: block; font-family: var(--font-head); font-weight: 700;
+    font-size: 14px; color: var(--navy); margin-bottom: 8px;
+  }
+  .tr-row { display: flex; flex-wrap: wrap; gap: 22px 28px; align-items: flex-end; margin-bottom: 8px; }
+  #num {
+    font-family: var(--font-mono); font-weight: 600; font-size: 28px;
+    width: min(100%, 16rem); padding: 8px 14px; border: 1px solid var(--line);
+    border-radius: var(--radius-m); background: #f7f9fc; color: var(--navy);
+  }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 4px; }
+  .tile {
+    background: #f7f9fc; border: 1px solid var(--line); border-radius: var(--radius-m); padding: 14px 16px;
+  }
+  .tile .lab { font-family: var(--font-head); font-size: 13px; color: var(--ink-faint); }
+  .tile .val { font-size: 22px; color: var(--navy); margin: 4px 0; line-height: 1.3; }
+  .tile .note { font-size: 14px; color: var(--ink-soft); }
+  .tile.res { background: var(--teal-soft); border-color: transparent; }
+  .tile.res .val { color: var(--teal); }
+  .tile.err {
+    background: var(--amber-soft); border-color: transparent; grid-column: 1 / -1;
+    color: var(--amber-ink); font-weight: 600;
+  }
+  #trLine { margin-top: 16px; }
+
+  .mist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .mist {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-l); overflow: hidden;
+  }
+  .mist h3 {
+    margin: 0; padding: 16px 20px; font-family: var(--font-head); font-size: 16px;
+    font-weight: 700; color: var(--navy); background: #f7f9fc; border-bottom: 1px solid var(--line);
+  }
+  .mist-cols { display: grid; grid-template-columns: 1fr 1fr; }
+  .mist-cols > div { padding: 16px 18px; }
+  .mist-cols .no { background: var(--amber-soft); }
+  .mist-cols .yes { background: var(--teal-soft); }
+  .mist-cols b { display: block; margin-bottom: 6px; font-family: var(--font-head); font-size: 13px; }
+  .mist-cols .no b { color: var(--amber-ink); }
+  .mist-cols .yes b { color: var(--teal); }
+
+  .problem {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-l); margin-bottom: 22px; overflow: hidden;
+  }
+  .problem-head { display: flex; gap: 18px; align-items: flex-start; padding: 26px 28px; }
+  .problem-num {
+    flex: none; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--teal-soft); color: var(--teal);
+    font-family: var(--font-head); font-weight: 700; font-size: 19px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .problem.oge .problem-num { background: var(--amber-soft); color: var(--amber-ink); }
+  .problem.rev .problem-num { background: var(--violet-soft); color: var(--violet); }
+  .problem-body { flex: 1; }
+  .problem-body .ptype {
+    font-family: var(--font-mono); font-size: 13px; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--amber); margin-bottom: 6px;
+  }
+  .problem-body p { margin: 0; font-size: 19px; }
+  details.answer { border-top: 1px solid var(--line); }
+  details.answer > summary {
+    list-style: none; cursor: pointer; padding: 16px 28px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-head); font-weight: 700; font-size: 15px;
+    color: var(--navy); background: #f7f9fc; user-select: none;
+  }
+  details.answer > summary::-webkit-details-marker { display: none; }
+  details.answer > summary::before {
+    content: "▸"; color: var(--amber); transition: transform 0.15s ease; font-size: 14px;
+  }
+  details.answer[open] > summary::before { transform: rotate(90deg); }
+  details.answer[open] > summary { border-bottom: 1px solid var(--line); }
+  .answer-content { padding: 22px 28px 26px; color: var(--ink-soft); background: #fbfcfe; }
+  .answer-content .solve-line { margin-bottom: 10px; }
+  .answer-content .final {
+    display: inline-block; margin-top: 6px; font-family: var(--font-mono); font-weight: 700;
+    color: var(--teal); background: var(--teal-soft); padding: 8px 16px; border-radius: var(--radius-s);
+  }
+
+  .quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .qz {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-l); padding: 22px 24px;
+  }
+  .qz h3 {
+    font-family: var(--font-head); font-size: 18px; margin: 0 0 12px;
+    color: var(--navy-deep); line-height: 1.35;
+  }
+  .opt {
+    display: block; width: 100%; text-align: left; cursor: pointer;
+    padding: 10px 14px; margin: 8px 0; border: 1px solid var(--line);
+    border-radius: var(--radius-s); background: #f7f9fc; color: var(--navy);
+  }
+  .opt:hover:not(:disabled) { border-color: var(--navy); }
+  .opt:disabled { cursor: default; }
+  .opt.right { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+  .opt.wrong { background: var(--amber-soft); border-color: var(--amber); color: var(--amber-ink); }
+  .qz .why {
+    display: none; margin-top: 12px; padding: 12px 16px;
+    background: var(--violet-soft); border-radius: var(--radius-s); color: var(--ink-soft);
+  }
+  .qz.done .why { display: block; }
+  .score {
+    margin-top: 22px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+    font-family: var(--font-head); font-weight: 700; color: var(--navy);
+  }
+
+  .cheat {
+    background: linear-gradient(135deg, var(--violet-soft), #fff);
+    border: 1px solid var(--line); border-radius: var(--radius-l); padding: 34px 36px;
+  }
+  .cheat h2 { font-family: var(--font-head); font-size: 26px; margin: 0 0 22px; color: var(--violet); }
+  .cheat ul { margin: 0; padding-left: 20px; }
+  .cheat li { margin-bottom: 10px; }
+  .cheat li:last-child { margin-bottom: 0; }
+
+  footer { text-align: center; color: var(--ink-faint); font-size: 15px; margin-top: 70px; }
+
+  @media (max-width: 760px) {
+    .goals-grid, .goals-grid.cols-3, .def-grid, .def-grid.cols-3,
+    .split, .mist-grid, .quiz-grid, .pair-grid { grid-template-columns: 1fr; }
+    .warm-grid { grid-template-columns: 1fr 1fr; }
+    .ruler-note { display: block; }
+    .ruler-ink, .ruler-arrow { display: none; }
+    .mist-cols { grid-template-columns: 1fr; }
+    .ex-row { grid-template-columns: 1fr auto 1fr; }
+    .ex-row .why { grid-column: 1 / -1; }
+    .example .step { grid-template-columns: 30px 1fr; }
+    .example .step .res { grid-column: 2; white-space: normal; }
+    body { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Приближённые значения. Точность приближения. Округление чисел</h1>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="block" id="goals">
+    <div class="block-head">
+      <span class="idx">0</span>
+      <div>
+        <h2>Цели</h2>
+        <div class="sub">Учимся честно записывать результаты измерений и вычислений и понимать, насколько им можно доверять.</div>
+      </div>
+    </div>
+    <div class="fgos-note am top"><b>Вопрос урока.</b> Как честно записать результат измерения и насколько ему можно доверять?</div>
+    <div class="goals-grid cols-3 gap-top">
+      <div class="goal-card">
+        <h3>Узнаем</h3>
+        <ul>
+          <li>что такое приближённое значение: с недостатком и с избытком;</li>
+          <li>что такое абсолютная и относительная погрешность;</li>
+          <li>что значит «с точностью до …».</li>
+        </ul>
+      </div>
+      <div class="goal-card">
+        <h3>Научимся</h3>
+        <ul>
+          <li>округлять числа до любого разряда;</li>
+          <li>оценивать погрешность приближения;</li>
+          <li>записывать результат в виде <span class="m">x = a ± h</span>.</li>
+        </ul>
+      </div>
+      <div class="goal-card">
+        <h3>Применим</h3>
+        <ul>
+          <li>в задачах «сколько купить?»;</li>
+          <li>в заданиях ОГЭ: корни и числовая прямая, измерения, расчёты;</li>
+          <li>чтобы проверять ответ калькулятора.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="warmup">
+    <div class="block-head">
+      <span class="idx">1</span>
+      <div>
+        <h2>Разминка</h2>
+        <div class="sub">Точное или приближённое?</div>
+      </div>
+    </div>
+
+    <p class="ruler-note">Конец отрезка где-то между <span class="m">20,9</span> и <span class="m">21,0</span>. Точнее линейка не скажет!</p>
+    <div class="stage">
+      <svg viewBox="0 0 1200 230" role="img" aria-label="Фрагмент линейки. Конец отрезка лежит между отметками 20,9 и 21 см.">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e2711d"/></marker>
+        </defs>
+        <rect x="0" y="20" width="525" height="34" fill="#1e3a5f"/>
+        <rect x="2" y="96" width="1196" height="120" fill="#fdeee0" stroke="#16233a" stroke-width="3"/>
+        <g id="rulerTicks" stroke="#16233a" stroke-width="3"></g>
+        <line x1="525" y1="56" x2="525" y2="124" stroke="#e2711d" stroke-width="4" stroke-dasharray="8 6"/>
+        <text x="470" y="152" text-anchor="middle" class="sv-m" font-size="26">20,9</text>
+        <text x="590" y="38" class="sv-note ruler-ink" font-size="26">Конец отрезка где-то между 20,9 и 21,0.</text>
+        <text x="590" y="74" class="sv-note ruler-ink" font-size="26">Точнее линейка не скажет!</text>
+        <path class="ruler-arrow" d="M 584 66 Q 548 78 530 108" fill="none" stroke="#e2711d" stroke-width="3.5" marker-end="url(#ah)"/>
+      </svg>
+    </div>
+
+    <button class="qa big gap-top" type="button" aria-expanded="false">
+      <span class="q">Тетрадь измерили линейкой с делениями по 1 мм и получили 20,9 см. Можно ли утверждать, что длина тетради ровно 20,9 см?</span>
+      <span class="hint">Обсудите в парах, затем нажмите, чтобы проверить</span>
+      <span class="a">Нет. Линейка даёт результат лишь с точностью до цены деления, поэтому 20,9 см — приближённое значение.</span>
+    </button>
+
+    <div class="pair-grid gap-top">
+      <button class="qa" type="button" aria-expanded="false"><span class="q">Число учеников в классе</span><span class="hint">точное или приближённое?</span><span class="a">Точное значение: это результат счёта.</span></button>
+      <button class="qa" type="button" aria-expanded="false"><span class="q">Длина парты, измеренная линейкой</span><span class="hint">точное или приближённое?</span><span class="a">Приближённое значение: это результат измерения.</span></button>
+      <button class="qa" type="button" aria-expanded="false"><span class="q">Число π</span><span class="hint">точное или приближённое?</span><span class="a">Точное число, но бесконечная дробь. В расчётах берём приближение 3,14.</span></button>
+      <button class="qa" type="button" aria-expanded="false"><span class="q">Население города: «1,3 млн человек»</span><span class="hint">точное или приближённое?</span><span class="a">Приближённое значение: это результат округления.</span></button>
+    </div>
+
+    <h3 class="mid-h">Устно: округлите до целых</h3>
+    <div class="warm-grid">
+      <button class="qa" type="button" aria-expanded="false"><span class="q m">3,6</span><span class="hint">нажмите — ответ</span><span class="a m">≈ 4</span></button>
+      <button class="qa" type="button" aria-expanded="false"><span class="q m">7,49</span><span class="hint">нажмите — ответ</span><span class="a m">≈ 7</span></button>
+      <button class="qa" type="button" aria-expanded="false"><span class="q m">12,5</span><span class="hint">нажмите — ответ</span><span class="a m">≈ 13</span></button>
+      <button class="qa" type="button" aria-expanded="false"><span class="q m">249,51</span><span class="hint">нажмите — ответ</span><span class="a m">≈ 250</span></button>
+    </div>
+  </section>
+
+  <section class="block" id="approx">
+    <div class="block-head">
+      <span class="idx">2</span>
+      <div>
+        <h2>Приближённое значение</h2>
+        <div class="sub">С недостатком, с избытком и двусторонняя оценка</div>
+      </div>
+    </div>
+    <div class="def-grid">
+      <div class="def-card">
+        <div class="term">Определение</div>
+        <p>Пусть <span class="m">x</span> — точное значение величины, а <span class="m">a</span> — число, которым мы его заменяем. Тогда <span class="m">a</span> — приближённое значение <span class="m">x</span>.</p>
+        <p>Если <span class="m">a &lt; x</span>, это приближение <b>с недостатком</b>.</p>
+        <p>Если <span class="m">a &gt; x</span>, это приближение <b>с избытком</b>.</p>
+      </div>
+      <div class="def-card">
+        <div class="term">Двусторонняя оценка</div>
+        <p>Приближение с недостатком и приближение с избытком зажимают точное значение:</p>
+        <div class="formula center"><span class="m">1,41 &lt; √2 &lt; 1,42</span></div>
+        <p>Здесь <span class="m">1,41</span> — с недостатком, <span class="m">1,42</span> — с избытком, а <span class="m">√2 = 1,41421356…</span></p>
+      </div>
+    </div>
+
+    <div class="stage gap-top">
+      <svg viewBox="0 0 1000 240" role="img" aria-label="Числовая ось: число корень из двух лежит между 1,41 и 1,42">
+        <line x1="60" y1="110" x2="940" y2="110" stroke="#16233a" stroke-width="4" stroke-linecap="round"/>
+        <line x1="160" y1="90" x2="160" y2="130" stroke="#16233a" stroke-width="4"/>
+        <line x1="500" y1="96" x2="500" y2="124" stroke="#16233a" stroke-width="4" stroke-dasharray="4 4"/>
+        <line x1="840" y1="90" x2="840" y2="130" stroke="#16233a" stroke-width="4"/>
+        <line x1="446.5" y1="66" x2="446.5" y2="102" stroke="#e2711d" stroke-width="3"/>
+        <circle cx="446.5" cy="110" r="12" fill="#e2711d"/>
+        <text x="446.5" y="48" text-anchor="middle" class="sv-m" font-size="28">√2 = 1,41421…</text>
+        <text x="160" y="168" text-anchor="middle" class="sv-t" font-size="28">1,41</text>
+        <text x="500" y="168" text-anchor="middle" class="sv-s" font-size="24">1,415</text>
+        <text x="840" y="168" text-anchor="middle" class="sv-t" font-size="28">1,42</text>
+        <text x="160" y="210" text-anchor="middle" class="sv-teal" font-size="22">с недостатком</text>
+        <text x="840" y="210" text-anchor="middle" class="sv-teal" font-size="22">с избытком</text>
+      </svg>
+    </div>
+
+    <h3 class="mid-h">Откуда берутся приближённые значения</h3>
+    <div class="def-grid cols-3">
+      <div class="def-card">
+        <div class="term">Измерение</div>
+        <p>Линейка, весы, термометр: результат ограничен ценой деления прибора.</p>
+      </div>
+      <div class="def-card">
+        <div class="term">Вычисление</div>
+        <p><span class="m">√2</span>, <span class="m">π</span>, <span class="m">2/3</span> — бесконечные дроби, записать их полностью нельзя.</p>
+      </div>
+      <div class="def-card">
+        <div class="term">Округление</div>
+        <p>Население, расстояния, суммы денег: точные цифры не нужны или неудобны.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="error">
+    <div class="block-head">
+      <span class="idx">3</span>
+      <div>
+        <h2>Погрешность и точность</h2>
+        <div class="sub">Абсолютная и относительная погрешность, запись <span class="m">x = a ± h</span></div>
+      </div>
+    </div>
+    <div class="def-grid">
+      <div class="def-card">
+        <div class="term">Абсолютная погрешность</div>
+        <div class="formula"><span class="m">Δ = |x − a|</span></div>
+        <p>Расстояние между точным и приближённым значениями.</p>
+        <p><b>Пример.</b> <span class="m">π = 3,14159…</span> заменили на <span class="m">3,14</span>:</p>
+        <p><span class="m">Δ = |3,14159… − 3,14| ≈ 0,0016</span></p>
+      </div>
+      <div class="def-card">
+        <div class="term">Точность приближения</div>
+        <p>Если <span class="m">|x − a| ≤ h</span>, то пишут</p>
+        <div class="formula"><span class="m">x = a ± h</span></div>
+        <p>и говорят: <span class="m">a</span> — приближённое значение <span class="m">x</span> <b>с точностью до <span class="m">h</span></b>.</p>
+        <p class="note-line">Чем меньше h, тем точнее приближение.</p>
+      </div>
+    </div>
+
+    <div class="widget">
+      <h3>Как читать запись <span class="m">x = 12,4 ± 0,1</span> (см)</h3>
+      <div class="stage">
+        <svg viewBox="0 0 1000 210" role="img" aria-label="Числовая ось: точное значение лежит на отрезке от 12,3 до 12,5">
+          <line x1="60" y1="115" x2="940" y2="115" stroke="#16233a" stroke-width="4" stroke-linecap="round"/>
+          <line x1="200" y1="115" x2="800" y2="115" stroke="#0f766e" stroke-width="16" stroke-linecap="round"/>
+          <line x1="200" y1="92" x2="200" y2="138" stroke="#16233a" stroke-width="4"/>
+          <line x1="500" y1="92" x2="500" y2="138" stroke="#16233a" stroke-width="4"/>
+          <line x1="800" y1="92" x2="800" y2="138" stroke="#16233a" stroke-width="4"/>
+          <circle cx="500" cy="115" r="11" fill="#ffffff" stroke="#16233a" stroke-width="4"/>
+          <text x="200" y="72" text-anchor="middle" class="sv-s" font-size="22">a − h</text>
+          <text x="500" y="72" text-anchor="middle" class="sv-s" font-size="22">a</text>
+          <text x="800" y="72" text-anchor="middle" class="sv-s" font-size="22">a + h</text>
+          <text x="200" y="178" text-anchor="middle" class="sv-m" font-size="28">12,3</text>
+          <text x="500" y="178" text-anchor="middle" class="sv-m" font-size="28">12,4</text>
+          <text x="800" y="178" text-anchor="middle" class="sv-m" font-size="28">12,5</text>
+          <text x="500" y="36" text-anchor="middle" class="sv-note" font-size="22">точное x где-то на выделенном отрезке</text>
+        </svg>
+      </div>
+      <p class="center-formula"><span class="formula"><span class="m">12,3 ≤ x ≤ 12,5</span></span></p>
+    </div>
+
+    <div class="def-grid gap-top">
+      <div class="def-card">
+        <div class="term">Относительная погрешность</div>
+        <div class="formula"><span class="m">δ = Δ / |a| · 100 %</span></div>
+        <p>Показывает, какую долю от самой величины составляет погрешность. По ней сравнивают качество измерений.</p>
+      </div>
+      <div class="def-card">
+        <div class="term">Какое измерение точнее?</div>
+        <p>Стол: 120 см, погрешность 1 см.</p>
+        <p><span class="m">δ₁ = 1 / 120 ≈ 0,8 %</span></p>
+        <p>Комната: 500 см, погрешность 2 см.</p>
+        <p><span class="m">δ₂ = 2 / 500 = 0,4 %</span></p>
+        <p class="note-line">Комнату измерили точнее, хотя её абсолютная погрешность больше.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="round">
+    <div class="block-head">
+      <span class="idx">4</span>
+      <div>
+        <h2>Правило округления</h2>
+        <div class="sub">До любого разряда и с какой погрешностью</div>
+      </div>
+    </div>
+    <p><b>Округлить число до какого-либо разряда</b> — значит заменить его ближайшим числом, у которого младшие разряды отброшены (в целых числах — заменены нулями).</p>
+    <div class="split gap-top">
+      <ol class="alg">
+        <li><span>Найди разряд, до которого округляем, и отметь его цифру.</span></li>
+        <li><span>Посмотри на <b>первую отбрасываемую цифру</b> — она стоит справа.</span></li>
+        <li><span>Если это <b>0, 1, 2, 3, 4</b> — цифру разряда не меняем. Если <b>5, 6, 7, 8, 9</b> — увеличиваем её на 1.</span></li>
+        <li><span>Всё правее отбрасываем: в дроби — убираем, в целом числе — заменяем нулями.</span></li>
+      </ol>
+      <div class="stack">
+        <div class="def-card">
+          <div class="term">Погрешность округления</div>
+          <p>При округлении до некоторого разряда абсолютная погрешность не больше половины единицы этого разряда.</p>
+          <p><span class="m">до сотых: Δ ≤ 0,005</span></p>
+          <p><span class="m">до сотен: Δ ≤ 50</span></p>
+        </div>
+        <div class="def-card">
+          <div class="term">Значащие цифры</div>
+          <p>Это все цифры числа, начиная с первой слева, не равной нулю. В числе <span class="m">0,0306</span> значащие цифры 3, 0 и 6.</p>
+          <p>Запись <span class="m">2,50</span> говорит о точности до <span class="m">0,01</span>, а <span class="m">2,5</span> — только до <span class="m">0,1</span>. Нули в конце приближённого значения не теряем.</p>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><span class="k">оставляем</span> — цифра разряда</span>
+      <span><span class="d">решающая</span> — смотрим на неё</span>
+      <span><span class="x">отбрасываем</span> — младшие разряды</span>
+    </div>
+    <div class="exs">
+      <div class="ex-row">
+        <div class="n m">5,<span class="k">3</span><span class="d">4</span><span class="x">7</span></div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div class="r m">5,3</div>
+        <div class="why">до десятых: решающая цифра 4 меньше 5, поэтому 3 не меняем</div>
+      </div>
+      <div class="ex-row">
+        <div class="n m">8,<span class="k">2</span><span class="d">6</span><span class="x">8</span></div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div class="r m">8,3</div>
+        <div class="why">до десятых: решающая цифра 6, поэтому 2 увеличиваем на 1</div>
+      </div>
+      <div class="ex-row">
+        <div class="n m">27&nbsp;<span class="k">4</span><span class="d">8</span><span class="x">5</span></div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div class="r m">27&nbsp;500</div>
+        <div class="why">до сотен: решающая цифра 8, поэтому 4 → 5, остальное заменяем нулями</div>
+      </div>
+      <div class="ex-row">
+        <div class="n m">12,<span class="k">9</span><span class="d">6</span><span class="x">2</span></div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div class="r m">13,0</div>
+        <div class="why">до десятых: 9 + 1 = 10, пишем 0 и переносим единицу. <span class="emph">Нуль не теряем!</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="trainer">
+    <div class="block-head">
+      <span class="idx">5</span>
+      <div>
+        <h2>Тренажёр</h2>
+        <div class="sub">Округляем и смотрим, куда число попадает на оси</div>
+      </div>
+    </div>
+    <div class="widget" style="margin-top:0">
+      <h3>Округляем</h3>
+      <p class="hint">Введите любое неотрицательное число (можно с запятой), выберите разряд — и посмотрите, куда «падает» число на числовой оси.</p>
+      <div class="tr-row">
+        <div>
+          <label class="field-label" for="num">Число</label>
+          <input id="num" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3,14159">
+        </div>
+        <div>
+          <div class="field-label">Примеры</div>
+          <div class="choice-row" id="presets">
+            <button class="choice eq" type="button" data-n="3,14159" data-p="-2">3,14159</button>
+            <button class="choice eq" type="button" data-n="27 485" data-p="2">27 485</button>
+            <button class="choice eq" type="button" data-n="12,962" data-p="-1">12,962</button>
+            <button class="choice eq" type="button" data-n="0,0451" data-p="-2">0,0451</button>
+            <button class="choice eq" type="button" data-n="1,41421356" data-p="-3">1,41421356</button>
+          </div>
+        </div>
+      </div>
+      <div class="field-label">Округлить до</div>
+      <div class="choice-row" id="places" role="group" aria-label="Разряд округления"></div>
+      <div class="tiles" id="trOut" aria-live="polite"></div>
+      <div id="trLine" class="stage"></div>
+    </div>
+  </section>
+
+  <section class="block" id="examples">
+    <div class="block-head">
+      <span class="idx">6</span>
+      <div>
+        <h2>Разбираем примеры</h2>
+        <div class="sub">Округление, погрешность и округление по смыслу</div>
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="tag">Пример 1</div>
+      <h4>Округлить 27&nbsp;485</h4>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><span>до десятков: <span class="m">27&nbsp;48|5</span> → решающая цифра 5, значит 8 → 9</span><span class="res">27&nbsp;485 ≈ 27&nbsp;490</span></div>
+        <div class="step"><span class="n">2</span><span>до сотен: <span class="m">27&nbsp;4|85</span> → решающая цифра 8, значит 4 → 5</span><span class="res">27&nbsp;485 ≈ 27&nbsp;500</span></div>
+        <div class="step"><span class="n">3</span><span>до тысяч: <span class="m">27|485</span> → решающая цифра 4, значит 7 остаётся</span><span class="res">27&nbsp;485 ≈ 27&nbsp;000</span></div>
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="tag">Пример 2</div>
+      <h4>Округлить 3,14159</h4>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><span>до десятых: <span class="m">3,1|4159</span> → решающая 4 &lt; 5</span><span class="res">3,14159 ≈ 3,1</span></div>
+        <div class="step"><span class="n">2</span><span>до сотых: <span class="m">3,14|159</span> → решающая 1 &lt; 5</span><span class="res">3,14159 ≈ 3,14</span></div>
+        <div class="step"><span class="n">3</span><span>до тысячных: <span class="m">3,141|59</span> → решающая 5, значит 1 → 2</span><span class="res">3,14159 ≈ 3,142</span></div>
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="tag">Пример 3</div>
+      <h4>Погрешности</h4>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><span>Число <span class="m">1/3</span> заменили приближением <span class="m">a = 0,33</span>. Найдём <span class="m">Δ</span> и <span class="m">δ</span>.</span><span class="res">a = 0,33</span></div>
+        <div class="step"><span class="n">2</span><span><span class="m">Δ = |1/3 − 0,33| = |100/300 − 99/300| = 1/300 ≈ 0,0033</span></span><span class="res">Δ ≈ 0,0033</span></div>
+        <div class="step"><span class="n">3</span><span><span class="m">δ = Δ / a = 0,0033 / 0,33 ≈ 0,01 = 1 %</span></span><span class="res">δ ≈ 1 %</span></div>
+      </div>
+      <div class="data-row">
+        <span class="data-chip">Δ ≈ 0,0033</span>
+        <span class="data-chip">δ ≈ 1 %</span>
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="tag">Пример 4</div>
+      <h4>Округлять по смыслу</h4>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><span>Пол площадью 17 м² нужно покрыть плиткой. В одной упаковке 1,2 м².</span><span class="res">17 : 1,2 = 14,1666…</span></div>
+        <div class="step"><span class="n">2</span><span>Купить 14,17 упаковки нельзя. 14 упаковок не хватит, поэтому округляем <b>с избытком</b>.</span><span class="res">с избытком</span></div>
+        <div class="step"><span class="n">3</span><span>Ответ</span><span class="res">15 упаковок</span></div>
+      </div>
+      <div class="data-row">
+        <span class="data-chip">15 упаковок</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="mistakes">
+    <div class="block-head">
+      <span class="idx">7</span>
+      <div>
+        <h2>Лови ошибку</h2>
+        <div class="sub">Типичные промахи</div>
+      </div>
+    </div>
+    <div class="mist-grid">
+      <div class="mist">
+        <h3>Округление «по цепочке»</h3>
+        <div class="mist-cols">
+          <div class="no"><b>Так не надо</b><span class="m">2,3456 → 2,346 → 2,35 → 2,4</span></div>
+          <div class="yes"><b>Так верно</b><span class="m">2,<span class="k">3</span><span class="d">4</span>56 → 2,3</span><br>смотрим один раз, только на цифру 4</div>
+        </div>
+      </div>
+      <div class="mist">
+        <h3>Потерян нуль в конце</h3>
+        <div class="mist-cols">
+          <div class="no"><b>Так не надо</b><span class="m">12,962 ≈ 13</span> (до десятых)</div>
+          <div class="yes"><b>Так верно</b><span class="m">12,962 ≈ 13,0</span><br>нуль показывает точность</div>
+        </div>
+      </div>
+      <div class="mist">
+        <h3>Целое число: забыли нули</h3>
+        <div class="mist-cols">
+          <div class="no"><b>Так не надо</b><span class="m">27&nbsp;485 ≈ 27</span> (до тысяч)</div>
+          <div class="yes"><b>Так верно</b><span class="m">27&nbsp;485 ≈ 27&nbsp;000</span><br>разряды заменяем нулями</div>
+        </div>
+      </div>
+      <div class="mist">
+        <h3>«Сотые» и «сотни» — не одно и то же</h3>
+        <div class="mist-cols">
+          <div class="no"><b>Так не надо</b><span class="m">348,76 до сотых ≈ 300</span></div>
+          <div class="yes"><b>Так верно</b><span class="m">до сотых ≈ 348,76</span>, <span class="m">до сотен ≈ 300</span><br>сотые — после запятой</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice">
+    <div class="block-head">
+      <span class="idx">8</span>
+      <div>
+        <h2>Задачи</h2>
+        <div class="sub">Решаем в тетради, затем проверяем по ответам. Задачи 1–4 — базовый уровень, 5–7 — в формате ОГЭ, 8–10 — повышенный.</div>
+      </div>
+    </div>
+    <div class="choice-row">
+      <button class="choice" id="toggleSol" type="button">Показать все решения</button>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">1</div>
+        <div class="problem-body">
+          <div class="ptype">Базовый уровень</div>
+          <p>Округлите: а) <span class="m">5,347</span> до десятых; б) <span class="m">12,962</span> до десятых; в) <span class="m">0,0451</span> до сотых.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line"><span class="m">а) 5,3|47 → 4 &lt; 5 → 5,3</span></div>
+          <div class="solve-line"><span class="m">б) 12,9|62 → 6 ≥ 5, 9 + 1 = 10 → 13,0</span></div>
+          <div class="solve-line"><span class="m">в) 0,04|51 → 5 ≥ 5 → 0,05</span></div>
+          <span class="final">5,3; 13,0; 0,05</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">2</div>
+        <div class="problem-body">
+          <div class="ptype">Базовый уровень</div>
+          <p>Округлите до тысяч: а) <span class="m">48&nbsp;612</span>; б) <span class="m">3&nbsp;499</span>; в) <span class="m">7&nbsp;500</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line"><span class="m">а) 48|612 → 6 → 49&nbsp;000</span></div>
+          <div class="solve-line"><span class="m">б) 3|499 → 4 → 3&nbsp;000</span></div>
+          <div class="solve-line"><span class="m">в) 7|500 → 5 → 8&nbsp;000</span></div>
+          <span class="final">49&nbsp;000; 3&nbsp;000; 8&nbsp;000</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">3</div>
+        <div class="problem-body">
+          <div class="ptype">Базовый уровень</div>
+          <p>Запишите приближённые значения числа <span class="m">3,67</span> с недостатком и с избытком с точностью до <span class="m">0,1</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line"><span class="m">3,6 &lt; 3,67 &lt; 3,7</span></div>
+          <div class="solve-line">С недостатком: <span class="m">3,6</span> (<span class="m">Δ = 0,07</span>). С избытком: <span class="m">3,7</span> (<span class="m">Δ = 0,03</span>).</div>
+          <span class="final">3,6 и 3,7</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">4</div>
+        <div class="problem-body">
+          <div class="ptype">Базовый уровень</div>
+          <p>Найдите абсолютную и относительную погрешности приближённого значения <span class="m">0,67</span> числа <span class="m">2/3</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line"><span class="m">Δ = |2/3 − 0,67| = |200/300 − 201/300| = 1/300 ≈ 0,0033</span></div>
+          <div class="solve-line"><span class="m">δ = 0,0033 / 0,67 ≈ 0,005 = 0,5 %</span></div>
+          <span class="final">Δ ≈ 0,0033; δ ≈ 0,5 %</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem oge">
+      <div class="problem-head">
+        <div class="problem-num">5</div>
+        <div class="problem-body">
+          <div class="ptype">Формат ОГЭ</div>
+          <p>Длину стержня измерили: <span class="m">12,4 ± 0,1</span> см. Между какими числами заключена точная длина?</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line"><span class="m">12,4 − 0,1 = 12,3</span> &nbsp;&nbsp; <span class="m">12,4 + 0,1 = 12,5</span></div>
+          <span class="final">12,3 ≤ x ≤ 12,5</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem oge">
+      <div class="problem-head">
+        <div class="problem-num">6</div>
+        <div class="problem-body">
+          <div class="ptype">Формат ОГЭ</div>
+          <p>Вверх или вниз? а) На экскурсию едут 38 человек, в микроавтобусе 8 мест. Сколько микроавтобусов нужно? б) Тетрадь стоит 38 руб. Сколько тетрадей можно купить на 500 руб.?</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line"><span class="m">а) 38 : 8 = 4,75</span> → округляем с избытком → <b>5 микроавтобусов</b>. Четыре вместят только 32 человека.</div>
+          <div class="solve-line"><span class="m">б) 500 : 38 ≈ 13,16</span> → округляем с недостатком → <b>13 тетрадей</b>. Четырнадцать стоят 532 руб.</div>
+          <span class="final">5 микроавтобусов; 13 тетрадей</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem oge">
+      <div class="problem-head">
+        <div class="problem-num">7</div>
+        <div class="problem-body">
+          <div class="ptype">Формат ОГЭ</div>
+          <p>Между какими соседними целыми числами заключено <span class="m">√70</span>? Найдите его приближённое значение с точностью до десятых.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line"><span class="m">8² = 64 &lt; 70 &lt; 81 = 9² → 8 &lt; √70 &lt; 9</span></div>
+          <div class="solve-line"><span class="m">√70 = 8,3666… → 8,3|666 → ≈ 8,4</span></div>
+          <div class="solve-line">Проверка: <span class="m">8,4² = 70,56</span> — близко к 70.</div>
+          <span class="final">8 &lt; √70 &lt; 9; ≈ 8,4</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem rev">
+      <div class="problem-head">
+        <div class="problem-num">8</div>
+        <div class="problem-body">
+          <div class="ptype">Повышенный</div>
+          <p>Число <span class="m">x</span> округлили до десятых и получили <span class="m">4,3</span>. Между какими значениями находится <span class="m">x</span>? Чему равна наибольшая возможная погрешность?</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line"><span class="m">4,25 → 4,3</span> (5 вверх), а <span class="m">4,35 → 4,4</span></div>
+          <div class="solve-line"><span class="m">4,25 ≤ x &lt; 4,35</span>, наибольшая погрешность <span class="m">Δ ≤ 0,05</span> — половина десятой.</div>
+          <span class="final">4,25 ≤ x &lt; 4,35; Δ ≤ 0,05</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem rev">
+      <div class="problem-head">
+        <div class="problem-num">9</div>
+        <div class="problem-body">
+          <div class="ptype">Повышенный</div>
+          <p>Известно, что <span class="m">a = 3,5 ± 0,1</span> и <span class="m">b = 2,2 ± 0,1</span>. Оцените сумму <span class="m">a + b</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">наименьшая: <span class="m">3,4 + 2,1 = 5,5</span></div>
+          <div class="solve-line">наибольшая: <span class="m">3,6 + 2,3 = 5,9</span></div>
+          <div class="solve-line"><span class="m">5,5 ≤ a + b ≤ 5,9</span>, то есть <span class="m">a + b = 5,7 ± 0,2</span>. Погрешности при сложении складываются.</div>
+          <span class="final">5,5 ≤ a + b ≤ 5,9</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem rev">
+      <div class="problem-head">
+        <div class="problem-num">10</div>
+        <div class="problem-body">
+          <div class="ptype">Повышенный</div>
+          <p>Длину стола измерили так: <span class="m">120 ± 1</span> см, а ширину комнаты: <span class="m">500 ± 2</span> см. Какое измерение точнее? Ответ обоснуйте.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line"><span class="m">δ₁ = 1 / 120 ≈ 0,8 %</span></div>
+          <div class="solve-line"><span class="m">δ₂ = 2 / 500 = 0,4 %</span></div>
+          <div class="solve-line">Относительная погрешность второго измерения меньше, значит <b>комнату измерили точнее</b>.</div>
+          <span class="final">комнату измерили точнее</span>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="quiz">
+    <div class="block-head">
+      <span class="idx">9</span>
+      <div>
+        <h2>Мини-тест</h2>
+        <div class="sub">Формат ОГЭ. Выберите один ответ. Проверка сразу, с объяснением.</div>
+      </div>
+    </div>
+    <div class="quiz-grid" id="quizBox"></div>
+    <div class="score"><span id="score" aria-live="polite">Правильно: 0 из 4</span><button class="choice" id="quizReset" type="button">Пройти заново</button></div>
+  </section>
+
+  <section class="block" id="summary">
+    <div class="block-head">
+      <span class="idx">10</span>
+      <div>
+        <h2>Итоги</h2>
+        <div class="sub">Что записать в тетрадь и что сделать дома</div>
+      </div>
+    </div>
+    <div class="cheat">
+      <h2>Запомни</h2>
+      <ul>
+        <li>Приближённое значение может быть <b>с недостатком</b> или <b>с избытком</b>.</li>
+        <li>Абсолютная погрешность: <span class="m">Δ = |x − a|</span>. Запись <span class="m">x = a ± h</span> означает <span class="m">|x − a| ≤ h</span>.</li>
+        <li>Относительная погрешность: <span class="m">δ = Δ / |a| · 100 %</span>.</li>
+        <li>Округляя, смотрим <b>только на первую отбрасываемую цифру</b>: 0–4 — оставляем, 5–9 — прибавляем 1.</li>
+        <li>В задачах с жизненным смыслом решаем, куда округлять: «хватит» — вверх, «можем купить» — вниз.</li>
+      </ul>
+    </div>
+    <div class="goals-grid gap-top">
+      <div class="goal-card">
+        <h3>Рефлексия: закончите фразу</h3>
+        <ul>
+          <li>Сегодня я узнал(а), что …</li>
+          <li>Больше всего мне удалось …</li>
+          <li>Мне ещё нужно потренировать …</li>
+          <li>Округление пригодится мне, когда …</li>
+        </ul>
+      </div>
+      <div class="goal-card">
+        <h3>Домашнее задание</h3>
+        <ol>
+          <li>Округлите: а) <span class="m">0,0864</span> до тысячных; б) <span class="m">15&nbsp;749</span> до сотен; в) <span class="m">2,0961</span> до десятых.</li>
+          <li>Найдите абсолютную погрешность, если число <span class="m">7/9</span> заменили на <span class="m">0,78</span>.</li>
+          <li>Запишите двустороннюю оценку числа <span class="m">√11</span> с точностью до <span class="m">0,01</span>.</li>
+          <li>Для покраски 46 м² стен нужна краска. Расход: 1 л на 8 м². Банка содержит 3 л. Сколько банок нужно купить?</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="teacher">
+    <div class="block-head">
+      <span class="idx">11</span>
+      <div>
+        <h2>Для учителя</h2>
+        <div class="sub">Предметные результаты, УУД и связь с ОГЭ</div>
+      </div>
+    </div>
+    <div class="goals-grid cols-3">
+      <div class="goal-card">
+        <h3>Предметные результаты</h3>
+        <ul>
+          <li>понимают термины «приближённое значение», «абсолютная и относительная погрешность», «точность приближения»;</li>
+          <li>округляют числа до заданного разряда, записывают результат в виде <span class="m">x = a ± h</span>;</li>
+          <li>решают практические задачи с округлением по смыслу.</li>
+        </ul>
+      </div>
+      <div class="goal-card">
+        <h3>Метапредметные (УУД)</h3>
+        <ul>
+          <li><b>познавательные:</b> сравнивают измерения, обобщают правило округления, строят рассуждение;</li>
+          <li><b>регулятивные:</b> самопроверка по ответам, поиск ошибки в чужом решении;</li>
+          <li><b>коммуникативные:</b> аргументируют ответ, работают в паре.</li>
+        </ul>
+      </div>
+      <div class="goal-card">
+        <h3>Личностные</h3>
+        <ul>
+          <li>осознают роль точности и честной записи результатов в практической деятельности;</li>
+          <li>проявляют ответственное отношение к вычислениям и проверке ответа.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="goals-grid gap-top">
+      <div class="goal-card">
+        <h3>Связь с ОГЭ</h3>
+        <p>Округление и оценка встречаются в практико-ориентированных заданиях («сколько упаковок, автобусов, банок купить»), в заданиях на числовой прямой и при оценке значений выражений с корнями. Актуальную структуру КИМ уточните в демоверсии ФИПИ на текущий год.</p>
+      </div>
+      <div class="goal-card">
+        <h3>Рекомендации</h3>
+        <ul>
+          <li>Уровни задач помечены: 1–4 базовые, 5–7 формата ОГЭ, 8–10 повышенные — можно выдать по группам.</li>
+          <li>Раздел «Лови ошибку» удобно превратить в игру «Найди и исправь».</li>
+          <li>Если в вашем учебнике порядок тем другой, разделы можно читать в любом порядке.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="def-card gap-top">
+      <div class="term">Ответы для учителя</div>
+      <p><span class="m">1) 0,086; 15&nbsp;700; 2,1.</span></p>
+      <p><span class="m">2) Δ = |7/9 − 0,78| = |700/900 − 702/900| = 2/900 = 1/450 ≈ 0,0022.</span></p>
+      <p><span class="m">3) 3,31 &lt; √11 &lt; 3,32</span> (<span class="m">√11 = 3,3166…</span>).</p>
+      <p><span class="m">4) 46 : 8 = 5,75</span> л; <span class="m">5,75 : 3 ≈ 1,92 → 2</span> банки.</p>
+    </div>
+  </section>
+
+  <footer>Приближённые значения. Точность приближения. Округление чисел</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var NB = "\u00A0";
+  var PLACES = [
+    { p: 3, t: "тысяч" }, { p: 2, t: "сотен" }, { p: 1, t: "десятков" }, { p: 0, t: "единиц" },
+    { p: -1, t: "десятых" }, { p: -2, t: "сотых" }, { p: -3, t: "тысячных" }
+  ];
+  function group(s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, NB); }
+  function parseNum(str) {
+    var s = String(str).replace(/[\s\u00A0]/g, "").replace(",", ".");
+    if (!/^\d+(\.\d+)?$/.test(s)) return null;
+    var parts = s.split(".");
+    var I = parts[0], F = parts[1] || "";
+    if (I.length + F.length > 18) return null;
+    return { I: I, F: F };
+  }
+  function fmt(big, scale, dec) {
+    var drop = scale - dec;
+    var v = big / (10n ** BigInt(drop));
+    var s = v.toString().padStart(dec + 1, "0");
+    var ip = dec ? s.slice(0, s.length - dec) : s;
+    var fp = dec ? s.slice(s.length - dec) : "";
+    var g = group(ip);
+    return fp ? g + "," + fp : g;
+  }
+  function fmtTrim(big, scale) {
+    var s = fmt(big, scale, scale);
+    return s.indexOf(",") >= 0 ? s.replace(/0+$/, "").replace(/,$/, "") : s;
+  }
+  function calc(inp, p) {
+    var scale = Math.max(inp.F.length, -p, 0);
+    var X = BigInt(inp.I + inp.F.padEnd(scale, "0"));
+    var step = 10n ** BigInt(scale + p);
+    var L = (X / step) * step, U = L + step, rest = X - L;
+    var up = rest * 2n >= step;
+    var R = up ? U : L;
+    var digit = step === 1n ? null : (rest * 10n) / step;
+    var Hs = step * 5n, decH = p <= 0 ? (-p + 1) : 0;
+    var Ms = L * 10n + Hs;
+    var dec = Math.max(-p, 0);
+    var D = X > R ? X - R : R - X;
+    return {
+      xf: fmt(X, scale, scale), Rf: fmt(R, scale, dec), Lf: fmt(L, scale, dec), Uf: fmt(U, scale, dec),
+      Mf: fmt(Ms, scale + 1, decH), Hf: fmt(Hs, scale + 1, decH), Df: fmtTrim(D, scale),
+      digit: digit === null ? null : Number(digit), up: up, exact: (rest === 0n),
+      none: (step === 1n), pos: Number(rest) / Number(step)
+    };
+  }
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.from((r || document).querySelectorAll(s)); }
+
+  (function () {
+    var g = $("#rulerTicks");
+    if (!g) return;
+    var h = "";
+    for (var i = 0; i <= 22; i++) {
+      var x = 60 + 50 * i;
+      var len = i % 10 === 0 ? 56 : (i % 5 === 0 ? 40 : 26);
+      h += '<line x1="' + x + '" y1="96" x2="' + x + '" y2="' + (96 + len) + '"/>';
+      if (i % 10 === 0) h += '<text x="' + x + '" y="196" text-anchor="middle" class="sv-t" font-size="32" stroke="none">' + (20 + i / 10) + "</text>";
+    }
+    g.innerHTML = h;
+  })();
+
+  $$(".qa").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var o = b.classList.toggle("open");
+      b.setAttribute("aria-expanded", o ? "true" : "false");
+    });
+  });
+
+  var tg = $("#toggleSol");
+  tg.addEventListener("click", function () {
+    var ds = $$("details.answer");
+    var openAll = ds.some(function (d) { return !d.open; });
+    ds.forEach(function (d) { d.open = openAll; });
+    tg.textContent = openAll ? "Скрыть все решения" : "Показать все решения";
+  });
+
+  var place = -2;
+  var inp = $("#num"), out = $("#trOut"), lineBox = $("#trLine"), placesBox = $("#places");
+  PLACES.forEach(function (pl) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "choice";
+    b.textContent = pl.t;
+    b.dataset.p = String(pl.p);
+    b.addEventListener("click", function () { place = pl.p; syncPlaces(); render(); });
+    placesBox.appendChild(b);
+  });
+  function syncPlaces() {
+    $$("button", placesBox).forEach(function (b) {
+      b.setAttribute("aria-pressed", Number(b.dataset.p) === place ? "true" : "false");
+    });
+  }
+  function placeName(p) {
+    return PLACES.filter(function (x) { return x.p === p; })[0].t;
+  }
+  function lineSvg(r) {
+    var x0 = 170, x1 = 830, xm = 500, y = 130;
+    var xp = x0 + (x1 - x0) * r.pos;
+    var xr = r.up ? x1 : x0;
+    var s = '<svg viewBox="0 0 1000 300" role="img" aria-label="Число на числовой оси между двумя соседними значениями">';
+    s += '<rect x="' + x0 + '" y="' + (y - 56) + '" width="' + (xm - x0) + '" height="56" fill="#e3f4f1"/>';
+    s += '<rect x="' + xm + '" y="' + (y - 56) + '" width="' + (x1 - xm) + '" height="56" fill="#fdeee0"/>';
+    s += '<text x="' + ((x0 + xm) / 2) + '" y="' + (y - 18) + '" text-anchor="middle" class="sv-s" font-size="20">ближе к левому</text>';
+    s += '<text x="' + ((xm + x1) / 2) + '" y="' + (y - 18) + '" text-anchor="middle" class="sv-s" font-size="20">ближе к правому</text>';
+    s += '<line x1="90" y1="' + y + '" x2="910" y2="' + y + '" stroke="#16233a" stroke-width="5" stroke-linecap="round"/>';
+    s += '<g stroke="#16233a" stroke-width="4"><line x1="' + x0 + '" y1="' + (y - 22) + '" x2="' + x0 + '" y2="' + (y + 22) + '"/><line x1="' + xm + '" y1="' + (y - 22) + '" x2="' + xm + '" y2="' + (y + 22) + '" stroke-dasharray="4 4"/><line x1="' + x1 + '" y1="' + (y - 22) + '" x2="' + x1 + '" y2="' + (y + 22) + '"/></g>';
+    s += '<circle cx="' + xr + '" cy="' + y + '" r="28" fill="none" stroke="#0f766e" stroke-width="6"/>';
+    s += '<line x1="' + xp + '" y1="' + (y - 66) + '" x2="' + xp + '" y2="' + (y - 4) + '" stroke="#e2711d" stroke-width="3"/>';
+    s += '<circle cx="' + xp + '" cy="' + y + '" r="11" fill="#e2711d"/>';
+    s += '<text x="' + xp + '" y="' + (y - 76) + '" text-anchor="middle" class="sv-m" font-size="24">x = ' + r.xf + "</text>";
+    s += '<text x="' + x0 + '" y="' + (y + 64) + '" text-anchor="middle" class="sv-t" font-size="26">' + r.Lf + "</text>";
+    s += '<text x="' + xm + '" y="' + (y + 64) + '" text-anchor="middle" class="sv-s" font-size="22">' + r.Mf + "</text>";
+    s += '<text x="' + x1 + '" y="' + (y + 64) + '" text-anchor="middle" class="sv-t" font-size="26">' + r.Uf + "</text>";
+    s += '<text x="' + xm + '" y="' + (y + 108) + '" text-anchor="middle" class="sv-s" font-size="20">середина</text>';
+    s += '<text x="' + xr + '" y="' + (y + 142) + '" text-anchor="middle" class="sv-teal" font-size="20">результат</text>';
+    s += "</svg>";
+    return s;
+  }
+  function render() {
+    var parsed = parseNum(inp.value);
+    if (!parsed) {
+      out.innerHTML = '<div class="tile err">Введите неотрицательное число, например 3,14159 или 27 485 (не больше 18 цифр).</div>';
+      lineBox.innerHTML = "";
+      return;
+    }
+    var r = calc(parsed, place);
+    var dTxt, dNote;
+    if (r.none) {
+      dTxt = "—";
+      dNote = "Отбрасывать нечего: число уже записано с такой точностью.";
+    } else {
+      dTxt = String(r.digit);
+      dNote = r.exact ? "Дальше одни нули, число не меняется." : (r.up ? "5 или больше: цифру разряда увеличиваем на 1." : "Меньше 5: цифру разряда оставляем.");
+    }
+    var kind = r.exact ? "значение не изменилось" : (r.up ? "приближение с избытком" : "приближение с недостатком");
+    out.innerHTML =
+      '<div class="tile"><div class="lab">Округляем до</div><div class="val m">' + placeName(place) + '</div><div class="note">число x = ' + r.xf + "</div></div>" +
+      '<div class="tile"><div class="lab">Первая отбрасываемая цифра</div><div class="val m">' + dTxt + '</div><div class="note">' + dNote + "</div></div>" +
+      '<div class="tile res"><div class="lab">Результат a</div><div class="val m">' + r.Rf + '</div><div class="note">' + kind + "</div></div>" +
+      '<div class="tile"><div class="lab">Абсолютная погрешность Δ = |x − a|</div><div class="val m">' + r.Df + '</div><div class="note">не больше h = ' + r.Hf + " (половина единицы разряда)</div></div>" +
+      '<div class="tile"><div class="lab">Запись с точностью</div><div class="val m">' + r.Rf + " ± " + r.Hf + '</div><div class="note">x = a ± h</div></div>';
+    lineBox.innerHTML = lineSvg(r);
+  }
+  inp.addEventListener("input", render);
+  $$("#presets button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      inp.value = b.dataset.n;
+      place = Number(b.dataset.p);
+      syncPlaces();
+      render();
+    });
+  });
+  syncPlaces();
+  render();
+
+  var QUIZ = [
+    { q: 'Округлите число <span class="m">6,0952</span> до сотых.', o: ["6,09", "6,10", "6,01", "6,095"], a: 1,
+      e: "6,09|52: первая отбрасываемая цифра 5, поэтому 9 увеличиваем на 1 и получаем 6,10. Нуль в конце сохраняем: он показывает точность." },
+    { q: 'Найдите приближённое значение числа <span class="m">5/8</span> с недостатком с точностью до <span class="m">0,1</span>.', o: ["0,7", "0,6", "0,63", "0,62"], a: 1,
+      e: "5/8 = 0,625. Между 0,6 и 0,7 лежит число, значит с недостатком — 0,6. Число 0,7 — приближение с избытком." },
+    { q: 'Длину отрезка измерили: <span class="m">8,5 ± 0,2</span> см. Какое из чисел не может быть точной длиной отрезка?', o: ["8,3", "8,6", "8,8", "8,4"], a: 2,
+      e: "Длина лежит между 8,5 − 0,2 = 8,3 и 8,5 + 0,2 = 8,7. Число 8,8 больше 8,7, поэтому так измерить отрезок нельзя." },
+    { q: 'Для печати нужно <span class="m">2 350</span> листов, в пачке <span class="m">500</span> листов. Сколько пачек нужно купить?', o: ["4", "5", "6", "7"], a: 1,
+      e: "2 350 : 500 = 4,7. Четырёх пачек не хватит (это 2 000 листов), поэтому округляем с избытком: 5 пачек." }
+  ];
+  var qb = $("#quizBox");
+  var right = 0, answered = 0;
+  function buildQuiz() {
+    qb.innerHTML = "";
+    right = 0;
+    answered = 0;
+    updScore();
+    QUIZ.forEach(function (it, qi) {
+      var card = document.createElement("div");
+      card.className = "qz";
+      var h = document.createElement("h3");
+      h.innerHTML = (qi + 1) + ". " + it.q;
+      card.appendChild(h);
+      var btns = [];
+      it.o.forEach(function (txt, oi) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        var lab = document.createElement("span");
+        lab.className = "m";
+        lab.textContent = txt;
+        b.appendChild(lab);
+        b.addEventListener("click", function () {
+          btns.forEach(function (x) { x.disabled = true; });
+          btns[it.a].classList.add("right");
+          if (oi === it.a) right++;
+          else b.classList.add("wrong");
+          answered++;
+          card.classList.add("done");
+          updScore();
+        });
+        btns.push(b);
+        card.appendChild(b);
+      });
+      var w = document.createElement("div");
+      w.className = "why";
+      w.innerHTML = "<b>Разбор.</b> ";
+      w.appendChild(document.createTextNode(it.e));
+      card.appendChild(w);
+      qb.appendChild(card);
+    });
+  }
+  function updScore() {
+    var el = $("#score");
+    el.textContent = answered === QUIZ.length ? ("Итог: " + right + " из " + QUIZ.length) : ("Правильно: " + right + " из " + QUIZ.length);
+  }
+  $("#quizReset").addEventListener("click", buildQuiz);
+  buildQuiz();
+})();
+</script>
+</body>
+</html>

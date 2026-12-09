@@ -26,6 +26,69 @@
       "summary": "Образец. Общий знаменатель и проверка ответа."
     },
     {
+      "id": "ratsionalnye-chisla",
+      "title": "Рациональные, иррациональные и действительные числа",
+      "subject": "algebra",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/algebra/9/ratsionalnye-chisla/index.html",
+      "summary": "Чем рациональные числа отличаются от иррациональных и как из них складываются действительные."
+    },
+    {
+      "id": "zadachi-po-chislam",
+      "title": "Задачи: рациональные, иррациональные и действительные числа",
+      "subject": "algebra",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/algebra/9/zadachi-po-chislam/index.html",
+      "summary": "Тридцать две задачи: тип числа, периодические дроби, сравнение, оценка и числовая прямая."
+    },
+    {
+      "id": "koordinatnaya-pryamaya",
+      "title": "Действительные числа и координатная прямая",
+      "subject": "algebra",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/algebra/9/koordinatnaya-pryamaya/index.html",
+      "summary": "Каждому действительному числу отвечает точка прямой. Сравнение и действия с корнями."
+    },
+    {
+      "id": "priblizhennye-znacheniya",
+      "title": "Приближённые значения. Точность приближения. Округление чисел",
+      "subject": "algebra",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/algebra/9/priblizhennye-znacheniya/index.html",
+      "summary": "Приближённое значение, абсолютная и относительная погрешность, округление до заданного разряда."
+    },
+    {
+      "id": "prikidka-i-ocenka",
+      "title": "Прикидка и оценка результатов вычислений",
+      "subject": "algebra",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/algebra/9/prikidka-i-ocenka/index.html",
+      "summary": "Быстрая прикидка результата и оценка значения выражения с двух сторон."
+    },
+    {
+      "id": "lineinye-uravneniya",
+      "title": "Линейные уравнения. Решение линейных уравнений",
+      "subject": "algebra",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/algebra/9/lineinye-uravneniya/index.html",
+      "summary": "Уравнение ax = b: один корень, бесконечно много корней или ни одного."
+    },
+    {
+      "id": "kvadratnye-uravneniya",
+      "title": "Квадратные и биквадратные уравнения",
+      "subject": "algebra",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/algebra/9/kvadratnye-uravneniya/index.html",
+      "summary": "Дискриминант квадратного уравнения и замена t = x² в биквадратном."
+    },
+    {
       "id": "uravneniya-stepeni",
       "title": "Уравнения третьей и четвёртой степени",
       "subject": "algebra",
@@ -33,6 +96,15 @@
       "type": "html",
       "href": "/materials/algebra/9/uravneniya-stepeni/index.html",
       "summary": "Разложение на множители: общая формула не нужна, каждый множитель приравнивается к нулю."
+    },
+    {
+      "id": "kontrolnaya",
+      "title": "Контрольная работа",
+      "subject": "algebra",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/algebra/9/kontrolnaya/index.html",
+      "summary": "Восемь задач по пройденным темам. Максимум 20 баллов."
     },
     {
       "id": "ugly-treugolnika",

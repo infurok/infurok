@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Квадратные и биквадратные уравнения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdfdfb;
+    --paper: #ffffff;
+    --grid-line: #e7ecef;
+    --ink: #16233a;
+    --ink-soft: #3f4f66;
+    --ink-faint: #7c8aa0;
+    --navy: #1e3a5f;
+    --navy-deep: #142a45;
+    --amber: #e2711d;
+    --amber-soft: #fdeee0;
+    --teal: #0f766e;
+    --teal-soft: #e3f4f1;
+    --violet: #5b4b8a;
+    --violet-soft: #ece8f6;
+    --line: #dfe4ea;
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 22px;
+    --font-head: "Unbounded", "Segoe UI", sans-serif;
+    --font-body: "Inter", "Segoe UI", sans-serif;
+    --font-mono: "Fira Code", ui-monospace, monospace;
+  }
+  :root:not([data-theme="light"]) { }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #fdfdfb; --paper: #ffffff; --ink: #16233a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 19px;
+    line-height: 1.55;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  img, svg { max-width: 100%; }
+  button { font: inherit; }
+  button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px 100px; }
+  .m { font-family: var(--font-mono); font-weight: 600; }
+
+  .hero {
+    background: var(--navy);
+    background-image:
+      radial-gradient(circle at 85% 15%, rgba(255,255,255,0.07), transparent 55%),
+      radial-gradient(circle at 10% 90%, rgba(255,255,255,0.05), transparent 45%);
+    color: #fff;
+    padding: 56px 28px 64px;
+    border-bottom: 6px solid var(--amber);
+  }
+  .hero-inner { max-width: 1080px; margin: 0 auto; }
+  .eyebrow-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #eaf0fb;
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(32px, 4.2vw, 48px);
+    line-height: 1.12;
+    margin: 0;
+    max-width: 16ch;
+  }
+  .hero p.lede { font-size: 21px; color: #cbd8ee; max-width: 62ch; margin: 0; }
+  .hero-meta {
+    display: flex; gap: 36px; flex-wrap: wrap;
+    margin-top: 34px; padding-top: 26px;
+    border-top: 1px solid rgba(255,255,255,0.16);
+  }
+  .hero-meta div { min-width: 140px; }
+  .hero-meta .num { font-family: var(--font-head); font-size: 26px; font-weight: 700; color: #fff; }
+  .hero-meta .lbl { font-size: 15px; color: #a9b9d6; margin-top: 2px; }
+
+  section.block { padding-top: 64px; }
+  .block-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 30px; }
+  .block-head .idx {
+    font-family: var(--font-head); font-size: 46px; font-weight: 800;
+    color: var(--amber); line-height: 1;
+  }
+  .block-head h2 {
+    font-family: var(--font-head); font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700; margin: 0; color: var(--navy-deep);
+  }
+  .block-head .sub { color: var(--ink-faint); font-size: 17px; margin-top: 4px; }
+
+  .goals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .goal-card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-m); padding: 26px 28px;
+  }
+  .goal-card h3 { font-family: var(--font-head); font-size: 18px; margin: 0 0 12px; color: var(--teal); }
+  .goal-card ul { margin: 0; padding-left: 20px; }
+  .goal-card li { margin-bottom: 8px; }
+  .goal-card li:last-child { margin-bottom: 0; }
+  .fgos-note {
+    margin-top: 18px; font-size: 16px; color: var(--ink-soft);
+    background: var(--teal-soft); border-left: 4px solid var(--teal);
+    padding: 14px 20px; border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  }
+  .fgos-note.am { background: var(--amber-soft); border-left-color: var(--amber); }
+  .fgos-note b { color: var(--ink); }
+
+  .plan { display: grid; gap: 10px; margin-top: 26px; }
+  .plan div {
+    display: grid; grid-template-columns: 90px 1fr; gap: 16px; align-items: center;
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-m); padding: 12px 20px;
+  }
+  .plan b { font-family: var(--font-mono); color: var(--amber); font-size: 18px; }
+  .plan .hl { background: var(--violet-soft); border-color: #cfc6e8; }
+  .plan .hl b { color: var(--violet); }
+
+  .def-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .def-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .def-card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-m); padding: 24px 26px;
+  }
+  .def-card .term {
+    font-family: var(--font-head); font-size: 20px; font-weight: 700;
+    color: var(--navy); margin-bottom: 10px;
+  }
+  .def-card p { margin: 0 0 12px; color: var(--ink-soft); }
+  .def-card p:last-child { margin-bottom: 0; }
+  .formula {
+    display: inline-block; font-family: var(--font-mono); font-size: 18px; font-weight: 600;
+    background: var(--amber-soft); color: #8a4409;
+    padding: 10px 16px; border-radius: var(--radius-s); margin: 4px 0;
+  }
+  .formula sup, .formula sub { font-size: 0.7em; }
+
+  .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
+  .case-card { text-align: center; }
+  .case-card .cond {
+    font-family: var(--font-mono); font-weight: 700; font-size: 18px; color: var(--navy-deep);
+    background: var(--amber-soft); display: inline-block;
+    padding: 6px 14px; border-radius: var(--radius-s); margin-bottom: 12px;
+  }
+  .case-card .res { font-family: var(--font-head); font-weight: 700; font-size: 18px; color: var(--teal); margin: 0 0 8px; }
+
+  .alg { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
+  .alg li {
+    counter-increment: s;
+    display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: center;
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-m); padding: 16px 22px;
+  }
+  .alg li::before {
+    content: counter(s); width: 40px; height: 40px; border-radius: 50%;
+    background: var(--teal-soft); color: var(--teal);
+    font-family: var(--font-head); font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .alg b { color: var(--navy); }
+
+  .example {
+    background: var(--navy-deep); color: #eef2fa;
+    border-radius: var(--radius-l); padding: 32px 34px; margin: 32px 0 8px;
+  }
+  .example .tag {
+    font-family: var(--font-mono); font-size: 14px; color: #9db3d9;
+    text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px;
+  }
+  .example h4 { font-family: var(--font-head); font-size: 20px; margin: 0; color: #fff; }
+  .data-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .data-chip {
+    font-family: var(--font-mono); font-size: 19px; font-weight: 600;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: var(--radius-s); padding: 8px 16px;
+  }
+  .example .steps { display: grid; gap: 12px; }
+  .example .step {
+    display: grid; grid-template-columns: 30px 1fr auto; gap: 14px; align-items: center;
+    padding: 12px 16px; background: rgba(255,255,255,0.05); border-radius: var(--radius-s);
+  }
+  .example .step .n { font-family: var(--font-head); color: var(--amber); font-weight: 700; }
+  .example .step .res { font-family: var(--font-mono); font-weight: 700; color: #fff; }
+
+  .widget {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-l); padding: 26px 28px 28px; margin-top: 28px;
+  }
+  .widget h3 { font-family: var(--font-head); font-size: 20px; margin: 0 0 6px; color: var(--navy-deep); }
+  .widget .hint { color: var(--ink-faint); margin: 0; font-size: 16px; }
+  .choice-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .choice {
+    font-family: var(--font-head); font-size: 15px; font-weight: 700;
+    border: 1px solid var(--line); background: #f7f9fc; color: var(--navy);
+    border-radius: 999px; padding: 10px 18px; cursor: pointer;
+  }
+  .choice.eq { font-family: var(--font-mono); font-weight: 600; font-size: 16px; }
+  .choice[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .stage {
+    background: #f7f9fc; border: 1px solid var(--line); border-radius: var(--radius-m);
+    padding: 8px 12px 4px;
+  }
+  .stage svg { display: block; width: 100%; height: auto; }
+  .wread { margin: 14px 0 0; color: var(--ink-soft); }
+  .wread .formula { margin-right: 8px; }
+
+  .chain { display: grid; gap: 12px; }
+  .chain-step {
+    display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start;
+    background: #f7f9fc; border-radius: var(--radius-m); padding: 14px 16px;
+  }
+  .chain-step .n {
+    font-family: var(--font-head); font-weight: 700; color: var(--amber); font-size: 20px; line-height: 1.2;
+  }
+  .chain-step .lbl {
+    font-family: var(--font-head); font-size: 14px; color: var(--navy); margin-bottom: 4px;
+  }
+  .chain-step p { margin: 0; color: var(--ink-soft); }
+  .tchips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .tchip {
+    font-family: var(--font-mono); font-size: 16px; font-weight: 600;
+    background: var(--teal-soft); color: var(--teal);
+    border-radius: var(--radius-s); padding: 8px 14px;
+  }
+  .tchip span { display: block; font-family: var(--font-body); font-weight: 500; font-size: 14px; margin-top: 2px; }
+  .tchip.no { background: #f1f3f6; color: var(--ink-faint); }
+  .tchip.no em {
+    font-style: normal; font-family: var(--font-head); font-size: 12px;
+    color: #8a4409; background: var(--amber-soft); border-radius: 999px; padding: 2px 8px;
+  }
+  .root-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+  .xchip {
+    font-family: var(--font-mono); font-weight: 700; font-size: 18px;
+    background: var(--teal-soft); color: var(--teal);
+    border-radius: var(--radius-s); padding: 8px 14px;
+  }
+  .xchip.none { background: var(--amber-soft); color: #8a4409; }
+  .count {
+    font-family: var(--font-head); font-size: 14px; color: var(--violet);
+    background: var(--violet-soft); border-radius: 999px; padding: 6px 12px;
+  }
+
+  .problem {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-l); margin-bottom: 22px; overflow: hidden;
+  }
+  .problem-head { display: flex; gap: 18px; align-items: flex-start; padding: 26px 28px; }
+  .problem-num {
+    flex: none; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--teal-soft); color: var(--teal);
+    font-family: var(--font-head); font-weight: 700; font-size: 19px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .problem.rev .problem-num { background: var(--violet-soft); color: var(--violet); }
+  .problem-body { flex: 1; }
+  .problem-body .ptype {
+    font-family: var(--font-mono); font-size: 13px; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--amber); margin-bottom: 6px;
+  }
+  .problem-body p { margin: 0; font-size: 19px; }
+  details.answer { border-top: 1px solid var(--line); }
+  details.answer > summary {
+    list-style: none; cursor: pointer; padding: 16px 28px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-head); font-weight: 700; font-size: 15px;
+    color: var(--navy); background: #f7f9fc; user-select: none;
+  }
+  details.answer > summary::-webkit-details-marker { display: none; }
+  details.answer > summary::before {
+    content: "▸"; color: var(--amber); transition: transform 0.15s ease; font-size: 14px;
+  }
+  details.answer[open] > summary::before { transform: rotate(90deg); }
+  details.answer[open] > summary { border-bottom: 1px solid var(--line); }
+  .answer-content { padding: 22px 28px 26px; color: var(--ink-soft); background: #fbfcfe; }
+  .answer-content .solve-line { margin-bottom: 10px; }
+  .answer-content .final {
+    display: inline-block; margin-top: 6px; font-family: var(--font-mono); font-weight: 700;
+    color: var(--teal); background: var(--teal-soft); padding: 8px 16px; border-radius: var(--radius-s);
+  }
+
+  .timer {
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    background: var(--violet); color: #fff; border-radius: var(--radius-l);
+    padding: 24px 32px; margin-bottom: 26px;
+  }
+  .timer .clock { font-family: var(--font-mono); font-weight: 600; font-size: 64px; line-height: 1; min-width: 190px; }
+  .timer .clock.end { color: #ffd9b8; }
+  .timer p { margin: 0; flex: 1; min-width: 220px; color: #e6e0f6; font-size: 17px; }
+  .timer button {
+    font-family: var(--font-head); font-size: 14px; font-weight: 700;
+    border: 0; border-radius: var(--radius-s); padding: 12px 20px; cursor: pointer;
+    background: #fff; color: var(--violet);
+  }
+  .timer button.ghost { background: rgba(255,255,255,0.15); color: #fff; }
+
+  .cheat {
+    background: linear-gradient(135deg, var(--violet-soft), #fff);
+    border: 1px solid var(--line); border-radius: var(--radius-l); padding: 34px 36px;
+  }
+  .cheat h2 { font-family: var(--font-head); font-size: 26px; margin: 0 0 22px; color: var(--violet); }
+  .cheat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 40px; }
+  .cheat-item {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 18px;
+  }
+  .cheat-item .k { color: var(--ink-soft); }
+  .cheat-item .v { font-family: var(--font-mono); font-weight: 700; color: var(--navy-deep); text-align: right; }
+
+  footer { text-align: center; color: var(--ink-faint); font-size: 15px; margin-top: 70px; }
+
+  @media (max-width: 760px) {
+    .goals-grid, .def-grid, .def-grid.cols-3, .cases, .cheat-grid { grid-template-columns: 1fr; }
+    .example .step { grid-template-columns: 30px 1fr; }
+    .example .step .res { grid-column: 2; }
+    .plan div { grid-template-columns: 74px 1fr; }
+    body { font-size: 17px; }
+    .timer .clock { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+        <h1>Квадратные и биквадратные уравнения</h1>
+    
+      </div>
+</div>
+
+<div class="wrap">
+
+  <section class="block" id="goals">
+    <div class="block-head">
+      <span class="idx">0</span>
+      <div>
+        <h2>Цели</h2>
+        <div class="sub">Что должно остаться в тетради у каждого ученика</div>
+      </div>
+    </div>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <h3>Знать</h3>
+        <ul>
+          <li>Вид квадратного уравнения, дискриминант и формулу корней</li>
+          <li>Вид биквадратного уравнения ax⁴ + bx² + c = 0</li>
+          <li>Замену t = x² и условие t ≥ 0</li>
+        </ul>
+      </div>
+      <div class="goal-card">
+        <h3>Уметь</h3>
+        <ul>
+          <li>По дискриминанту определять число корней квадратного уравнения</li>
+          <li>Решать биквадратное уравнение заменой переменной</li>
+          <li>Отбрасывать отрицательные t и записывать все корни x</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fgos-note">Тема входит в содержательную линию «Уравнения и неравенства» ФГОС ООО. Умение решить уравнение заменой нужно в заданиях ОГЭ, где уравнение сводится к квадратному.</div>
+      </section>
+
+  <section class="block" id="recall">
+    <div class="block-head">
+      <span class="idx">1</span>
+      <div>
+        <h2>Вспомним квадратные уравнения</h2>
+        <div class="sub">Повторение 8 класса — только опора для сегодняшней темы</div>
+      </div>
+    </div>
+
+    <div class="def-grid cols-3">
+      <div class="def-card">
+        <div class="term">Вид</div>
+        <p>Уравнение второй степени с одной переменной. Коэффициент a не равен нулю.</p>
+        <div class="formula">ax² + bx + c = 0</div>
+      </div>
+      <div class="def-card">
+        <div class="term">Дискриминант</div>
+        <p>По нему видно, сколько действительных корней будет у уравнения.</p>
+        <div class="formula">D = b² − 4ac</div>
+      </div>
+      <div class="def-card">
+        <div class="term">Корни</div>
+        <p>Если D ≥ 0, корни находят по формуле. Если D &lt; 0, формулу не применяют.</p>
+        <div class="formula">x = (−b ± √D) / (2a)</div>
+      </div>
+    </div>
+
+    <div class="cases">
+      <div class="def-card case-card">
+        <div class="cond">D &gt; 0</div>
+        <p class="res">два корня</p>
+        <p>Парабола пересекает ось Ox в двух точках.</p>
+      </div>
+      <div class="def-card case-card">
+        <div class="cond">D = 0</div>
+        <p class="res">один корень</p>
+        <p>Парабола касается оси Ox. Корень x = −b / (2a).</p>
+      </div>
+      <div class="def-card case-card">
+        <div class="cond">D &lt; 0</div>
+        <p class="res">корней нет</p>
+        <p>Парабола не пересекает ось Ox. Действительных корней нет.</p>
+      </div>
+    </div>
+
+    <div class="fgos-note am">Неполные уравнения решаются без дискриминанта: <b>x² = 9</b> даёт x = ±3, а <b>x² − 5x = 0</b> раскладывается на множители: x(x − 5) = 0, откуда x = 0 или x = 5.</div>
+
+    <div class="widget">
+      <h3>Три случая на графике</h3>
+      <p class="hint">Нажмите кнопку — схема параболы и короткое решение сменятся. Рисунок схематический: по нему смотрим, сколько раз график встречает ось Ox.</p>
+      <div class="choice-row" id="dCases" role="group" aria-label="Случаи дискриминанта">
+        <button type="button" class="choice" data-i="0" aria-pressed="true">D &gt; 0 · два корня</button>
+        <button type="button" class="choice" data-i="1" aria-pressed="false">D = 0 · один корень</button>
+        <button type="button" class="choice" data-i="2" aria-pressed="false">D &lt; 0 · корней нет</button>
+      </div>
+      <div class="stage">
+        <svg id="parab" viewBox="0 0 640 280" role="img" aria-label="Схема параболы для случая двух корней">
+          <polyline id="curve" fill="none" stroke="#1e3a5f" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+          <line id="axis" stroke="#16233a" stroke-width="2.5"></line>
+          <polygon id="arrow" fill="#16233a"></polygon>
+          <g id="ticks" fill="#7c8aa0" font-family="Fira Code, monospace" font-size="15" text-anchor="middle"></g>
+          <g id="dots"></g>
+        </svg>
+      </div>
+      <p class="wread" id="dRead" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="block" id="biquad">
+    <div class="block-head">
+      <span class="idx">2</span>
+      <div>
+        <h2>Биквадратные уравнения</h2>
+        <div class="sub">Новый материал: замена сводит уравнение к квадратному</div>
+      </div>
+    </div>
+
+    <div class="def-grid">
+      <div class="def-card">
+        <div class="term">Какое уравнение биквадратное</div>
+        <p>Есть только чётные степени: четвёртая, вторая и свободный член. Членов с x³ и с x нет, a ≠ 0.</p>
+        <div class="formula">ax⁴ + bx² + c = 0</div>
+        <p>Пример: x⁴ − 5x² + 4 = 0.</p>
+      </div>
+      <div class="def-card">
+        <div class="term">Какое — нет</div>
+        <p>Если в уравнении есть нечётная степень, замена t = x² его к квадратному не приводит.</p>
+        <div class="formula">x⁴ − 3x³ + x = 0</div>
+        <p>Здесь есть x³ и x — это не биквадратное уравнение.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-head);font-size:22px;color:var(--navy-deep);margin:36px 0 16px">Как решать</h3>
+    <ol class="alg">
+      <li><span><b>Проверить вид.</b> В уравнении должны остаться только x⁴, x² и число.</span></li>
+      <li><span><b>Заменить</b> t = x². Квадрат числа не бывает отрицательным, поэтому t ≥ 0.</span></li>
+      <li><span><b>Решить</b> получившееся квадратное уравнение at² + bt + c = 0.</span></li>
+      <li><span><b>Вернуться к x.</b> При t &gt; 0 два корня: x = √t и x = −√t. При t = 0 один корень: x = 0. При t &lt; 0 действительных x нет — это значение отбрасываем.</span></li>
+      <li><span><b>Записать ответ</b> и проверить хотя бы один корень подстановкой в исходное уравнение.</span></li>
+    </ol>
+
+    <div class="example">
+      <div class="tag">Разбор у доски</div>
+      <h4>Решите уравнение x⁴ − 5x² + 4 = 0</h4>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><span>Замена t = x², причём t ≥ 0</span><span class="res">t² − 5t + 4 = 0</span></div>
+        <div class="step"><span class="n">2</span><span>D = 25 − 16 = 9, t = (5 ± 3) / 2</span><span class="res">t = 4 и t = 1</span></div>
+        <div class="step"><span class="n">3</span><span>Оба значения положительны — оба подходят</span><span class="res">t &gt; 0</span></div>
+        <div class="step"><span class="n">4</span><span>Из t = 4 получаем x = ±2, из t = 1 получаем x = ±1</span><span class="res">4 корня</span></div>
+        <div class="step"><span class="n">5</span><span>Проверка x = 2: 16 − 5·4 + 4 = 0</span><span class="res">верно</span></div>
+      </div>
+      <div class="data-row">
+        <span class="data-chip">−2</span>
+        <span class="data-chip">−1</span>
+        <span class="data-chip">1</span>
+        <span class="data-chip">2</span>
+      </div>
+    </div>
+
+    <div class="fgos-note am">Две частые ошибки: оставить отрицательное t «как корень x» и записать из положительного t только один x, без минуса. У положительного t корней x всегда два — они отличаются знаком.</div>
+
+    <div class="widget">
+      <h3>Какие t оставляем</h3>
+      <p class="hint">Выберите уравнение. Зелёные значения t дают корни x, серые отбрасываем: квадрат не бывает отрицательным.</p>
+      <div class="choice-row" id="eqCases" role="group" aria-label="Биквадратные уравнения"></div>
+      <div class="chain" id="chain" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="block" id="problems">
+    <div class="block-head">
+      <span class="idx">3</span>
+      <div>
+        <h2>Задачи по теме</h2>
+        <div class="sub">Сначала решаем в тетради, затем открываем решение</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">1</div>
+        <div class="problem-body">
+          <div class="ptype">вспомним · квадратное уравнение</div>
+          <p>Решите уравнение <span class="m">x² − 7x + 12 = 0</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">D = 49 − 48 = 1, √D = 1.</div>
+          <div class="solve-line">x = (7 ± 1) / 2. Получаем x = 8 / 2 = 4 и x = 6 / 2 = 3.</div>
+          <span class="final">Ответ: 3; 4</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">2</div>
+        <div class="problem-body">
+          <div class="ptype">биквадратное · четыре корня</div>
+          <p>Решите уравнение <span class="m">x⁴ − 13x² + 36 = 0</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Замена t = x²: t² − 13t + 36 = 0.</div>
+          <div class="solve-line">D = 169 − 144 = 25. t = (13 ± 5) / 2, то есть t = 9 и t = 4. Оба положительны.</div>
+          <div class="solve-line">Из t = 9: x = 3 и x = −3. Из t = 4: x = 2 и x = −2.</div>
+          <span class="final">Ответ: −3; −2; 2; 3</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">3</div>
+        <div class="problem-body">
+          <div class="ptype">биквадратное · отрицательное t</div>
+          <p>Решите уравнение <span class="m">x⁴ − 2x² − 8 = 0</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Замена t = x²: t² − 2t − 8 = 0.</div>
+          <div class="solve-line">D = 4 + 32 = 36. t = (2 ± 6) / 2, то есть t = 4 и t = −2.</div>
+          <div class="solve-line">t = −2 отбрасываем. Из t = 4: x = 2 и x = −2.</div>
+          <span class="final">Ответ: −2; 2</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem">
+      <div class="problem-head">
+        <div class="problem-num">4</div>
+        <div class="problem-body">
+          <div class="ptype">биквадратное · корней нет</div>
+          <p>Решите уравнение <span class="m">x⁴ + 3x² + 2 = 0</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Замена t = x²: t² + 3t + 2 = 0.</div>
+          <div class="solve-line">D = 9 − 8 = 1. t = (−3 ± 1) / 2, то есть t = −1 и t = −2.</div>
+          <div class="solve-line">Оба значения отрицательны. Квадрат числа не бывает отрицательным, поэтому ни одно из них не даёт действительного x.</div>
+          <span class="final">Ответ: корней нет</span>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="review">
+    <div class="block-head">
+      <span class="idx" style="color:var(--violet)">4</span>
+      <div>
+        <h2>Пять заданий из предыдущих тем</h2>
+        <div class="sub">Числа, сравнение, прикидка и оценка, линейные уравнения</div>
+      </div>
+    </div>
+
+    
+    <div class="problem rev">
+      <div class="problem-head">
+        <div class="problem-num">1</div>
+        <div class="problem-body">
+          <div class="ptype">рациональные и иррациональные числа</div>
+          <p>Среди чисел <span class="m">√16</span>; <span class="m">2/3</span>; <span class="m">√7</span>; <span class="m">0,25</span> укажите иррациональное.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">√16 = 4 — целое. 2/3 — обыкновенная дробь. 0,25 = 1/4 — конечная десятичная дробь. Все три числа рациональные.</div>
+          <div class="solve-line">7 не является точным квадратом, поэтому √7 нельзя записать дробью с целым числителем и натуральным знаменателем.</div>
+          <span class="final">Ответ: √7</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem rev">
+      <div class="problem-head">
+        <div class="problem-num">2</div>
+        <div class="problem-body">
+          <div class="ptype">сравнение действительных чисел</div>
+          <p>Сравните числа <span class="m">√18</span> и <span class="m">4,2</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Оба числа положительные, поэтому сравниваем квадраты: (√18)² = 18, а 4,2² = 17,64.</div>
+          <div class="solve-line">18 &gt; 17,64, значит √18 &gt; 4,2. На координатной прямой √18 лежит правее.</div>
+          <span class="final">Ответ: √18 &gt; 4,2</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem rev">
+      <div class="problem-head">
+        <div class="problem-num">3</div>
+        <div class="problem-body">
+          <div class="ptype">прикидка результата</div>
+          <p>Ученик записал <span class="m">48,3 · 2,1 = 1014,3</span>. Сделайте прикидку и решите, правдоподобен ли ответ.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Округляем до удобных чисел: 48,3 ≈ 50, 2,1 ≈ 2. Прикидка: 50 · 2 = 100.</div>
+          <div class="solve-line">Результат должен быть около 100, а не около 1000. В ответе 1014,3 сдвинута запятая.</div>
+          <div class="solve-line">Точное значение: 48,3 · 2 + 48,3 · 0,1 = 96,6 + 4,83 = 101,43.</div>
+          <span class="final">Ответ: неправдоподобен; верно 101,43</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem rev">
+      <div class="problem-head">
+        <div class="problem-num">4</div>
+        <div class="problem-body">
+          <div class="ptype">оценка разности</div>
+          <p>Известно, что <span class="m">4,1 &lt; a &lt; 4,2</span> и <span class="m">1,5 &lt; b &lt; 1,6</span>. Оцените разность a − b.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">В разности границы берём крест-накрест. Наименьшее значение: меньшее a минус большее b, то есть 4,1 − 1,6 = 2,5.</div>
+          <div class="solve-line">Наибольшее значение: большее a минус меньшее b, то есть 4,2 − 1,5 = 2,7.</div>
+          <span class="final">Ответ: 2,5 &lt; a − b &lt; 2,7</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="problem rev">
+      <div class="problem-head">
+        <div class="problem-num">5</div>
+        <div class="problem-body">
+          <div class="ptype">линейное уравнение</div>
+          <p>Решите уравнение <span class="m">2(x + 3) = 5x − 3</span>.</p>
+        </div>
+      </div>
+      <details class="answer">
+        <summary>Показать решение</summary>
+        <div class="answer-content">
+          <div class="solve-line">Раскрываем скобки: 2x + 6 = 5x − 3.</div>
+          <div class="solve-line">Переносим: 6 + 3 = 5x − 2x, то есть 9 = 3x и x = 3.</div>
+          <div class="solve-line">Проверка: левая часть 2 · (3 + 3) = 12, правая часть 5 · 3 − 3 = 12.</div>
+          <span class="final">Ответ: 3</span>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="cheat">
+    <div class="cheat">
+      <h2>Опорный конспект урока</h2>
+      <div class="cheat-grid">
+        <div class="cheat-item"><span class="k">Квадратное уравнение</span><span class="v">ax² + bx + c = 0</span></div>
+        <div class="cheat-item"><span class="k">Дискриминант</span><span class="v">D = b² − 4ac</span></div>
+        <div class="cheat-item"><span class="k">Формула корней</span><span class="v">(−b ± √D) / (2a)</span></div>
+        <div class="cheat-item"><span class="k">D &gt; 0, D = 0, D &lt; 0</span><span class="v">2 / 1 / нет корней</span></div>
+        <div class="cheat-item"><span class="k">Биквадратное уравнение</span><span class="v">ax⁴ + bx² + c = 0</span></div>
+        <div class="cheat-item"><span class="k">Замена</span><span class="v">t = x², t ≥ 0</span></div>
+        <div class="cheat-item"><span class="k">Если t &gt; 0</span><span class="v">x = √t и x = −√t</span></div>
+        <div class="cheat-item"><span class="k">Если t = 0 / t &lt; 0</span><span class="v">x = 0 / отбросить</span></div>
+      </div>
+    </div>
+    <div class="fgos-note" style="margin-top:26px"><b>Домашнее задание.</b> Решите квадратные уравнения x² − 8x + 15 = 0 и x² + 6x + 9 = 0. Решите биквадратные уравнения x⁴ − 10x² + 9 = 0 и x⁴ + 2x² − 3 = 0. Во втором биквадратном уравнении одно из значений t нужно отбросить.</div>
+  </section>
+
+  <footer>Квадратные и биквадратные уравнения</footer>
+</div>
+
+<script>
+(function () {
+  var xMin = -0.3, xMax = 4.3, yMin = -2, yMax = 8;
+  function X(x) { return 44 + (x - xMin) / (xMax - xMin) * 560; }
+  function Y(y) { return 18 + (yMax - y) / (yMax - yMin) * 214; }
+
+  var quad = [
+    {
+      f: function (x) { return x * x - 4 * x + 3; },
+      roots: [1, 3],
+      label: "Схема параболы: два пересечения с осью Ox",
+      html: '<span class="formula">x² − 4x + 3 = 0</span> D = 16 − 12 = 4 &gt; 0. x = (4 ± 2) / 2. Два корня: 1 и 3.'
+    },
+    {
+      f: function (x) { return x * x - 4 * x + 4; },
+      roots: [2],
+      label: "Схема параболы: касание оси Ox",
+      html: '<span class="formula">x² − 4x + 4 = 0</span> D = 16 − 16 = 0. x = 4 / 2 = 2. Один корень, парабола касается оси.'
+    },
+    {
+      f: function (x) { return x * x - 4 * x + 6; },
+      roots: [],
+      label: "Схема параболы: нет пересечений с осью Ox",
+      html: '<span class="formula">x² − 4x + 6 = 0</span> D = 16 − 24 = −8 &lt; 0. Корень из отрицательного числа не берём — действительных корней нет.'
+    }
+  ];
+
+  var curve = document.getElementById("curve");
+  var axis = document.getElementById("axis");
+  var arrow = document.getElementById("arrow");
+  var ticks = document.getElementById("ticks");
+  var dots = document.getElementById("dots");
+  var read = document.getElementById("dRead");
+  var svg = document.getElementById("parab");
+  var dButtons = document.querySelectorAll("#dCases .choice");
+  var yAxis = Y(0);
+
+  axis.setAttribute("x1", X(xMin));
+  axis.setAttribute("y1", yAxis);
+  axis.setAttribute("x2", X(xMax) + 16);
+  axis.setAttribute("y2", yAxis);
+  var ax = X(xMax) + 16;
+  arrow.setAttribute("points", ax + "," + yAxis + " " + (ax - 12) + "," + (yAxis - 6) + " " + (ax - 12) + "," + (yAxis + 6));
+
+  var tickHtml = "";
+  for (var n = 0; n <= 4; n++) {
+    var tx = X(n);
+    tickHtml += '<line x1="' + tx + '" y1="' + (yAxis - 6) + '" x2="' + tx + '" y2="' + (yAxis + 6) + '" stroke="#7c8aa0" stroke-width="2"/>';
+    tickHtml += '<text x="' + tx + '" y="' + (yAxis + 24) + '">' + n + '</text>';
+  }
+  ticks.innerHTML = tickHtml;
+
+  function drawQuad(i) {
+    var c = quad[i];
+    var pts = [];
+    var step = (xMax - xMin) / 90;
+    for (var x = xMin; x <= xMax + 1e-9; x += step) {
+      pts.push(X(x).toFixed(1) + "," + Y(c.f(x)).toFixed(1));
+    }
+    curve.setAttribute("points", pts.join(" "));
+    var marks = "";
+    c.roots.forEach(function (r) {
+      marks += '<circle cx="' + X(r).toFixed(1) + '" cy="' + yAxis + '" r="7" fill="#e2711d" stroke="#ffffff" stroke-width="3"/>';
+    });
+    dots.innerHTML = marks;
+    read.innerHTML = c.html;
+    svg.setAttribute("aria-label", c.label);
+    dButtons.forEach(function (b, j) {
+      b.setAttribute("aria-pressed", j === i ? "true" : "false");
+    });
+  }
+  dButtons.forEach(function (b) {
+    b.addEventListener("click", function () { drawQuad(Number(b.getAttribute("data-i"))); });
+  });
+  drawQuad(0);
+
+  var eqs = [
+    {
+      eq: "x⁴ − 5x² + 4 = 0",
+      sub: "t² − 5t + 4 = 0",
+      how: "D = 25 − 16 = 9,  t = (5 ± 3) / 2",
+      ts: [
+        { v: "t = 4", ok: true, note: "x = 2 и x = −2" },
+        { v: "t = 1", ok: true, note: "x = 1 и x = −1" }
+      ],
+      roots: ["−2", "−1", "1", "2"],
+      count: "четыре корня"
+    },
+    {
+      eq: "x⁴ − 3x² − 4 = 0",
+      sub: "t² − 3t − 4 = 0",
+      how: "D = 9 + 16 = 25,  t = (3 ± 5) / 2",
+      ts: [
+        { v: "t = 4", ok: true, note: "x = 2 и x = −2" },
+        { v: "t = −1", ok: false, note: "квадрат не бывает отрицательным" }
+      ],
+      roots: ["−2", "2"],
+      count: "два корня"
+    },
+    {
+      eq: "x⁴ − 4x² = 0",
+      sub: "t² − 4t = 0",
+      how: "t(t − 4) = 0",
+      ts: [
+        { v: "t = 4", ok: true, note: "x = 2 и x = −2" },
+        { v: "t = 0", ok: true, note: "один корень x = 0" }
+      ],
+      roots: ["−2", "0", "2"],
+      count: "три корня"
+    },
+    {
+      eq: "x⁴ + 5x² + 4 = 0",
+      sub: "t² + 5t + 4 = 0",
+      how: "D = 25 − 16 = 9,  t = (−5 ± 3) / 2",
+      ts: [
+        { v: "t = −1", ok: false, note: "квадрат не бывает отрицательным" },
+        { v: "t = −4", ok: false, note: "квадрат не бывает отрицательным" }
+      ],
+      roots: [],
+      count: "действительных корней нет"
+    }
+  ];
+
+  var eqRow = document.getElementById("eqCases");
+  var chain = document.getElementById("chain");
+  eqs.forEach(function (item, i) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice eq";
+    btn.textContent = item.eq;
+    btn.setAttribute("aria-pressed", i === 1 ? "true" : "false");
+    btn.addEventListener("click", function () { showEq(i); });
+    eqRow.appendChild(btn);
+  });
+
+  function showEq(i) {
+    var item = eqs[i];
+    var chips = item.ts.map(function (t) {
+      if (t.ok) return '<span class="tchip">' + t.v + '<span>' + t.note + "</span></span>";
+      return '<span class="tchip no">' + t.v + ' <em>отбрасываем</em><span>' + t.note + "</span></span>";
+    }).join("");
+    var roots = item.roots.length
+      ? item.roots.map(function (r) { return '<span class="xchip">' + r + "</span>"; }).join("")
+      : '<span class="xchip none">корней нет</span>';
+    chain.innerHTML =
+      '<div class="chain-step"><span class="n">1</span><div><div class="lbl">Уравнение</div><p class="m">' + item.eq + "</p></div></div>" +
+      '<div class="chain-step"><span class="n">2</span><div><div class="lbl">После замены t = x²</div><p class="m">' + item.sub + "</p><p>" + item.how + "</p></div></div>" +
+      '<div class="chain-step"><span class="n">3</span><div><div class="lbl">Значения t</div><div class="tchips">' + chips + "</div></div></div>" +
+      '<div class="chain-step"><span class="n">4</span><div><div class="lbl">Корни x</div><div class="root-row">' + roots + '<span class="count">' + item.count + "</span></div></div></div>";
+    eqRow.querySelectorAll(".choice").forEach(function (b, j) {
+      b.setAttribute("aria-pressed", j === i ? "true" : "false");
+    });
+  }
+  showEq(1);
+})();
+</script>
+</body>
+</html>
