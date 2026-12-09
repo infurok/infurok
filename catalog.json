@@ -114,6 +114,60 @@
       "type": "pdf",
       "href": "/materials/geometriya/8/ugly-treugolnika/list.pdf",
       "summary": "Образец. Короткий лист с формулировкой и упражнением."
+    },
+    {
+      "id": "trig-funkcii",
+      "title": "Тригонометрические функции углов от 0° до 180°. Формулы приведения",
+      "subject": "geometriya",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/geometriya/9/trig-funkcii/index.html",
+      "summary": "Единичная полуокружность, табличные значения, основное тождество и формулы приведения."
+    },
+    {
+      "id": "zadachi-trig",
+      "title": "Задачи: тригонометрические функции углов от 0° до 180°",
+      "subject": "geometriya",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/geometriya/9/zadachi-trig/index.html",
+      "summary": "Сорок задач: табличные значения, тождество, тангенс, формулы приведения и ОГЭ."
+    },
+    {
+      "id": "teorema-sinusov",
+      "title": "Теорема синусов",
+      "subject": "geometriya",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/geometriya/9/teorema-sinusov/index.html",
+      "summary": "Стороны пропорциональны синусам противолежащих углов. Отношение равно 2R."
+    },
+    {
+      "id": "teorema-kosinusov",
+      "title": "Теорема косинусов",
+      "subject": "geometriya",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/geometriya/9/teorema-kosinusov/index.html",
+      "summary": "Квадрат стороны через две другие и косинус угла между ними. Теорема Пифагора — частный случай."
+    },
+    {
+      "id": "reshenie-treugolnikov",
+      "title": "Решение треугольников",
+      "subject": "geometriya",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/geometriya/9/reshenie-treugolnikov/index.html",
+      "summary": "Четыре случая: выбираем теорему синусов или косинусов и находим все стороны и углы."
+    },
+    {
+      "id": "kontrolnaya-geometriya",
+      "title": "Контрольная работа",
+      "subject": "geometriya",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/geometriya/9/kontrolnaya/index.html",
+      "summary": "Шесть задач по тригонометрии и решению треугольников. Максимум 12 баллов."
     }
   ]
 }
