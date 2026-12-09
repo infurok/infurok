@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Линейный алгоритм</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <p class="sample">Образец</p>
+      <h1>Линейный алгоритм</h1>
+      <p class="lead">
+        Два стакана нужно поменять местами. Третий стакан пустой и служит промежуточной переменной.
+        Нажимайте «Следующий шаг» и смотрите, как меняются значения.
+      </p>
+      <img class="mark" src="cups.svg" alt="" width="72" height="48" />
+      <ol class="steps" id="steps">
+        <li data-step="1">Перелить A в C</li>
+        <li data-step="2">Перелить B в A</li>
+        <li data-step="3">Перелить C в B</li>
+      </ol>
+      <div class="cups" aria-live="polite">
+        <p>A = <strong id="cup-a">4</strong></p>
+        <p>B = <strong id="cup-b">9</strong></p>
+        <p>C = <strong id="cup-c">пусто</strong></p>
+      </div>
+      <p class="status" id="status">Алгоритм ещё не запущен.</p>
+      <button type="button" id="next">Следующий шаг</button>
+    </main>
+    <script src="lesson.js"></script>
+  </body>
+</html>
