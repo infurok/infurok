@@ -35,6 +35,15 @@
       "summary": "Что такое код и кодирование: способы, лаборатория шифров, задачи и проверка себя. Работает офлайн после скачивания."
     },
     {
+      "id": "zadachi-kodirovanie",
+      "title": "Задачи: кодирование информации",
+      "subject": "informatika",
+      "grade": 5,
+      "type": "html",
+      "href": "/materials/informatika/5/zadachi-kodirovanie/index.html",
+      "summary": "Интерактивные задачи по числовому, символьному и графическому коду с проверкой ответов."
+    },
+    {
       "id": "kompleks-statya",
       "title": "Статья про известную личность",
       "subject": "informatika",

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Задачи: кодирование информации</title>
+<style>
+:root {
+  --bg: #f7f9fc;
+  --paper: #fff;
+  --grid: #e7ecef;
+  --ink: #16233a;
+  --soft: #3f4f66;
+  --faint: #7c8aa0;
+  --navy: #1e3a5f;
+  --deep: #142a45;
+  --amber: #e2711d;
+  --amber-s: #fdeee0;
+  --teal: #0f766e;
+  --teal-s: #e3f4f1;
+  --line: #dfe4ea;
+  --blue: #2563eb;
+  --bl: #e0ecff;
+  --green: #16a34a;
+  --gl: #dcfce7;
+  --orange: #ea580c;
+  --ol: #ffedd5;
+  --pink: #db2777;
+  --pl: #fce7f3;
+  --rs: 12px;
+  --rm: 16px;
+  --rl: 22px;
+  --body: "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+    var(--bg);
+  color: var(--ink);
+  font: 22px/1.5 var(--body);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.hero {
+  background: var(--navy);
+  background-image: radial-gradient(circle at 85% 15%, rgba(255,255,255,.08), transparent 55%);
+  color: #fff;
+  padding: 48px 24px 52px;
+  border-bottom: 6px solid var(--amber);
+}
+.hero-inner { max-width: 980px; margin: 0 auto; }
+.hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.15;
+  font-weight: 800;
+  max-width: 18ch;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 20px 24px 80px; }
+main { max-width: none; margin: 0; padding: 0; }
+
+.progress {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: var(--rl);
+  padding: 16px 20px;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.progress b {
+  font-size: 20px;
+  color: var(--deep);
+  white-space: nowrap;
+}
+.bar {
+  flex: 1;
+  min-width: 160px;
+  height: 18px;
+  background: var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--green);
+  transition: width .4s;
+}
+
+h2 {
+  font-size: clamp(24px, 3.5vw, 32px);
+  margin: 40px 0 6px;
+  display: flex; align-items: center; gap: 12px;
+  color: var(--deep); font-weight: 800;
+}
+h2 span {
+  background: var(--amber); color: #fff;
+  border-radius: 12px; font-size: 18px;
+  padding: 4px 12px; font-weight: 800;
+}
+.when {
+  color: var(--soft);
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+.task {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: var(--rl);
+  padding: 20px 22px;
+  margin: 14px 0;
+}
+.task.done {
+  border-color: #86efac;
+  background: var(--gl);
+}
+.task h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  color: var(--navy);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-weight: 700;
+}
+.num {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 12px;
+  min-width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  flex: none;
+}
+.done .num { background: var(--green); }
+
+.code {
+  font-size: 26px;
+  background: #f1f5f9;
+  border-radius: 14px;
+  padding: 12px 16px;
+  text-align: center;
+  margin: 12px 0;
+  letter-spacing: 2px;
+  word-break: break-word;
+  font-family: var(--mono);
+}
+.tbl {
+  font-size: 18px;
+  text-align: center;
+  margin: 10px 0;
+  color: var(--soft);
+  line-height: 1.7;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+button, input { font: inherit; font-size: 20px; }
+input {
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  flex: 1;
+  min-width: 200px;
+  background: #fff;
+  color: var(--ink);
+}
+button {
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: 700;
+}
+button.alt { background: var(--bl); color: var(--navy); }
+button:hover { filter: brightness(1.06); }
+.msg { margin-top: 10px; font-weight: 700; min-height: 1em; }
+.ok { color: var(--green); }
+.no { color: #dc2626; }
+.hint {
+  display: none;
+  margin-top: 12px;
+  background: var(--amber-s);
+  border-left: 4px solid var(--amber);
+  border-radius: 0 12px 12px 0;
+  padding: 10px 16px;
+  font-size: 18px;
+  color: var(--soft);
+}
+.hint.show { display: block; }
+.final {
+  display: none;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--green);
+  background: var(--gl);
+  border: 2px solid #86efac;
+  border-radius: var(--rl);
+  padding: 28px 20px;
+  margin: 28px 0 0;
+}
+.final.show { display: block; }
+footer {
+  text-align: center;
+  color: var(--faint);
+  font-size: 15px;
+  margin-top: 48px;
+}
+@media (max-width: 700px) {
+  body { font-size: 18px; }
+  .code { font-size: 22px; }
+  .hero { padding: 36px 18px 40px; }
+  .wrap { padding: 12px 16px 64px; }
+  button, input { font-size: 18px; }
+  .task h3 { font-size: 19px; }
+}
+</style>
+</head>
+<body>
+<div class="hero"><div class="hero-inner">
+  <h1>Задачи: кодирование информации</h1>
+</div></div>
+
+<div class="wrap">
+  <div class="progress">
+    <b>Решено: <span id="cnt">0</span> из <span id="tot"></span></b>
+    <div class="bar"><i id="pb"></i></div>
+    <button class="alt" onclick="resetAll()">Начать заново</button>
+  </div>
+
+  <main id="m"></main>
+  <div class="final" id="fin">Все задачи решены! Ты настоящий шифровальщик!</div>
+
+  <footer>Задачи: кодирование информации · 5 класс · офлайн</footer>
+</div>
+
+<script>
+const A="АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ",N=A.length;
+const encNum=s=>[...s].map(c=>A.indexOf(c)+1).join(' ');
+const shift=(s,k)=>[...s].map(c=>{const i=A.indexOf(c);return i<0?c:A[((i+k)%N+N)%N]}).join('');
+const norm=s=>s.toUpperCase().replace(/Ё/g,'Е').replace(/[,;]+/g,' ').replace(/\s+/g,' ').trim();
+const key='<div class="tbl">А=1 Б=2 В=3 Г=4 Д=5 Е=6 Ё=7 Ж=8 З=9 И=10 Й=11 К=12 Л=13 М=14 Н=15 О=16 П=17 Р=18 С=19 Т=20 У=21 Ф=22 Х=23 Ц=24 Ч=25 Ш=26 Щ=27 Ъ=28 Ы=29 Ь=30 Э=31 Ю=32 Я=33</div>';
+const sym='<div class="tbl">★ = К &nbsp; ● = О &nbsp; ▲ = Т &nbsp; ■ = Д &nbsp; ◆ = М</div>';
+const bin='<div class="tbl">А = 00 &nbsp; Б = 01 &nbsp; В = 10 &nbsp; Г = 11</div>';
+
+const G=[
+{h:'Блок 1. Числовой код',w:'Решаем после определений (этап «Изучение нового материала»)',t:[
+{t:'Расшифруй слово, записанное номерами букв.',q:key+`<div class="code">${encNum('МИР')}</div>`,a:'МИР',hint:'Найди каждый номер в таблице и запиши букву.'},
+{t:'Закодируй слово номерами букв.',q:key+'<div class="code">ДОМ</div>',a:encNum('ДОМ'),hint:'Д — пятая буква. Числа пиши через пробел.'},
+{t:'Расшифруй слово.',q:key+`<div class="code">${encNum('УРОК')}</div>`,a:'УРОК',hint:'Слово из четырёх букв, связано с нашим занятием.'},
+{t:'Найди ошибку! Ученик закодировал слово КОТ и получил 12 16 21. Запиши правильный код.',q:key,a:encNum('КОТ'),hint:'Проверь каждое число по таблице. Ошибка в последнем.'}
+]},
+{h:'Блок 2. Шифр замены',w:'Решаем в начале практической работы',t:[
+{t:'Каждая буква заменена на следующую по алфавиту. Расшифруй слово.',q:`<div class="code">${shift('КНИГА',1)}</div>`,a:'КНИГА',hint:'Нужно сделать обратное: взять букву, которая стоит ПЕРЕД данной.'},
+{t:'Закодируй слово: замени каждую букву на следующую по алфавиту.',q:'<div class="code">КЛАСС</div>',a:shift('КЛАСС',1),hint:'К → Л, Л → М, …'},
+{t:'Найди ключ! Слово МАМА зашифровано как НБНБ. На сколько букв сдвинули алфавит?',q:'',a:'1',hint:'Посмотри, какая буква стоит после М.'},
+{t:'Найди ключ! Слово ДОМ зашифровано как '+shift('ДОМ',3)+'. На сколько букв сдвинули алфавит?',q:'',a:'3',hint:'Сколько шагов от Д до '+shift('ДОМ',3)[0]+'?'},
+{t:'Расшифруй слово. Сдвиг равен 2 (А → В).',q:`<div class="code">${shift('КОМПЬЮТЕР',2)}</div>`,a:'КОМПЬЮТЕР',hint:'Отступи на две буквы назад по алфавиту.'}
+]},
+{h:'Блок 3. Графический и символьный коды',w:'Решаем после физкультминутки',t:[
+{t:'Расшифруй слово по таблице знаков.',q:sym+'<div class="code">■ ● ◆</div>',a:'ДОМ',hint:'Читай слева направо.'},
+{t:'Закодируй слово знаками.',q:sym+'<div class="code">ТОК</div>',a:'▲ ● ★',hint:'Можно писать знаки через пробел: ▲ ● ★ (скопируй их из таблицы).',ch:['▲●★']},
+{t:'Робот стоит в левом нижнем углу. Команды: ➡ вправо, ⬆ вверх, ⬅ влево, ⬇ вниз (по одной клетке). Где окажется робот?',q:'<div class="code">➡ ➡ ⬆ ⬆ ⬆ ⬅</div>',opts:['1 вправо, 3 вверх','2 вправо, 3 вверх','3 вправо, 2 вверх','1 вправо, 2 вверх'],c:0,hint:'Сначала посчитай ➡ и ⬅, потом ⬆ и ⬇.'},
+{t:'Компьютер использует только 0 и 1. Расшифруй слово.',q:bin+'<div class="code">11 00 10</div>',a:'ГАВ',hint:'Читай по две цифры.'},
+{t:'Закодируй слово БАГ двоичным кодом.',q:bin,a:'01 00 11',hint:'Б = 01, А = 00, Г = 11. Пиши пары через пробел.'}
+]},
+{h:'Блок 4. Подумай и выбери',w:'Решаем на этапе закрепления',t:[
+{t:'Что нужно знать, чтобы расшифровать сообщение?',q:'',opts:['Только само сообщение','Код (ключ)','Сколько в нём слов','Кто его написал'],c:1,hint:'Вспомни начало урока.'},
+{t:'Почтовый индекс 190000 — это какой способ кодирования?',q:'',opts:['Графический','Числовой','Символьный'],c:1,hint:'Из чего он состоит?'},
+{t:'Дорожный знак «Стоп» — это какой способ кодирования?',q:'',opts:['Графический','Числовой','Символьный'],c:0,hint:'Что мы видим на знаке?'},
+{t:'Чем кодирование отличается от декодирования?',q:'',opts:['Кодирование — записать по коду, декодирование — расшифровать','Это одно и то же','Кодирование — стереть, декодирование — написать','Декодирование — придумать код'],c:0,hint:'Приставка «де-» означает «обратное действие».'}
+]},
+{h:'Блок 5. Творческое задание',w:'Для тех, кто закончил раньше всех (и для дома)',t:[
+{t:'Придумай свой код: таблица ключей для букв и сообщение из одного-двух предложений. Обменяйся с соседом и расшифруйте друг у друга.',q:'',self:1,hint:'Можно использовать числа, значки или рисунки. Не забудь про ключ!'}
+]}
+];
+
+let n=0,html='',all=[];
+G.forEach((g,gi)=>{html+=`<h2><span>${gi+1}</span>${g.h.replace(/^Блок \d+\.\s*/,'')}</h2><p class="when">${g.w}</p>`;
+g.t.forEach(x=>{n++;x.i=n;all.push(x);
+let body=`<h3><span class="num">${n}</span><span>${x.t}</span></h3>${x.q||''}`;
+if(x.opts) body+=`<div class="row">${x.opts.map((o,j)=>`<button class="alt" onclick="pick(${n},${j})">${o}</button>`).join('')}</div>`;
+else if(x.self) body+=`<div class="row"><button onclick="fin(${n})">Я выполнил(а)</button></div>`;
+else body+=`<div class="row"><input id="i${n}" placeholder="Твой ответ" onkeydown="if(event.key==='Enter')chk(${n})"><button onclick="chk(${n})">Проверить</button></div>`;
+body+=`<div class="row"><button class="alt" onclick="document.getElementById('h${n}').classList.toggle('show')">Подсказка</button></div><div class="hint" id="h${n}">${x.hint}</div><div class="msg" id="s${n}"></div>`;
+html+=`<div class="task" id="t${n}">${body}</div>`})});
+document.getElementById('m').innerHTML=html;
+document.getElementById('tot').textContent=n;
+const done=new Set();
+function upd(){document.getElementById('cnt').textContent=done.size;document.getElementById('pb').style.width=100*done.size/n+'%';document.getElementById('fin').classList.toggle('show',done.size===n)}
+function fin(i){done.add(i);document.getElementById('t'+i).classList.add('done');document.getElementById('s'+i).innerHTML='<span class="ok">Верно!</span>';upd()}
+function chk(i){const x=all[i-1],v=document.getElementById('i'+i).value,s=document.getElementById('s'+i);
+const strip=z=>z.replace(/\s+/g,'');
+const good=norm(v)===norm(x.a)||(x.ch&&strip(v)===x.ch[0]);
+if(good)fin(i);else s.innerHTML='<span class="no">Пока не так. Посмотри подсказку и попробуй ещё.</span>'}
+function pick(i,j){const x=all[i-1],s=document.getElementById('s'+i);
+if(j===x.c)fin(i);else s.innerHTML='<span class="no">Подумай ещё.</span>'}
+function resetAll(){done.clear();all.forEach(x=>{const t=document.getElementById('t'+x.i);t.classList.remove('done');document.getElementById('s'+x.i).innerHTML='';const e=document.getElementById('i'+x.i);if(e)e.value='';document.getElementById('h'+x.i).classList.remove('show')});upd()}
+upd();
+</script>
+</body>
+</html>
