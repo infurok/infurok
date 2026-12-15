@@ -35,6 +35,24 @@
       "summary": "Что такое код и кодирование: способы, лаборатория шифров, задачи и проверка себя. Работает офлайн после скачивания."
     },
     {
+      "id": "kompleks-statya",
+      "title": "Статья про известную личность",
+      "subject": "informatika",
+      "grade": 5,
+      "type": "html",
+      "href": "/materials/informatika/5/kompleks-statya/index.html",
+      "summary": "Комплекс: требования, инструкция и пример статьи в Word. Пример только для просмотра; скачивание — по паролю учителя."
+    },
+    {
+      "id": "kompleks-tablica",
+      "title": "Таблица умножения в Word",
+      "subject": "informatika",
+      "grade": 5,
+      "type": "html",
+      "href": "/materials/informatika/5/kompleks-tablica/index.html",
+      "summary": "Комплекс: требования, инструкция и пример таблицы умножения. Пример только для просмотра; скачивание — по паролю учителя."
+    },
+    {
       "id": "algoritmy",
       "title": "Линейный алгоритм",
       "subject": "informatika",
