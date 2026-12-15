@@ -26,6 +26,15 @@
   ],
   "materials": [
     {
+      "id": "kodirovanie-informacii",
+      "title": "Кодирование информации",
+      "subject": "informatika",
+      "grade": 5,
+      "type": "html",
+      "href": "/materials/informatika/5/kodirovanie-informacii/index.html",
+      "summary": "Что такое код и кодирование: способы, лаборатория шифров, задачи и проверка себя. Работает офлайн после скачивания."
+    },
+    {
       "id": "algoritmy",
       "title": "Линейный алгоритм",
       "subject": "informatika",
