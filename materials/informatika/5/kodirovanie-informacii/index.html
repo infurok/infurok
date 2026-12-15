@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Кодирование информации</title>
+<style>
+:root {
+  --bg: #f7f9fc;
+  --paper: #fff;
+  --grid: #e7ecef;
+  --ink: #16233a;
+  --soft: #3f4f66;
+  --faint: #7c8aa0;
+  --navy: #1e3a5f;
+  --deep: #142a45;
+  --amber: #e2711d;
+  --amber-s: #fdeee0;
+  --teal: #0f766e;
+  --teal-s: #e3f4f1;
+  --line: #dfe4ea;
+  --blue: #2563eb;
+  --bl: #e0ecff;
+  --green: #16a34a;
+  --gl: #dcfce7;
+  --orange: #ea580c;
+  --ol: #ffedd5;
+  --pink: #db2777;
+  --pl: #fce7f3;
+  --rs: 12px;
+  --rm: 16px;
+  --rl: 22px;
+  --body: "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+    var(--bg);
+  color: var(--ink);
+  font: 22px/1.5 var(--body);
+}
+.hero {
+  background: var(--navy);
+  background-image: radial-gradient(circle at 85% 15%, rgba(255,255,255,.08), transparent 55%);
+  color: #fff;
+  padding: 48px 24px 52px;
+  border-bottom: 6px solid var(--amber);
+}
+.hero-inner { max-width: 980px; margin: 0 auto; }
+.hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.15;
+  font-weight: 800;
+  max-width: 16ch;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 20px 24px 80px; }
+.toc {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin: 0 0 8px; padding: 18px 0 8px;
+  position: static;
+  background: transparent; border: 0;
+}
+.toc a {
+  white-space: nowrap; text-decoration: none;
+  color: var(--navy); background: var(--paper);
+  border: 2px solid var(--line);
+  padding: 8px 14px; border-radius: 999px;
+  font-size: 16px; font-weight: 700;
+}
+.toc a:hover { border-color: var(--amber); color: var(--amber); }
+main { max-width: none; margin: 0; padding: 0; }
+section { margin-top: 40px; }
+h2 {
+  font-size: clamp(24px, 3.5vw, 32px);
+  margin: 0 0 16px;
+  display: flex; align-items: center; gap: 12px;
+  color: var(--deep); font-weight: 800;
+}
+h2 span {
+  background: var(--amber); color: #fff;
+  border-radius: 12px; font-size: 18px;
+  padding: 4px 12px; font-weight: 800;
+}
+h3 { font-size: 22px; margin: 0 0 10px; color: var(--navy); }
+.card {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: var(--rl);
+  padding: 22px 24px; margin: 16px 0;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.goal { background: var(--gl); border-color: #86efac; }
+.def { background: var(--ol); border-color: #fdba74; }
+.def b { color: var(--orange); }
+.big { font-size: 28px; font-weight: 800; text-align: center; }
+.mono { font-family: var(--mono); letter-spacing: 1px; }
+.code {
+  font-size: 26px; background: #f1f5f9; border-radius: 14px;
+  padding: 12px 16px; text-align: center; word-break: break-word;
+}
+button, select, input, textarea { font: inherit; font-size: 20px; }
+button {
+  background: var(--navy); color: #fff; border: 0;
+  border-radius: 14px; padding: 10px 20px; cursor: pointer; font-weight: 700;
+}
+button.alt { background: var(--bl); color: var(--navy); }
+button.on { background: var(--amber); color: #fff; }
+button:hover { filter: brightness(1.06); }
+input, textarea, select {
+  border: 2px solid var(--line); border-radius: 12px;
+  padding: 10px 14px; width: 100%; background: #fff; color: var(--ink);
+}
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; align-items: center; }
+.row > * { width: auto; }
+.pill {
+  display: inline-block; background: var(--pl); color: var(--pink);
+  border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 16px;
+}
+.abc {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 6px; margin: 12px 0;
+}
+.abc div {
+  background: var(--bl); border-radius: 10px; text-align: center;
+  padding: 8px 4px; font-weight: 800; font-size: 16px;
+}
+.abc small { display: block; color: var(--faint); font-weight: 600; font-size: 12px; }
+.ans { display: none; margin-top: 10px; padding: 12px 16px; background: var(--gl); border-radius: 12px; font-weight: 700; }
+.ans.show { display: block; }
+.timer {
+  font-family: var(--mono); font-size: 40px; font-weight: 700;
+  color: var(--navy); text-align: center; margin-bottom: 12px;
+}
+.note {
+  font-size: 17px; color: var(--soft); background: var(--amber-s);
+  border-left: 4px solid var(--amber); padding: 12px 16px;
+  border-radius: 0 12px 12px 0; margin: 14px 0;
+}
+footer { text-align: center; color: var(--faint); font-size: 15px; margin-top: 48px; }
+@media (max-width: 700px) {
+  body { font-size: 18px; }
+  .code, .big { font-size: 22px; }
+  .hero { padding: 36px 18px 40px; }
+  .wrap { padding: 12px 16px 64px; }
+}
+</style>
+</head>
+<body>
+<div class="hero"><div class="hero-inner">
+  <h1>Кодирование информации</h1>
+</div></div>
+<div class="wrap">
+<nav class="toc" aria-label="Разделы урока">
+<a href="#start">Старт</a><a href="#code">Что такое код</a><a href="#ways">Способы</a><a href="#move">Физкультминутка</a><a href="#lab">Лаборатория шифров</a><a href="#tasks">Задачи</a><a href="#quiz">Проверь себя</a><a href="#end">Итоги</a>
+</nav>
+<main>
+
+
+<section id="start">
+<h2><span>1</span>Тайное сообщение</h2>
+<div class="card">
+<p class="big">На доске зашифрованная фраза:</p>
+<div class="code mono" id="mystery">А МЯВМЯ ЙОХПСНБУЙЛФ</div>
+<p style="text-align:center">❓ Что здесь написано? Чего нам не хватает, чтобы прочитать?</p>
+<div class="row" style="justify-content:center"><button onclick="document.getElementById('hint').classList.toggle('show')">Подсказка</button></div>
+<div class="ans" id="hint">Нужен <b>ключ</b> — правило, по которому буквы заменили. Такой ключ называют <b>кодом</b>.</div>
+</div>
+<div class="card goal">
+<h3>🎯 Сегодня на уроке мы…</h3>
+<ul>
+<li><b>узнаем</b>, что такое код, кодирование и декодирование;</li>
+<li><b>научимся</b> кодировать информацию тремя способами;</li>
+<li><b>попробуем</b> сами шифровать и расшифровывать сообщения.</li>
+</ul>
+</div>
+<div class="card">
+<h3>🔁 Вспомним</h3>
+<p><b>Информация</b> передаётся от <b>источника</b> к <b>приёмнику</b> с помощью <b>сигнала</b>.</p>
+<p>❓ Что должен сделать приёмник, чтобы информация была передана?</p>
+<div class="row"><button class="alt" onclick="this.nextElementSibling.classList.toggle('show')">Показать вывод</button><div class="ans" style="margin:0">Получить сигнал и <b>расшифровать</b> его. Например: звонок будильника или школьный звонок.</div></div>
+</div>
+</section>
+
+<section id="code">
+<h2><span>2</span>Что такое код?</h2>
+<div class="card def">
+<p><b>Код</b> — это правило (система знаков), по которому информация записывается в другом виде.</p>
+<p><b>Кодирование</b> — запись информации с помощью кода.</p>
+<p><b>Декодирование</b> — расшифровка: возвращаем исходную информацию. <br>👉 Для декодирования надо знать код!</p>
+</div>
+<p class="big" style="text-align:left">Коды вокруг нас:</p>
+<div class="grid">
+<div class="card"><div class="sign">🎼</div><h3>Нотная запись</h3>Музыка записана значками.</div>
+<div class="card"><div class="sign">🚸</div><h3>Дорожные знаки</h3>Картинка = правило.</div>
+<div class="card"><div class="sign">▌▍▌▌▍</div><h3>Штрих-код</h3>Полоски кодируют товар.</div>
+<div class="card"><div class="sign">🚗</div><h3>Номерной знак</h3>Буквы и цифры = машина.</div>
+<div class="card"><div class="sign">✉️</div><h3>Почтовый индекс</h3>Цифры = адрес.</div>
+<div class="card"><div class="sign">⠃⠗⠇</div><h3>Азбука Брайля</h3>Точки, которые читают пальцами.</div>
+<div class="card"><div class="sign">5️⃣</div><h3>Оценки</h3>Цифра кодирует знания.</div>
+<div class="card"><div class="sign mono">0101</div><h3>Двоичный код</h3>Так «думает» компьютер: только 0 и 1.</div>
+</div>
+</section>
+
+<section id="ways">
+<h2><span>3</span>Способы кодирования</h2>
+<div class="grid">
+<div class="card" style="background:var(--pl)"><h3>🖼️ Графический</h3><p>Рисунки, знаки, схемы.</p><p class="sign">🚫 ⬆️ ⚠️</p></div>
+<div class="card" style="background:var(--bl)"><h3>🔢 Числовой</h3><p>Информация записана числами.</p><p class="sign mono">А = 1</p></div>
+<div class="card" style="background:var(--gl)"><h3>🔤 Символьный</h3><p>Одни символы заменяют другие.</p><p class="sign mono">А → Б</p></div>
+</div>
+<div class="card goal"><p><b>Запомним:</b> одну и ту же информацию можно записать <b>разными кодами</b>. Способ выбирают по цели: чтобы <b>записать</b>, <b>сократить</b>, <b>засекретить</b> или чтобы было <b>удобно обрабатывать</b>.</p></div>
+<div class="card"><h3>💬 Приведи свой пример</h3>Какой пример графического, числового и символьного кода придумаешь ты?</div>
+</section>
+
+<section id="move">
+<h2><span>4</span>Физкультминутка: код жестов</h2>
+<div class="card">
+<table>
+<tbody><tr><th>Жест</th><th>Команда</th></tr>
+<tr><td>👆 рука вверх</td><td>встать</td></tr>
+<tr><td>👇 рука вниз</td><td>сесть</td></tr>
+<tr><td>🙌 две руки вверх</td><td>руки вверх</td></tr>
+<tr><td>👏 хлопок</td><td>хлопни в ладоши</td></tr>
+</tbody></table>
+<p>Учитель показывает «сообщение» жестами, класс <b>декодирует</b> и выполняет команды. Потом роли можно поменять!</p>
+</div>
+</section>
+
+<section id="lab">
+<h2><span>5</span>Лаборатория шифров</h2>
+<div class="card">
+<h3>Алфавит с номерами (33 буквы)</h3>
+<div class="abc" id="abc"><div>А<small>1</small></div><div>Б<small>2</small></div><div>В<small>3</small></div><div>Г<small>4</small></div><div>Д<small>5</small></div><div>Е<small>6</small></div><div>Ё<small>7</small></div><div>Ж<small>8</small></div><div>З<small>9</small></div><div>И<small>10</small></div><div>Й<small>11</small></div><div>К<small>12</small></div><div>Л<small>13</small></div><div>М<small>14</small></div><div>Н<small>15</small></div><div>О<small>16</small></div><div>П<small>17</small></div><div>Р<small>18</small></div><div>С<small>19</small></div><div>Т<small>20</small></div><div>У<small>21</small></div><div>Ф<small>22</small></div><div>Х<small>23</small></div><div>Ц<small>24</small></div><div>Ч<small>25</small></div><div>Ш<small>26</small></div><div>Щ<small>27</small></div><div>Ъ<small>28</small></div><div>Ы<small>29</small></div><div>Ь<small>30</small></div><div>Э<small>31</small></div><div>Ю<small>32</small></div><div>Я<small>33</small></div></div>
+</div>
+<div class="card">
+<div class="row">
+<button id="m1" class="on" onclick="setMode('num')">Номера букв</button>
+<button id="m2" class="alt" onclick="setMode('shift')">Шифр замены (сдвиг)</button>
+<span id="shiftbox" style="display:none">сдвиг: <select id="k" onchange="run()"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></span>
+</div>
+<div class="row">
+<button id="d1" class="on" onclick="setDir(1)">Кодировать</button>
+<button id="d2" class="alt" onclick="setDir(-1)">Декодировать</button>
+</div>
+<input id="inp" value="ИНФОРМАТИКА" oninput="run()" aria-label="Текст">
+<p style="margin-bottom:6px">Результат:</p>
+<div class="code mono" id="out">10 15 22 16 18 14 1 20 10 12 1</div>
+<p style="color:var(--mut);font-size:22px">При кодировании номерами пробел заменяется на «/». Для декодирования числа пишите через пробел.</p>
+</div>
+</section>
+
+<section id="tasks">
+<h2><span>6</span>Практическая работа · 12 минут</h2>
+<div class="card"><div class="timer" id="tm">12:00</div>
+<div class="row" style="justify-content:center"><button onclick="startT()">▶ Старт</button><button class="alt" onclick="resetT()">⟲ Сброс</button></div></div>
+
+<div class="card"><h3>Задание 1. Числовой код</h3>
+<p>Закодируй слово или фразу порядковыми номерами букв, например «ИНФОРМАТИКА». Затем сосед по парте декодирует.</p></div>
+<div class="card"><h3>Задание 2. Шифр замены</h3>
+<p>Закодируй своё имя: замени каждую букву на следующую по алфавиту.</p></div>
+<div class="card"><h3>Задание 3 (по желанию)</h3>
+<p>Расшифруй (каждая буква заменена на следующую по алфавиту):</p>
+<div class="code mono" id="t3">НЬ ЩЙХСФЁН ТППВЪЁОЙА</div>
+<button class="alt" onclick="this.parentNode.querySelector('.ans').classList.toggle('show')" style="margin-top:14px">Проверить</button>
+<div class="ans" id="t3a">Ответ: <b>МЫ ШИФРУЕМ СООБЩЕНИЯ</b></div></div>
+
+<h3 style="margin-top:36px">Типовые задачи</h3>
+<div id="tl"><div class="card"><h3>Задача 1. Числовой код</h3><div>Расшифруй слово, записанное номерами букв:<div class="code mono">26 12 16 13 1</div></div>
+<button class="alt" style="margin-top:14px" onclick="this.nextElementSibling.classList.toggle('show')">Показать ответ</button>
+<div class="ans">Ответ: <span class="mono">ШКОЛА</span></div></div><div class="card"><h3>Задача 2. Числовой код</h3><div>Закодируй слово номерами букв: <b>ЗНАНИЕ</b></div>
+<button class="alt" style="margin-top:14px" onclick="this.nextElementSibling.classList.toggle('show')">Показать ответ</button>
+<div class="ans">Ответ: <span class="mono">9 15 1 15 10 6</span></div></div><div class="card"><h3>Задача 3. Шифр замены (каждая буква → следующая)</h3><div>Расшифруй слово:<div class="code mono">РСПДСБННБ</div></div>
+<button class="alt" style="margin-top:14px" onclick="this.nextElementSibling.classList.toggle('show')">Показать ответ</button>
+<div class="ans">Ответ: <span class="mono">ПРОГРАММА</span></div></div><div class="card"><h3>Задача 4. Шифр замены (каждая буква → следующая)</h3><div>Закодируй слово: <b>КОМПЬЮТЕР</b></div>
+<button class="alt" style="margin-top:14px" onclick="this.nextElementSibling.classList.toggle('show')">Показать ответ</button>
+<div class="ans">Ответ: <span class="mono">ЛПНРЭЯУЁС</span></div></div><div class="card"><h3>Задача 5. Шифр замены со сдвигом 2</h3><div>Каждая буква заменена на букву через одну (А → В). Расшифруй:<div class="code mono">МНВДКВФХТВ</div></div>
+<button class="alt" style="margin-top:14px" onclick="this.nextElementSibling.classList.toggle('show')">Показать ответ</button>
+<div class="ans">Ответ: <span class="mono">КЛАВИАТУРА</span></div></div><div class="card"><h3>Задача 6. Графический код: команды роботу</h3><div>Стрелки — команды роботу: ➡ вправо, ⬆ вверх, ⬅ влево, ⬇ вниз на 1 клетку. Робот стоит в левом нижнем углу. Куда он придёт?<div class="code">➡ ➡ ➡ ⬆ ⬆ ⬅</div></div>
+<button class="alt" style="margin-top:14px" onclick="this.nextElementSibling.classList.toggle('show')">Показать ответ</button>
+<div class="ans">Ответ: <span class="mono">на 2 клетки вправо и на 2 клетки вверх от начала (3 вправо, 2 вверх, 1 влево).</span></div></div><div class="card"><h3>Задача 7. Придумай сам</h3><div>Закодируй слово <b>ИНФОРМАТИКА</b> таким кодом: каждая буква заменяется на предыдущую по алфавиту.</div>
+<button class="alt" style="margin-top:14px" onclick="this.nextElementSibling.classList.toggle('show')">Показать ответ</button>
+<div class="ans">Ответ: <span class="mono">ЗМУНПЛЯСЗЙЯ</span></div></div></div>
+</section>
+
+<section id="quiz">
+<h2><span>7</span>Проверь себя</h2>
+<div class="card"><p>Определи способ кодирования:</p><div id="qz"><div style="margin:18px 0"><b>1. Дорожный знак «Пешеходный переход»</b><div class="row"><button class="alt" onclick="ch(this,0,'Графический')">Графический</button><button class="alt" onclick="ch(this,0,'Числовой')">Числовой</button><button class="alt" onclick="ch(this,0,'Символьный')">Символьный</button><span></span></div></div><div style="margin:18px 0"><b>2. Номер дома: 17</b><div class="row"><button class="alt" onclick="ch(this,1,'Графический')">Графический</button><button class="alt" onclick="ch(this,1,'Числовой')">Числовой</button><button class="alt" onclick="ch(this,1,'Символьный')">Символьный</button><span></span></div></div><div style="margin:18px 0"><b>3. Слово, где каждая буква заменена на следующую</b><div class="row"><button class="alt" onclick="ch(this,2,'Графический')">Графический</button><button class="alt" onclick="ch(this,2,'Числовой')">Числовой</button><button class="alt" onclick="ch(this,2,'Символьный')">Символьный</button><span></span></div></div><div style="margin:18px 0"><b>4. Оценка «5» в дневнике</b><div class="row"><button class="alt" onclick="ch(this,3,'Графический')">Графический</button><button class="alt" onclick="ch(this,3,'Числовой')">Числовой</button><button class="alt" onclick="ch(this,3,'Символьный')">Символьный</button><span></span></div></div><div style="margin:18px 0"><b>5. Нотная запись</b><div class="row"><button class="alt" onclick="ch(this,4,'Графический')">Графический</button><button class="alt" onclick="ch(this,4,'Числовой')">Числовой</button><button class="alt" onclick="ch(this,4,'Символьный')">Символьный</button><span></span></div></div></div></div>
+<div class="card goal"><h3>Быстрый опрос</h3>
+<ol><li>Что такое код?</li><li>Чем кодирование отличается от декодирования?</li><li>Назовите три способа кодирования.</li></ol></div>
+</section>
+
+<section id="end">
+<h2><span>8</span>Рефлексия и домашнее задание</h2>
+<div class="grid">
+<div class="card" style="background:var(--bl)">Сегодня я узнал…</div>
+<div class="card" style="background:var(--ol)">Мне было трудно…</div>
+<div class="card" style="background:var(--gl)">Хочу узнать больше о…</div>
+</div>
+<div class="card def"><h3>🏠 Домашнее задание</h3>
+<p>Придумай <b>собственный код</b> и закодируй им сообщение (одно-два предложения). Принеси:</p>
+<ol><li><b>Таблицу кодов (ключ):</b> какой символ или число соответствует каждой букве;</li><li><b>Закодированное сообщение.</b></li></ol></div>
+</section>
+
+</main>
+<footer>Кодирование информации · 5 класс</footer>
+</div>
+<script>
+
+const A="АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ",N=A.length;
+const $=id=>document.getElementById(id);
+function encNum(s){return [...s.toUpperCase()].map(c=>A.includes(c)?A.indexOf(c)+1:c===' '?'/':c).join(' ')}
+function decNum(s){return s.trim().split(/\s+/).map(t=>t==='/'?' ':/^\d+$/.test(t)&&t>=1&&t<=N?A[t-1]:t).join('')}
+function shift(s,k){return [...s.toUpperCase()].map(c=>{const i=A.indexOf(c);return i<0?c:A[((i+k)%N+N)%N]}).join('')}
+
+// стартовая загадка: «АЛЛО» не нужна — берём короткую фразу, сдвиг +1
+$('mystery').textContent=shift('Я ЛЮБЛЮ ИНФОРМАТИКУ',1);
+
+// алфавит
+$('abc').innerHTML=[...A].map((c,i)=>`<div>${c}<small>${i+1}</small></div>`).join('');
+
+// лаборатория
+let mode='num',dir=1;
+function setMode(m){mode=m;$('m1').className=m==='num'?'on':'alt';$('m2').className=m==='shift'?'on':'alt';$('shiftbox').style.display=m==='shift'?'inline':'none';run()}
+function setDir(d){dir=d;$('d1').className=d===1?'on':'alt';$('d2').className=d===-1?'on':'alt';run()}
+function run(){const v=$('inp').value,k=+$('k').value;
+$('out').textContent=(mode==='num'?(dir===1?encNum(v):decNum(v)):shift(v,dir*k))||'…'}
+run();
+
+// задание 3
+$('t3').textContent=shift('Мы шифруем сообщения'.toUpperCase(),1);
+$('t3a').innerHTML='Ответ: <b>МЫ ШИФРУЕМ СООБЩЕНИЯ</b>';
+
+// типовые задачи
+const T=[
+{t:'Числовой код',q:()=>`Расшифруй слово, записанное номерами букв:<div class="code mono">${encNum('ШКОЛА')}</div>`,a:'ШКОЛА'},
+{t:'Числовой код',q:()=>`Закодируй слово номерами букв: <b>ЗНАНИЕ</b>`,a:encNum('ЗНАНИЕ')},
+{t:'Шифр замены (каждая буква → следующая)',q:()=>`Расшифруй слово:<div class="code mono">${shift('ПРОГРАММА',1)}</div>`,a:'ПРОГРАММА'},
+{t:'Шифр замены (каждая буква → следующая)',q:()=>`Закодируй слово: <b>КОМПЬЮТЕР</b>`,a:shift('КОМПЬЮТЕР',1)},
+{t:'Шифр замены со сдвигом 2',q:()=>`Каждая буква заменена на букву через одну (А → В). Расшифруй:<div class="code mono">${shift('КЛАВИАТУРА',2)}</div>`,a:'КЛАВИАТУРА'},
+{t:'Графический код: команды роботу',q:()=>`Стрелки — команды роботу: ➡ вправо, ⬆ вверх, ⬅ влево, ⬇ вниз на 1 клетку. Робот стоит в левом нижнем углу. Куда он придёт?<div class="code">➡ ➡ ➡ ⬆ ⬆ ⬅</div>`,a:'на 2 клетки вправо и на 2 клетки вверх от начала (3 вправо, 2 вверх, 1 влево).'},
+{t:'Придумай сам',q:()=>`Закодируй слово <b>ИНФОРМАТИКА</b> таким кодом: каждая буква заменяется на предыдущую по алфавиту.`,a:shift('ИНФОРМАТИКА',-1)}
+];
+$('tl').innerHTML=T.map((x,i)=>`<div class="card"><h3>Задача ${i+1}. ${x.t}</h3><div>${x.q()}</div>
+<button class="alt" style="margin-top:14px" onclick="this.nextElementSibling.classList.toggle('show')">Показать ответ</button>
+<div class="ans">Ответ: <span class="mono">${x.a}</span></div></div>`).join('');
+
+// викторина
+const Q=[
+['Дорожный знак «Пешеходный переход»','Графический'],
+['Номер дома: 17','Числовой'],
+['Слово, где каждая буква заменена на следующую','Символьный'],
+['Оценка «5» в дневнике','Числовой'],
+['Нотная запись','Графический']
+];
+const W=['Графический','Числовой','Символьный'];
+$('qz').innerHTML=Q.map((q,i)=>`<div style="margin:18px 0"><b>${i+1}. ${q[0]}</b><div class="row">${W.map(w=>`<button class="alt" onclick="ch(this,${i},'${w}')">${w}</button>`).join('')}<span></span></div></div>`).join('');
+function ch(b,i,w){const s=b.parentNode.lastElementChild;
+s.innerHTML=w===Q[i][1]?'<span class="ok">✔ Верно!</span>':'<span class="no">✘ Подумай ещё</span>'}
+
+// таймер
+let tid,left=720;
+function show(){$('tm').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}
+function startT(){clearInterval(tid);tid=setInterval(()=>{if(left>0){left--;show()}else clearInterval(tid)},1000)}
+function resetT(){clearInterval(tid);left=720;show()}
+
+</script>
+</body>
+</html>
