@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Таблица умножения в Word</title>
+<link rel="preload" href="primer.docx" as="fetch">
+<style>
+:root {
+  --bg: #f7f9fc; --paper: #fff; --grid: #e7ecef;
+  --ink: #16233a; --soft: #3f4f66; --faint: #7c8aa0;
+  --navy: #1e3a5f; --deep: #142a45;
+  --amber: #e2711d; --amber-s: #fdeee0;
+  --teal: #0f766e; --teal-s: #e3f4f1;
+  --line: #dfe4ea; --blue: #2563eb; --bl: #e0ecff;
+  --rs: 10px; --rm: 14px; --rl: 20px;
+  --body: "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+    var(--bg);
+  color: var(--ink); font: 18px/1.5 var(--body);
+}
+.hero {
+  background: var(--navy);
+  background-image: radial-gradient(circle at 85% 15%, rgba(255,255,255,.08), transparent 55%);
+  color: #fff; padding: 48px 24px 52px; border-bottom: 6px solid var(--amber);
+}
+.hero-inner { max-width: 980px; margin: 0 auto; }
+.hero h1 { margin: 0; font-size: clamp(26px, 4.5vw, 40px); line-height: 1.15; font-weight: 800; max-width: 18ch; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 20px 24px 90px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 22px; }
+.tab {
+  border: 2px solid var(--line); background: var(--paper); color: var(--navy);
+  border-radius: 999px; padding: 10px 18px; font-weight: 800; font-size: 16px; cursor: pointer;
+}
+.tab:hover { border-color: var(--amber); }
+.tab.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+.panel { display: none; }
+.panel.active { display: block; }
+.note {
+  background: var(--teal-s); border-left: 4px solid var(--teal);
+  padding: 12px 16px; border-radius: 0 var(--rs) var(--rs) 0; color: var(--soft); margin-bottom: 18px;
+}
+.req-img {
+  width: 100%; height: auto; border-radius: var(--rl);
+  border: 2px solid var(--line); background: #fff; display: block;
+}
+.pages { display: grid; gap: 16px; }
+.pages img {
+  width: 100%; height: auto; border: 2px solid var(--line);
+  border-radius: var(--rm); background: #fff; display: block;
+  user-select: none; -webkit-user-drag: none;
+}
+.checklist {
+  margin-top: 28px; background: var(--paper); border: 2px solid var(--line);
+  border-radius: var(--rl); padding: 22px 24px;
+}
+.checklist h2 { margin: 0 0 8px; font-size: 22px; color: var(--deep); }
+.checklist p { margin: 0 0 16px; color: var(--faint); font-size: 15px; }
+.check {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px 0; border-top: 1px dashed var(--line); font-size: 17px;
+}
+.check:first-of-type { border-top: 0; }
+.check input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--navy); }
+.preview-shell {
+  background: #e8edf5; border: 2px solid var(--line); border-radius: var(--rl);
+  padding: 18px; user-select: none; -webkit-user-select: none;
+}
+.preview-paper {
+  background: #fff; max-width: 720px; margin: 0 auto;
+  padding: 36px 40px; box-shadow: 0 8px 28px rgba(22,35,58,.12);
+  border-radius: 4px; color: #111; font-family: "Times New Roman", Times, serif;
+  font-size: 16px; line-height: 1.45;
+  pointer-events: none;
+}
+.preview-paper img { max-width: 70%; height: auto; display: block; margin: 14px auto; }
+.preview-paper > p:first-child { text-align: center; font-size: 20px; color: #1e3a8a; margin-bottom: 18px; }
+.preview-paper strong em, .preview-paper em strong { color: #2563eb; font-size: 16px; }
+.preview-paper table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+.preview-paper td, .preview-paper th {
+  border: 1px solid #333; padding: 6px 8px; text-align: center;
+  font-family: "Times New Roman", Times, serif; font-size: 15px;
+}
+.preview-paper td:first-child, .preview-paper tr:first-child td {
+  font-weight: 700; background: #dbeafe;
+}
+/* highlight squares for multiplication table via JS class */
+.preview-paper td.square { color: #c1121f; font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 8px; align-items: center; }
+.btn {
+  border: 0; border-radius: var(--rs); padding: 12px 18px; font-weight: 800;
+  cursor: pointer; font: inherit; font-size: 16px;
+}
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-ghost { background: var(--bl); color: var(--navy); }
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15,23,42,.45);
+  display: none; align-items: center; justify-content: center; padding: 20px; z-index: 40;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: #fff; border-radius: var(--rl); padding: 24px; width: min(420px, 100%);
+  border: 2px solid var(--line); box-shadow: 0 18px 50px rgba(0,0,0,.2);
+}
+.modal h3 { margin: 0 0 8px; font-size: 20px; color: var(--deep); }
+.modal p { margin: 0 0 14px; color: var(--soft); font-size: 15px; }
+.modal input {
+  width: 100%; padding: 12px 14px; border: 2px solid var(--line);
+  border-radius: var(--rs); font: inherit; margin-bottom: 12px;
+}
+.modal .err { color: #b91c1c; font-size: 14px; min-height: 1.2em; margin: 0 0 10px; }
+.modal .row { display: flex; gap: 10px; justify-content: flex-end; }
+footer { text-align: center; color: var(--faint); font-size: 14px; margin-top: 40px; }
+@media (max-width: 700px) {
+  .preview-paper { padding: 22px 18px; }
+  .hero { padding: 36px 18px 40px; }
+  .wrap { padding: 14px 16px 72px; }
+}
+</style>
+</head>
+<body>
+<div class="hero"><div class="hero-inner">
+  <h1>Таблица умножения в Word</h1>
+</div></div>
+<div class="wrap">
+  <div class="tabs" role="tablist" aria-label="Части комплекса">
+    <button type="button" class="tab active" data-panel="req" role="tab" aria-selected="true">Требования</button>
+    <button type="button" class="tab" data-panel="instr" role="tab" aria-selected="false">Инструкция</button>
+    <button type="button" class="tab" data-panel="ex" role="tab" aria-selected="false">Пример</button>
+  </div>
+
+  <section class="panel active" id="panel-req" role="tabpanel">
+    <div class="note">Это лист требований к работе. Посмотрите картинку целиком — по ней удобно сверять оформление.</div>
+    <img class="req-img" src="trebovaniya.png" alt="Лист требований: Таблица умножения в Word" draggable="false">
+  </section>
+
+  <section class="panel" id="panel-instr" role="tabpanel" hidden>
+    <div class="note">Инструкция показана картинками страниц — текст с них скопировать нельзя. В конце отметьте, что уже сделали.</div>
+    <div class="pages">
+      <img src="instr/page-01.png" alt="Страница инструкции 1" draggable="false">
+      <img src="instr/page-02.png" alt="Страница инструкции 2" draggable="false">
+      <img src="instr/page-03.png" alt="Страница инструкции 3" draggable="false">
+      <img src="instr/page-04.png" alt="Страница инструкции 4" draggable="false">
+      <img src="instr/page-05.png" alt="Страница инструкции 5" draggable="false">
+    </div>
+    <div class="checklist">
+      <h2>Чек-лист перед сдачей</h2>
+      <p>Поставьте галочки, когда пункт выполнен. Отметки хранятся только на этом устройстве.</p>
+      <label class="check"><input type="checkbox"> <span>Название «Таблица умножения» над таблицей</span></label>
+      <label class="check"><input type="checkbox"> <span>Таблица 9×9 с числами от 2 до 9</span></label>
+      <label class="check"><input type="checkbox"> <span>Все ответы в ячейках верные</span></label>
+      <label class="check"><input type="checkbox"> <span>Файл сохранён как Таблица_Фамилия</span></label>
+      <label class="check"><input type="checkbox"> <span>Название: Times New Roman, 20 пт, жирный, по центру, тёмно-синий</span></label>
+      <label class="check"><input type="checkbox"> <span>Числа в таблице: Times New Roman, 14 пт, по центру</span></label>
+      <label class="check"><input type="checkbox"> <span>Первая строка и первый столбец — жирные, заливка голубым</span></label>
+      <label class="check"><input type="checkbox"> <span>Включены все границы таблицы</span></label>
+      <label class="check"><input type="checkbox"> <span>Квадраты 4, 9, 16 … 81 выделены красным</span></label>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-ex" role="tabpanel" hidden>
+    <div class="note">Пример можно только смотреть. Скачать файл может учитель — нужна пароль.</div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="downloadBtn">Скачать пример</button>
+      <button type="button" class="btn btn-ghost" id="zoomHint" disabled>Просмотр без копирования</button>
+    </div>
+    <div class="preview-shell" oncopy="return false" oncut="return false" oncontextmenu="return false">
+      <div class="preview-paper" id="preview">
+<p><strong>Таблица умножения</strong></p><table><tr><td><p><strong>×</strong></p></td><td><p><strong>2</strong></p></td><td><p><strong>3</strong></p></td><td><p><strong>4</strong></p></td><td><p><strong>5</strong></p></td><td><p><strong>6</strong></p></td><td><p><strong>7</strong></p></td><td><p><strong>8</strong></p></td><td><p><strong>9</strong></p></td></tr><tr><td><p><strong>2</strong></p></td><td><p>4</p></td><td><p>6</p></td><td><p>8</p></td><td><p>10</p></td><td><p>12</p></td><td><p>14</p></td><td><p>16</p></td><td><p>18</p></td></tr><tr><td><p><strong>3</strong></p></td><td><p>6</p></td><td><p>9</p></td><td><p>12</p></td><td><p>15</p></td><td><p>18</p></td><td><p>21</p></td><td><p>24</p></td><td><p>27</p></td></tr><tr><td><p><strong>4</strong></p></td><td><p>8</p></td><td><p>12</p></td><td><p>16</p></td><td><p>20</p></td><td><p>24</p></td><td><p>28</p></td><td><p>32</p></td><td><p>36</p></td></tr><tr><td><p><strong>5</strong></p></td><td><p>10</p></td><td><p>15</p></td><td><p>20</p></td><td><p>25</p></td><td><p>30</p></td><td><p>35</p></td><td><p>40</p></td><td><p>45</p></td></tr><tr><td><p><strong>6</strong></p></td><td><p>12</p></td><td><p>18</p></td><td><p>24</p></td><td><p>30</p></td><td><p>36</p></td><td><p>42</p></td><td><p>48</p></td><td><p>54</p></td></tr><tr><td><p><strong>7</strong></p></td><td><p>14</p></td><td><p>21</p></td><td><p>28</p></td><td><p>35</p></td><td><p>42</p></td><td><p>49</p></td><td><p>56</p></td><td><p>63</p></td></tr><tr><td><p><strong>8</strong></p></td><td><p>16</p></td><td><p>24</p></td><td><p>32</p></td><td><p>40</p></td><td><p>48</p></td><td><p>56</p></td><td><p>64</p></td><td><p>72</p></td></tr><tr><td><p><strong>9</strong></p></td><td><p>18</p></td><td><p>27</p></td><td><p>36</p></td><td><p>45</p></td><td><p>54</p></td><td><p>63</p></td><td><p>72</p></td><td><p>81</p></td></tr></table>
+      </div>
+    </div>
+  </section>
+
+  <footer>Таблица умножения в Word · комплексный урок</footer>
+</div>
+
+<div class="modal-backdrop" id="modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">Пароль учителя</h3>
+    <p>Скачивание примера доступно только с паролем учителя.</p>
+    <input type="password" id="pwd" placeholder="Введите пароль" autocomplete="off">
+    <p class="err" id="pwdErr"></p>
+    <div class="row">
+      <button type="button" class="btn btn-ghost" id="cancelPwd">Отмена</button>
+      <button type="button" class="btn btn-primary" id="okPwd">Скачать</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const TEACHER_PASSWORD = 'infurok.teacher';
+  const DOWNLOAD_NAME = 'Пример_таблица_умножения.docx';
+  const tabs = document.querySelectorAll('.tab');
+  const panels = {
+    req: document.getElementById('panel-req'),
+    instr: document.getElementById('panel-instr'),
+    ex: document.getElementById('panel-ex')
+  };
+
+  function show(id) {
+    tabs.forEach((tab) => {
+      const on = tab.dataset.panel === id;
+      tab.classList.toggle('active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.entries(panels).forEach(([key, panel]) => {
+      const on = key === id;
+      panel.classList.toggle('active', on);
+      panel.hidden = !on;
+    });
+  }
+
+  tabs.forEach((tab) => tab.addEventListener('click', () => show(tab.dataset.panel)));
+
+  // Чек-лист в localStorage
+  const key = 'infurok-checklist:' + location.pathname;
+  const boxes = [...document.querySelectorAll('.checklist input[type="checkbox"]')];
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || '[]');
+    boxes.forEach((box, i) => { box.checked = !!saved[i]; });
+  } catch (e) {}
+  boxes.forEach((box) => box.addEventListener('change', () => {
+    localStorage.setItem(key, JSON.stringify(boxes.map((b) => b.checked)));
+  }));
+
+  
+  // Подсветка квадратов 4,9,16…81 как в образце
+  document.querySelectorAll('.preview-paper table tr').forEach((tr, r) => {
+    if (r === 0) return;
+    const cells = tr.querySelectorAll('td');
+    cells.forEach((td, c) => {
+      if (c === 0) return;
+      if (r === c) td.classList.add('square');
+    });
+  });
+
+
+  // Пароль и скачивание
+  const modal = document.getElementById('modal');
+  const pwd = document.getElementById('pwd');
+  const err = document.getElementById('pwdErr');
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    err.textContent = '';
+    pwd.value = '';
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    pwd.focus();
+  });
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+  document.getElementById('cancelPwd').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  async function doDownload() {
+    if (pwd.value !== TEACHER_PASSWORD) {
+      err.textContent = 'Неверный пароль';
+      pwd.focus();
+      return;
+    }
+    err.textContent = '';
+    try {
+      const res = await fetch('primer.docx');
+      if (!res.ok) throw new Error('fail');
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = DOWNLOAD_NAME;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      closeModal();
+    } catch (e) {
+      err.textContent = 'Не удалось скачать файл. Проверьте, что библиотека загружена на устройство.';
+    }
+  }
+  document.getElementById('okPwd').addEventListener('click', () => void doDownload());
+  pwd.addEventListener('keydown', (e) => { if (e.key === 'Enter') void doDownload(); });
+})();
+</script>
+</body>
+</html>
