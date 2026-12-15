@@ -116,6 +116,15 @@
       "summary": "Разложение на множители: общая формула не нужна, каждый множитель приравнивается к нулю."
     },
     {
+      "id": "drobno-ratsionalnye-uravneniya",
+      "title": "Решение дробно-рациональных уравнений",
+      "subject": "algebra",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/algebra/9/drobno-ratsionalnye-uravneniya/index.html",
+      "summary": "ОДЗ, умножение на общий знаменатель, отсев посторонних корней; задачи и повторение линейных и квадратных уравнений."
+    },
+    {
       "id": "kontrolnaya",
       "title": "Контрольная работа",
       "subject": "algebra",
