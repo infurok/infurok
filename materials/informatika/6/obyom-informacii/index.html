@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Объём информации</title>
+<style>
+
+:root {
+  --bg: #f4f6f9;
+  --paper: #fff;
+  --grid: #e2e8ef;
+  --ink: #142033;
+  --soft: #3a4a5f;
+  --faint: #6b7c90;
+  --navy: #1a3354;
+  --deep: #0f223a;
+  --amber: #d97706;
+  --amber-s: #fef3c7;
+  --teal: #0f766e;
+  --teal-s: #e6f4f1;
+  --line: #d5dde8;
+  --blue: #1d4ed8;
+  --bl: #e8eefc;
+  --violet: #4c1d95;
+  --vs: #f3e8ff;
+  --rs: 10px; --rm: 14px; --rl: 18px;
+  --body: "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: Consolas, "Courier New", monospace;
+  --head: "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{
+  margin:0;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0/36px 36px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/36px 36px,
+    var(--bg);
+  color:var(--ink); font:18px/1.55 var(--body);
+}
+.hero{
+  background:var(--navy);
+  background-image:radial-gradient(circle at 88% 12%, rgba(255,255,255,.07), transparent 50%);
+  color:#fff; padding:52px 24px 56px; border-bottom:5px solid var(--amber);
+}
+.hero-inner{max-width:960px;margin:0 auto}
+.hero h1{margin:0;font-family:var(--head);font-size:clamp(28px,4.2vw,40px);line-height:1.15;font-weight:800;max-width:16ch}
+.wrap{max-width:960px;margin:0 auto;padding:28px 24px 88px}
+section{margin-top:44px}
+section.alt{background:transparent}
+h2{font-family:var(--head);font-size:clamp(22px,3vw,28px);margin:0 0 14px;color:var(--deep);font-weight:800}
+h3{font-size:18px;margin:0 0 8px;color:var(--navy);font-weight:700}
+.sub,.lede{color:var(--soft);margin:0 0 18px;font-size:17px}
+.card,.unit,.task,.q,.panel,.box,.tryit{
+  background:var(--paper); border:1px solid var(--line);
+  border-radius:var(--rl); padding:20px 22px; margin:14px 0;
+}
+.tryit{border-left:4px solid var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tiles span,.tiles i, .tile{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:28px;height:28px;padding:0 6px;border-radius:6px;
+  font-family:var(--mono);font-size:13px;font-weight:700;
+}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--faint);font-size:14px}
+.counts{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px}
+.counts div{min-width:90px}
+.counts strong{display:block;font-size:28px;font-family:var(--head);color:var(--navy)}
+button,.btn{
+  font:inherit;font-size:16px;font-weight:700;border:0;border-radius:var(--rs);
+  padding:10px 16px;cursor:pointer;background:var(--navy);color:#fff;
+}
+button.alt,.btn.ghost{background:var(--bl);color:var(--navy)}
+button:hover{filter:brightness(1.05)}
+input,select,textarea{
+  font:inherit;border:1.5px solid var(--line);border-radius:var(--rs);
+  padding:10px 12px;width:100%;background:#fff;color:var(--ink);
+}
+.formula, .mono, code{font-family:var(--mono);font-weight:600}
+.note{font-size:15px;color:var(--soft);background:var(--amber-s);border-left:3px solid var(--amber);
+  padding:12px 14px;border-radius:0 var(--rs) var(--rs) 0;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#eef2f7;color:var(--deep)}
+footer{text-align:center;color:var(--faint);font-size:14px;margin-top:48px}
+@media(max-width:720px){
+  body{font-size:17px}
+  .hero{padding:40px 18px 44px}
+  .wrap{padding:18px 16px 72px}
+}
+
+.l1 { border-color: var(--blue); background: var(--blue-soft); }
+.l2 { border-color: #C79A00; background: var(--sun-soft); }
+.l3 { border-color: var(--coral); background: var(--coral-soft); }
+.tiles { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; min-height: 4.2rem; }
+.tile {
+    min-width: 3.1rem; height: 4.1rem; padding: 0 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 12px; border: 3px solid var(--blue); background: var(--blue-soft);
+    font-size: 2rem; font-weight: 700; color: var(--ink);
+  }
+.tile.space { border-color: #C79A00; background: var(--sun-soft); color: #7A5B00; font-size: 1.3rem; }
+.tile.punct { border-color: var(--coral); background: var(--coral-soft); color: var(--coral); }
+.tiles { margin-top: 12px; }
+.tile { min-width: 2.5rem; height: 3.4rem; font-size: 1.5rem; }
+.ok { color: var(--green); }
+.wrong { background: var(--coral-soft); border-color: var(--coral); color: var(--coral); }
+.right { background: var(--green); border-color: var(--green); color: #fff; }
+.quiz { display: grid; gap: 22px; max-width: 1000px; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 20px 0; display: grid; gap: 14px; max-width: 900px; }
+.steps li {
+    counter-increment: s; background: var(--paper); border: 3px solid var(--line); border-radius: 18px;
+    padding: 14px 22px 14px 76px; position: relative; font-weight: 500;
+  }
+.steps li::before {
+    content: counter(s); position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+    width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%;
+    background: var(--green); color: #fff; font-family: var(--head); font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="hero"><div class="hero-inner">
+  <h1>Объём информации</h1>
+</div></div>
+<div class="wrap">
+<section id="start">
+  <p class="lede">Информатика, 6 класс. Объём информации и расчёт объёма текста.</p>
+  
+    <div class="tryit">
+      <label for="demo">Напиши слово или фразу — посмотри, сколько места она занимает:</label>
+      <input id="demo" type="text" value="Информатика" maxlength="60" autocomplete="off" spellcheck="false">
+      <div class="tiles" id="tiles" aria-live="polite"></div>
+      <p class="legend">
+        <span><i class="l1"></i>буква или цифра</span>
+        <span><i class="l2"></i>пробел</span>
+        <span><i class="l3"></i>знак препинания</span>
+      </p>
+      <div class="counts">
+        <div><strong id="cChars">0</strong>символов</div>
+        <div><strong id="cBytes">0</strong>байт</div>
+        <div><strong id="cBits">0</strong>бит</div>
+      </div>
+    </div>
+
+    <h3>Вопросы урока</h3>
+    <ul class="questions">
+      <li>Что значит «измерить информацию»?</li>
+      <li>Какие бывают единицы измерения информации?</li>
+      <li>Как посчитать объём информации в тексте?</li>
+    </ul>
+  
+</section>
+
+
+<!-- ============ 2. Новое ============ -->
+<section class="alt" id="new">
+  <div class="wrap">
+    <h2><span class="num">2</span>Бит и байт</h2>
+    <p class="lead">Компьютер хранит информацию с помощью нулей и единиц. Одна ячейка, в которой записан 0 или 1, — это <mark>1 бит</mark>.</p>
+
+    <div class="byte-box">
+      <p style="margin-bottom:0"><b>Попробуй сам:</b> нажимай на ячейки, чтобы менять 0 на 1.</p>
+      <div class="bits" id="bits"></div>
+      <div class="byte-out">
+        Получилось: <strong id="byteStr">00000000</strong><br>
+        Здесь <b>8 бит</b>, то есть <b>1 байт</b>.
+      </div>
+      <p style="margin:14px 0 0; max-width:none"><button class="btn" id="bitsReset" type="button">Сбросить</button></p>
+    </div>
+
+    <div class="remember">
+      <p class="big">1 байт = 8 бит</p>
+      <p>Одним байтом компьютер записывает один символ: букву, цифру, пробел или знак препинания.</p>
+    </div>
+
+    <h3>Единицы измерения информации</h3>
+    <table class="units">
+      <tr><td>1 байт</td><td>= 8 бит<small>одна буква, цифра или пробел</small></td></tr>
+      <tr><td>1 Кбайт</td><td>= 1024 байта<small>примерно половина страницы учебника</small></td></tr>
+      <tr><td>1 Мбайт</td><td>= 1024 Кбайт<small>несколько фотографий или одна песня в хорошем качестве</small></td></tr>
+      <tr><td>1 Гбайт</td><td>= 1024 Мбайт<small>фильм</small></td></tr>
+    </table>
+    <p style="margin-top:8px">«К» — как в слове «километр», но здесь приставка означает 1024, а не 1000.</p>
+  </div>
+</section>
+
+<section id="formula">
+  <div class="wrap">
+    <h2><span class="num">2</span>Как посчитать объём текста</h2>
+    <div class="remember">
+      <p class="big">Объём текста = число символов × 1 байт</p>
+      <p>Чтобы получить биты, умножаем ещё на 8.</p>
+    </div>
+
+    <h3>Алгоритм</h3>
+    <ol class="steps">
+      <li>Посчитай <b>все</b> символы: буквы, цифры, пробелы и знаки препинания.</li>
+      <li>Число символов — это объём в <b>байтах</b>.</li>
+      <li>Нужны биты? Умножь количество байт на <b>8</b>.</li>
+    </ol>
+
+    <h3>Разбираем пример</h3>
+    <div class="example">
+      <p style="margin:0">Найдём объём фразы:</p>
+      <div class="tiles" id="exTiles"></div>
+      <p class="calc">Символов: <em>4 + 1 + 4 + 1 + 4 + 1 = 15</em></p>
+      <p class="calc">Объём: <em>15 байт</em></p>
+      <p class="calc">В битах: <em>15 × 8 = 120 бит</em></p>
+    </div>
+
+    <div class="move" style="margin-top:32px">
+      <p><b>Не забывай:</b> пробел и точка — тоже символы, у каждого свой байт!</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="pause">
+  <div class="wrap">
+    <div class="pause">
+      <h3 style="margin-top:0">Физкультминутка: «Живой байт»</h3>
+      <p style="margin-bottom:8px">Класс — это компьютер. Учитель называет слово, а вы «записываете» его в память:</p>
+      <ul>
+        <li>на каждую букву делаем 1 хлопок — это 1 байт;</li>
+        <li>на пробел — 1 шаг на месте;</li>
+        <li>после слова хором называем, сколько байт получилось.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. Задачи ============ -->
+<section id="tasks">
+  <div class="wrap">
+    <h2><span class="num">3</span>Задачи</h2>
+    <p>Нажми «Подсказка», если нужна помощь, и «Ответ», чтобы проверить себя.</p>
+
+    <span class="level warm">Разминка: переводим единицы</span>
+    <div class="tasks">
+      <div class="task">
+        <p class="q"><b>1.</b> Сколько бит в 3 байтах?</p>
+        <div class="btnrow">
+          <details class="hint"><summary>Подсказка</summary><div class="hintbox">В одном байте 8 бит.</div></details>
+          <details><summary>Ответ</summary><div class="reveal">3 × 8 = 24 бита</div></details>
+        </div>
+      </div>
+      <div class="task">
+        <p class="q"><b>2.</b> Сколько байт в 40 битах?</p>
+        <div class="btnrow">
+          <details class="hint"><summary>Подсказка</summary><div class="hintbox">Байт «больше» бита в 8 раз, значит, надо делить.</div></details>
+          <details><summary>Ответ</summary><div class="reveal">40 : 8 = 5 байт</div></details>
+        </div>
+      </div>
+      <div class="task">
+        <p class="q"><b>3.</b> Сколько байт в 2 Кбайтах?</p>
+        <div class="btnrow">
+          <details class="hint"><summary>Подсказка</summary><div class="hintbox">1 Кбайт = 1024 байта.</div></details>
+          <details><summary>Ответ</summary><div class="reveal">2 × 1024 = 2048 байт</div></details>
+        </div>
+      </div>
+    </div>
+
+    <span class="level main">Основные: объём текста</span>
+    <div class="tasks">
+      <div class="task">
+        <p class="q"><b>4.</b> Найди информационный объём слова «Информатика» в байтах и в битах.</p>
+        <div class="btnrow">
+          <details class="hint"><summary>Подсказка</summary><div class="hintbox">Сначала посчитай буквы. Одна буква — 1 байт.</div></details>
+          <details><summary>Ответ</summary><div class="reveal">11 символов = 11 байт. В битах: 11 × 8 = 88 бит.</div></details>
+        </div>
+      </div>
+      <div class="task">
+        <p class="q"><b>5.</b> Найди объём сообщения «Мама мыла раму.» в байтах и в битах.</p>
+        <div class="btnrow">
+          <details class="hint"><summary>Подсказка</summary><div class="hintbox">Два пробела и точка тоже считаются.</div></details>
+          <details><summary>Ответ</summary><div class="reveal">Символов: 4 + 1 + 4 + 1 + 4 + 1 = 15, значит, 15 байт. В битах: 15 × 8 = 120 бит.</div></details>
+        </div>
+      </div>
+      <div class="task">
+        <p class="q"><b>6.</b> Сколько байт занимает фраза «Учиться — всегда пригодится!»? Тире тоже считай символом.</p>
+        <div class="btnrow">
+          <details class="hint"><summary>Подсказка</summary><div class="hintbox">Считай по словам: «Учиться» — 7, потом пробел, тире, пробел, «всегда» — 6, пробел, «пригодится» — 10, и «!».</div></details>
+          <details><summary>Ответ</summary><div class="reveal">7 + 1 + 1 + 1 + 6 + 1 + 10 + 1 = 28 символов, значит, 28 байт (224 бита).</div></details>
+        </div>
+      </div>
+      <div class="task">
+        <p class="q"><b>7.</b> На странице 20 строк, в каждой по 40 символов. Какой объём информации на странице?</p>
+        <div class="btnrow">
+          <details class="hint"><summary>Подсказка</summary><div class="hintbox">Сначала найди, сколько всего символов на странице: строки × символы в строке.</div></details>
+          <details><summary>Ответ</summary><div class="reveal">20 × 40 = 800 символов, значит, 800 байт.</div></details>
+        </div>
+      </div>
+    </div>
+
+    <span class="level star">Со звёздочкой</span>
+    <div class="tasks">
+      <div class="task">
+        <p class="q"><b>8.</b> Сообщение занимает 96 бит. Сколько в нём символов?</p>
+        <div class="btnrow">
+          <details class="hint"><summary>Подсказка</summary><div class="hintbox">Сначала переведи биты в байты, потом вспомни: 1 символ = 1 байт.</div></details>
+          <details><summary>Ответ</summary><div class="reveal">96 : 8 = 12 байт, значит, 12 символов.</div></details>
+        </div>
+      </div>
+      <div class="task">
+        <p class="q"><b>9.</b> В учебнике на странице 32 строки по 64 символа. Сколько это Кбайт?</p>
+        <div class="btnrow">
+          <details class="hint"><summary>Подсказка</summary><div class="hintbox">Найди число байт, потом раздели на 1024.</div></details>
+          <details><summary>Ответ</summary><div class="reveal">32 × 64 = 2048 байт. 2048 : 1024 = 2 Кбайта.</div></details>
+        </div>
+      </div>
+      <div class="task">
+        <p class="q"><b>10.</b> Что больше: 50 байт или 400 бит?</p>
+        <div class="btnrow">
+          <details class="hint"><summary>Подсказка</summary><div class="hintbox">Сравнивать можно только в одних единицах. Переведи всё в байты.</div></details>
+          <details><summary>Ответ</summary><div class="reveal">400 : 8 = 50 байт. Значит, объёмы равны.</div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. Проверь себя ============ -->
+<section class="alt" id="check">
+  <div class="wrap">
+    <h2><span class="num">4</span>Проверь себя</h2>
+    <div class="quiz" id="quiz">
+
+      <div class="qcard" data-explain="В одном байте 8 бит.">
+        <p class="qt">Сколько бит в одном байте?</p>
+        <div class="opts">
+          <button class="opt" type="button" data-ok="0">1</button>
+          <button class="opt" type="button" data-ok="1">8</button>
+          <button class="opt" type="button" data-ok="0">10</button>
+          <button class="opt" type="button" data-ok="0">16</button>
+        </div>
+        <p class="fb"></p>
+      </div>
+
+      <div class="qcard" data-explain="Шесть букв и знак «!» — всего 7 символов, то есть 7 байт.">
+        <p class="qt">Сколько байт занимает слово «Привет!»?</p>
+        <div class="opts">
+          <button class="opt" type="button" data-ok="0">6</button>
+          <button class="opt" type="button" data-ok="1">7</button>
+          <button class="opt" type="button" data-ok="0">8</button>
+          <button class="opt" type="button" data-ok="0">56</button>
+        </div>
+        <p class="fb"></p>
+      </div>
+
+      <div class="qcard" data-explain="1 Кбайт = 1024 байта.">
+        <p class="qt">Чему равен 1 Кбайт?</p>
+        <div class="opts">
+          <button class="opt" type="button" data-ok="0">100 байт</button>
+          <button class="opt" type="button" data-ok="0">1000 бит</button>
+          <button class="opt" type="button" data-ok="1">1024 байта</button>
+        </div>
+        <p class="fb"></p>
+      </div>
+
+      <div class="qcard" data-explain="Пробелы и знаки препинания — тоже символы, каждый занимает 1 байт.">
+        <p class="qt">Считается ли пробел при подсчёте объёма текста?</p>
+        <div class="opts">
+          <button class="opt" type="button" data-ok="1">Да, 1 байт</button>
+          <button class="opt" type="button" data-ok="0">Нет</button>
+        </div>
+        <p class="fb"></p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. Итоги ============ -->
+<section id="end">
+  <div class="wrap">
+    <h2><span class="num">5</span>Итоги урока</h2>
+    <div class="twocol">
+      <div class="box">
+        <h3>Сегодня мы узнали</h3>
+        <ul>
+          <li>Наименьшая единица информации — <b>бит</b>.</li>
+          <li>1 байт = 8 бит; 1 Кбайт = 1024 байта.</li>
+          <li>1 символ текста = 1 байт.</li>
+          <li>Объём текста = число символов × 1 байт.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Рефлексия: закончи фразу</h3>
+        <ul>
+          <li>Сегодня я узнал(а)…</li>
+          <li>Мне было легко…</li>
+          <li>Мне было трудно…</li>
+        </ul>
+        <div class="lights">
+          <span class="g">Всё понял(а)</span>
+          <span class="y">Есть вопросы</span>
+          <span class="r">Нужна помощь</span>
+        </div>
+      </div>
+      <div class="box">
+        <h3>Домашнее задание</h3>
+        <ul>
+          <li>Найди объём фразы «Я учусь в 6 классе.» в байтах и в битах.</li>
+          <li>Переведи 5 Кбайт в байты.</li>
+          <li>Придумай и реши свою задачу на подсчёт объёма текста.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Информатика, 6 класс. Тема: «Объём информации. Задачи на расчёт информационного объёма текста».</div>
+</footer>
+<footer>Объём информации · 6 класс</footer>
+</div>
+<script>
+
+  // --- helpers ---
+  function kind(ch) {
+    if (ch === ' ') return 'space';
+    if (/[.,!?;:—–\-«»"'()…]/.test(ch)) return 'punct';
+    return 'letter';
+  }
+  function renderTiles(box, text) {
+    box.textContent = '';
+    Array.from(text).forEach(function (ch) {
+      var t = document.createElement('span');
+      var k = kind(ch);
+      t.className = 'tile' + (k === 'letter' ? '' : ' ' + k);
+      t.textContent = ch === ' ' ? '␣' : ch;
+      box.appendChild(t);
+    });
+  }
+
+  // --- live counter ---
+  var demo = document.getElementById('demo');
+  var tiles = document.getElementById('tiles');
+  function updateDemo() {
+    var text = demo.value;
+    var n = Array.from(text).length;
+    renderTiles(tiles, text);
+    document.getElementById('cChars').textContent = n;
+    document.getElementById('cBytes').textContent = n;
+    document.getElementById('cBits').textContent = n * 8;
+  }
+  demo.addEventListener('input', updateDemo);
+  updateDemo();
+
+  // --- worked example ---
+  renderTiles(document.getElementById('exTiles'), 'Мама мыла раму.');
+
+  // --- byte widget ---
+  var bitsBox = document.getElementById('bits');
+  var byteStr = document.getElementById('byteStr');
+  var bitBtns = [];
+  for (var i = 0; i < 8; i++) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'bit';
+    b.textContent = '0';
+    b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('aria-label', 'Бит ' + (i + 1));
+    b.addEventListener('click', function () {
+      var on = this.getAttribute('aria-pressed') === 'true';
+      this.setAttribute('aria-pressed', on ? 'false' : 'true');
+      this.textContent = on ? '0' : '1';
+      refreshByte();
+    });
+    bitsBox.appendChild(b);
+    bitBtns.push(b);
+  }
+  function refreshByte() {
+    byteStr.textContent = bitBtns.map(function (x) { return x.textContent; }).join('');
+  }
+  document.getElementById('bitsReset').addEventListener('click', function () {
+    bitBtns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); x.textContent = '0'; });
+    refreshByte();
+  });
+
+  // --- quiz ---
+  document.querySelectorAll('.qcard').forEach(function (card) {
+    var fb = card.querySelector('.fb');
+    card.querySelectorAll('.opt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var ok = btn.dataset.ok === '1';
+        if (ok) {
+          btn.classList.add('right');
+          fb.className = 'fb ok';
+          fb.textContent = 'Верно! ' + card.dataset.explain;
+          card.querySelectorAll('.opt').forEach(function (o) { o.disabled = true; });
+        } else {
+          btn.classList.add('wrong');
+          btn.disabled = true;
+          fb.className = 'fb no';
+          fb.textContent = 'Пока неверно — попробуй ещё раз.';
+        }
+      });
+    });
+  });
+
+  tBtn.addEventListener('click', function () {
+    var hidden = document.body.classList.toggle('present');
+    tBtn.textContent = hidden ? 'Показать заметки учителя' : 'Скрыть заметки учителя';
+  });
+</script>
+</body>
+</html>
