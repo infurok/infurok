@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Задачи: решение треугольников</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf7f2;
+    --paper: #ffffff;
+    --grid-line: #ebe3d6;
+    --ink: #2a1f16;
+    --ink-soft: #5c4a3a;
+    --ink-faint: #8a7664;
+    --navy: #5c3d2e;
+    --navy-deep: #3d281c;
+    --amber: #c45c26;
+    --amber-soft: #f8e6d8;
+    --teal: #6b7a3a;
+    --teal-soft: #eef1e0;
+    --violet: #7a5548;
+    --violet-soft: #f0e6e1;
+    --line: #e2d6c8;
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 22px;
+    --font-head: "Unbounded", "Segoe UI", sans-serif;
+    --font-body: "Inter", "Segoe UI", sans-serif;
+    --font-mono: "Fira Code", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 19px;
+    line-height: 1.55;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px 100px; }
+  .m { font-family: var(--font-mono); font-weight: 600; }
+
+  .hero {
+    background: var(--navy);
+    background-image:
+      radial-gradient(circle at 85% 15%, rgba(255,255,255,0.07), transparent 55%),
+      radial-gradient(circle at 10% 90%, rgba(255,255,255,0.05), transparent 45%);
+    color: #fff;
+    padding: 56px 28px 64px;
+    border-bottom: 6px solid var(--amber);
+  }
+  .hero-inner { max-width: 1080px; margin: 0 auto; }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(28px, 3.8vw, 44px);
+    line-height: 1.15;
+    margin: 0;
+    max-width: 18em;
+  }
+
+  section.block { padding-top: 48px; }
+  .block-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 30px; }
+  .block-head .idx {
+    font-family: var(--font-head); font-size: 46px; font-weight: 800;
+    color: var(--amber); line-height: 1;
+  }
+  .block-head h2 {
+    font-family: var(--font-head); font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700; margin: 0; color: var(--navy-deep); line-height: 1.2;
+  }
+  .block-head .sub { color: var(--ink-faint); font-size: 17px; margin-top: 4px; }
+
+  .note {
+    font-size: 16px; color: var(--ink-soft); background: var(--teal-soft);
+    border-left: 4px solid var(--teal); padding: 14px 20px;
+    border-radius: 0 var(--radius-s) var(--radius-s) 0; margin-bottom: 28px;
+  }
+  .note b { color: var(--ink); }
+
+  .problem {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius-l); margin-bottom: 22px; overflow: hidden;
+  }
+  .problem-head { display: flex; gap: 18px; align-items: flex-start; padding: 26px 28px; }
+  .problem-num {
+    flex: none; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--teal-soft); color: var(--teal);
+    font-family: var(--font-head); font-weight: 700; font-size: 19px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .problem-body { flex: 1; min-width: 0; }
+  .problem-body .ptype {
+    font-family: var(--font-mono); font-size: 13px; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--amber); margin-bottom: 6px;
+  }
+  .problem-body p { margin: 0; font-size: 19px; }
+  details.answer { border-top: 1px solid var(--line); }
+  details.answer > summary {
+    list-style: none; cursor: pointer; padding: 16px 28px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-head); font-weight: 700; font-size: 15px;
+    color: var(--navy); background: #f7f2eb; user-select: none;
+  }
+  details.answer > summary::-webkit-details-marker { display: none; }
+  details.answer > summary::before {
+    content: "▸"; color: var(--amber); transition: transform 0.15s ease; font-size: 14px;
+  }
+  details.answer[open] > summary::before { transform: rotate(90deg); }
+  details.answer[open] > summary { border-bottom: 1px solid var(--line); }
+  .answer-content { padding: 22px 28px 26px; color: var(--ink-soft); background: #fbf8f4; }
+  .answer-content .solve-line { margin-bottom: 10px; }
+  .answer-content .final {
+    display: inline-block; margin-top: 4px; font-family: var(--font-mono); font-weight: 700;
+    color: var(--teal); background: var(--teal-soft); padding: 8px 16px; border-radius: var(--radius-s);
+  }
+
+  footer { text-align: center; color: var(--ink-faint); font-size: 15px; margin-top: 70px; }
+
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    .hero { padding: 40px 18px 48px; }
+    .wrap { padding: 0 18px 72px; }
+    .block-head { gap: 12px; }
+    .block-head .idx { font-size: 36px; }
+    .problem-head { padding: 20px 18px; gap: 14px; }
+    .answer-content { padding: 18px 18px 22px; }
+    details.answer > summary { padding: 14px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Задачи: решение треугольников</h1>
+  </div>
+</div>
+
+<div class="wrap">
+<section class="block">
+  <div class="block-head">
+    <span class="idx">1</span>
+    <div>
+      <h2>Десять задач по теме</h2>
+      <div class="sub">Четыре случая: сторона и два угла; две стороны и угол между ними; три стороны; две стороны и угол напротив одной из них</div>
+    </div>
+  </div>
+  <div class="note">Сначала нарисуйте чертёж и подпишите данные. Выберите теорему, найдите элементы по одному, затем проверьте: сумма углов 180°, против большей стороны — больший угол.</div>
+
+  <div class="problem">
+    <div class="problem-head">
+      <div class="problem-num">1</div>
+      <div class="problem-body">
+        <div class="ptype">сторона и два угла</div>
+        <p>В треугольнике ABC известно, что ∠A = 30°, ∠B = 60°, BC = 4. Найдите ∠C и сторону AC.</p>
+      </div>
+    </div>
+    <details class="answer">
+      <summary>Показать решение</summary>
+      <div class="answer-content">
+        <div class="solve-line">∠C = 180° − 30° − 60° = 90°. Треугольник прямоугольный; гипотенуза — сторона AB против прямого угла.</div>
+        <div class="solve-line">BC лежит против ∠A = 30°, AC — против ∠B = 60°. Теорема синусов: AC / sin 60° = BC / sin 30°.</div>
+        <div class="solve-line">AC = 4 · (√3/2) / (1/2) = 4√3.</div>
+        <div class="solve-line">Проверка: катет против 30° равен половине гипотенузы, значит AB = 2·BC = 8; катет против 60° равен (√3/2)·AB = 4√3 — совпадает.</div>
+        <span class="final">Ответ: ∠C = 90°, AC = 4√3</span>
+      </div>
+    </details>
+  </div>
+
+  <div class="problem">
+    <div class="problem-head">
+      <div class="problem-num">2</div>
+      <div class="problem-body">
+        <div class="ptype">сторона и два угла · табличные значения</div>
+        <p>В треугольнике ABC известно, что ∠A = 45°, ∠C = 90°, AB = 10. Найдите катеты AC и BC.</p>
+      </div>
+    </div>
+    <details class="answer">
+      <summary>Показать решение</summary>
+      <div class="answer-content">
+        <div class="solve-line">∠B = 180° − 45° − 90° = 45°. Треугольник равнобедренный прямоугольный: AC = BC.</div>
+        <div class="solve-line">Гипотенуза AB лежит против прямого угла. Теорема синусов: AC / sin 45° = AB / sin 90°.</div>
+        <div class="solve-line">AC = 10 · (√2/2) / 1 = 5√2. Аналогично BC = 5√2.</div>
+        <span class="final">Ответ: AC = BC = 5√2</span>
+      </div>
+    </details>
+  </div>
+
+  <div class="problem">
+    <div class="problem-head">
+      <div class="problem-num">3</div>
+      <div class="problem-body">
+        <div class="ptype">две стороны и угол между ними</div>
+        <p>В треугольнике ABC известно, что AB = 5, AC = 5, ∠A = 60°. Найдите BC и углы B и C.</p>
+      </div>
+    </div>
+    <details class="answer">
+      <summary>Показать решение</summary>
+      <div class="answer-content">
+        <div class="solve-line">Угол A лежит между сторонами AB и AC. Теорема косинусов:</div>
+        <div class="solve-line">BC² = 5² + 5² − 2·5·5·cos 60° = 25 + 25 − 25 = 25, значит BC = 5.</div>
+        <div class="solve-line">Все стороны равны — треугольник равносторонний, ∠B = ∠C = 60°.</div>
+        <span class="final">Ответ: BC = 5, ∠B = ∠C = 60°</span>
+      </div>
+    </details>
+  </div>
+
+  <div class="problem">
+    <div class="problem-head">
+      <div class="problem-num">4</div>
+      <div class="problem-body">
+        <div class="ptype">две стороны и угол между ними · тупой угол</div>
+        <p>В треугольнике ABC известно, что AC = 4, BC = 3, ∠C = 120°. Найдите AB.</p>
+      </div>
+    </div>
+    <details class="answer">
+      <summary>Показать решение</summary>
+      <div class="answer-content">
+        <div class="solve-line">Угол C лежит между AC и BC. cos 120° = −1/2.</div>
+        <div class="solve-line">AB² = 4² + 3² − 2·4·3·(−1/2) = 16 + 9 + 12 = 37.</div>
+        <div class="solve-line">AB = √37.</div>
+        <span class="final">Ответ: √37</span>
+      </div>
+    </details>
+  </div>
+
+  <div class="problem">
+    <div class="problem-head">
+      <div class="problem-num">5</div>
+      <div class="problem-body">
+        <div class="ptype">три стороны · косинус угла</div>
+        <p>Стороны треугольника равны 5, 5 и 6. Найдите косинус угла, лежащего против стороны 6.</p>
+      </div>
+    </div>
+    <details class="answer">
+      <summary>Показать решение</summary>
+      <div class="answer-content">
+        <div class="solve-line">Пусть сторона c = 6 лежит против угла C. По теореме косинусов:</div>
+        <div class="solve-line">cos C = (5² + 5² − 6²) / (2·5·5) = (25 + 25 − 36) / 50 = 14/50 = 7/25.</div>
+        <div class="solve-line">Косинус положителен — угол острый.</div>
+        <span class="final">Ответ: 7/25</span>
+      </div>
+    </details>
+  </div>
+
+  <div class="problem">
+    <div class="problem-head">
+      <div class="problem-num">6</div>
+      <div class="problem-body">
+        <div class="ptype">три стороны · наибольший угол</div>
+        <p>Стороны треугольника равны 5, 7 и 8. Найдите косинус наибольшего угла треугольника.</p>
+      </div>
+    </div>
+    <details class="answer">
+      <summary>Показать решение</summary>
+      <div class="answer-content">
+        <div class="solve-line">Наибольший угол лежит против стороны 8. По теореме косинусов:</div>
+        <div class="solve-line">cos γ = (5² + 7² − 8²) / (2·5·7) = (25 + 49 − 64) / 70 = 10/70 = 1/7.</div>
+        <div class="solve-line">Косинус положителен, значит наибольший угол острый.</div>
+        <span class="final">Ответ: 1/7</span>
+      </div>
+    </details>
+  </div>
+
+  <div class="problem">
+    <div class="problem-head">
+      <div class="problem-num">7</div>
+      <div class="problem-body">
+        <div class="ptype">две стороны и угол напротив одной</div>
+        <p>В треугольнике ABC известно, что BC = 10, AC = 5√2, ∠A = 45°, угол B острый. Найдите ∠B.</p>
+      </div>
+    </div>
+    <details class="answer">
+      <summary>Показать решение</summary>
+      <div class="answer-content">
+        <div class="solve-line">BC лежит против ∠A, AC — против ∠B. Теорема синусов: sin B / AC = sin A / BC.</div>
+        <div class="solve-line">sin B = 5√2 · sin 45° / 10 = 5√2 · (√2/2) / 10 = 5·2 / (2·10) = 1/2.</div>
+        <div class="solve-line">Острый угол с синусом 1/2 равен 30°. Угол 150° отбрасываем: он не острый, и 45° + 150° &gt; 180°.</div>
+        <span class="final">Ответ: 30°</span>
+      </div>
+    </details>
+  </div>
+
+  <div class="problem">
+    <div class="problem-head">
+      <div class="problem-num">8</div>
+      <div class="problem-body">
+        <div class="ptype">полное решение · сторона и два угла</div>
+        <p>В треугольнике ABC известно, что ∠A = 30°, ∠B = 75°, AB = 4. Найдите сторону BC и угол C.</p>
+      </div>
+    </div>
+    <details class="answer">
+      <summary>Показать решение</summary>
+      <div class="answer-content">
+        <div class="solve-line">∠C = 180° − 30° − 75° = 75°. Углы B и C равны, значит треугольник равнобедренный: AC = AB = 4.</div>
+        <div class="solve-line">BC лежит против ∠A. Теорема синусов: BC / sin 30° = AB / sin 75°.</div>
+        <div class="solve-line">Удобнее через сторону против известного угла C=75°: BC / sin 30° = AC / sin 75°, AC = AB = 4.</div>
+        <div class="solve-line">BC = 4 · sin 30° / sin 75° = 4 · (1/2) / sin 75° = 2 / sin 75°.</div>
+        <div class="solve-line">sin 75° = sin(45°+30°) = (√6 + √2)/4, поэтому BC = 2 · 4 / (√6 + √2) = 8 / (√6 + √2). Умножаем числитель и знаменатель на √6 − √2: 8(√6 − √2) / (6 − 2) = 2(√6 − √2).</div>
+        <span class="final">Ответ: ∠C = 75°, BC = 2(√6 − √2)</span>
+      </div>
+    </details>
+  </div>
+
+  <div class="problem">
+    <div class="problem-head">
+      <div class="problem-num">9</div>
+      <div class="problem-body">
+        <div class="ptype">две стороны и угол между · затем углы</div>
+        <p>В треугольнике ABC известно, что AB = 6, AC = 6√3, ∠A = 30°. Найдите BC и угол B.</p>
+      </div>
+    </div>
+    <details class="answer">
+      <summary>Показать решение</summary>
+      <div class="answer-content">
+        <div class="solve-line">Сначала теорема косинусов для стороны BC:</div>
+        <div class="solve-line">BC² = 6² + (6√3)² − 2·6·6√3·cos 30° = 36 + 108 − 72√3 · (√3/2) = 144 − 72·3/2 = 144 − 108 = 36.</div>
+        <div class="solve-line">BC = 6. Теперь теорема синусов: sin B / AC = sin A / BC.</div>
+        <div class="solve-line">sin B = 6√3 · sin 30° / 6 = √3 · (1/2) = √3/2. Угол B острый (сторона AC не наибольшая?): BC = AB = 6, AC = 6√3 наибольшая — против неё угол B. sin B = √3/2 даёт 60° или 120°. Так как против большей стороны больший угол и AC — наибольшая сторона, ∠B = 120°.</div>
+        <div class="solve-line">Проверка: ∠C = 180° − 30° − 120° = 30°, и стороны против равных углов A и C равны: AB = BC = 6 — сходится.</div>
+        <span class="final">Ответ: BC = 6, ∠B = 120°</span>
+      </div>
+    </details>
+  </div>
+
+  <div class="problem">
+    <div class="problem-head">
+      <div class="problem-num">10</div>
+      <div class="problem-body">
+        <div class="ptype">три стороны · все углы через косинусы</div>
+        <p>Стороны треугольника равны 3, 4 и 5. Найдите все углы треугольника.</p>
+      </div>
+    </div>
+    <details class="answer">
+      <summary>Показать решение</summary>
+      <div class="answer-content">
+        <div class="solve-line">Проверка: 3² + 4² = 9 + 16 = 25 = 5² — треугольник прямоугольный с гипотенузой 5.</div>
+        <div class="solve-line">Угол против стороны 5 равен 90°. Угол против 3: cos α = (4² + 5² − 3²)/(2·4·5) = (16+25−9)/40 = 32/40 = 4/5, α = arccos(4/5); проще: sin α = 3/5, α = arcsin(3/5), или α ≈ остроугольный с tg α = 3/4.</div>
+        <div class="solve-line">В прямоугольном треугольнике: угол против катета 3 равен arcsin(3/5), против катета 4 — arcsin(4/5). Точные значения: ∠A = arcsin(3/5), ∠B = arcsin(4/5), ∠C = 90°, если c = 5.</div>
+        <div class="solve-line">Часто в ответе пишут: углы 90°, arctg(3/4) и arctg(4/3).</div>
+        <span class="final">Ответ: 90°; arctg(3/4); arctg(4/3)</span>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer>Задачи: решение треугольников</footer>
+</div>
+</body>
+</html>

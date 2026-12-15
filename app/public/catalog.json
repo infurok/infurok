@@ -188,6 +188,15 @@
       "summary": "Четыре случая: выбираем теорему синусов или косинусов и находим все стороны и углы."
     },
     {
+      "id": "zadachi-reshenie-treugolnikov",
+      "title": "Задачи: решение треугольников",
+      "subject": "geometriya",
+      "grade": 9,
+      "type": "html",
+      "href": "/materials/geometriya/9/zadachi-reshenie-treugolnikov/index.html",
+      "summary": "Десять задач на четыре случая решения треугольников: теоремы синусов и косинусов с разборами."
+    },
+    {
       "id": "kontrolnaya-geometriya",
       "title": "Контрольная работа",
       "subject": "geometriya",
