@@ -80,6 +80,15 @@
       "summary": "Образец. Пошаговое исполнение короткого алгоритма с тремя стаканами."
     },
     {
+      "id": "informatsionnye-protsessy",
+      "title": "Информация и данные. Информационные процессы",
+      "subject": "informatika",
+      "grade": 7,
+      "type": "html",
+      "href": "/materials/informatika/7/informatsionnye-protsessy/index.html",
+      "summary": "Чем информация отличается от данных, свойства информации и процессы: сбор, хранение, передача и обработка."
+    },
+    {
       "id": "drobi",
       "title": "Сложение дробей",
       "subject": "algebra",
