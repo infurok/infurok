@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Разнообразие языков и алфавитов. Двоичный алфавит</title>
+<link rel="preload" href="yazyki-i-alfavity.pdf" as="fetch">
+<style>
+  :root {
+    color-scheme: light;
+    --bg:#fff; --band:#f0f5fc; --ink:#12233f; --muted:#46576f; --line:#c9d6e8;
+    --blue:#1d5fd1; --blue-soft:#e2edff; --teal:#0b7f73; --teal-soft:#daf2ef;
+    --amber:#9a5f0a; --amber-soft:#fff0d2; --violet:#6f35bd; --violet-soft:#eee3fb;
+    --ok:#17803f; --ok-soft:#ddf3e5; --bad:#b7311f; --bad-soft:#fde4e0;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{font-size:clamp(18px,0.9vw + 10px,28px);scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Segoe UI",sans-serif;line-height:1.5}
+  h1,h2,h3{font-family:Arial,"Segoe UI",sans-serif;line-height:1.15;margin:0;font-weight:700}
+  h1{font-size:clamp(2rem,4vw,3.2rem);max-width:20ch}
+  h2{font-size:2.2rem;margin-bottom:1.2rem}
+  h3{font-size:1.35rem;margin-bottom:.4rem}
+  p{margin:0 0 .8rem;max-width:42em}
+  ul{margin:0;padding-left:1.3em}
+  li{margin-bottom:.4rem}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+  section,header{padding:3.5rem 2rem}
+  section:nth-of-type(even){background:var(--band)}
+  .wrap{max-width:1280px;margin:0 auto}
+  header{background:var(--band);padding-top:4rem;padding-bottom:4rem}
+  .define{background:var(--bg);border-left:12px solid var(--blue);border-radius:6px 24px 24px 6px;padding:1.4rem 2rem;font-size:1.25rem;font-weight:700;max-width:38em;margin-bottom:2rem}
+  .define b{color:var(--blue)}
+  .goals{font-size:1.1rem}
+  .goals li::marker{color:var(--blue);font-weight:700}
+  .ask{border:3px dashed var(--blue);border-radius:20px;padding:1.2rem 2rem;font-size:1.15rem;background:var(--bg);max-width:38em}
+  .grid{display:grid;gap:1.2rem}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+  .card{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:1.1rem 1.4rem}
+  .card .em{font-size:2.2rem;line-height:1.1;display:block;margin-bottom:.3rem}
+  .card h3{font-size:1.15rem;color:var(--blue)}
+  .card p,.card li{font-size:.85rem;color:var(--muted);margin-bottom:.3rem}
+  .card.t{border-top:12px solid var(--teal)} .card.a{border-top:12px solid var(--amber)} .card.v{border-top:12px solid var(--violet)} .card.b{border-top:12px solid var(--blue)}
+  .scheme{display:flex;flex-wrap:wrap;align-items:stretch;gap:.8rem;margin:1rem 0}
+  .node{flex:1 1 12rem;background:var(--bg);border:3px solid var(--blue);border-radius:18px;padding:1rem 1.3rem}
+  .node h3{color:var(--blue)} .node p{font-size:.8rem;margin:0;color:var(--muted)}
+  .arrow{flex:none;align-self:center;font-size:2.2rem;font-weight:700;color:var(--blue)}
+  .example{margin-top:1.5rem;background:var(--blue-soft);border-radius:16px;padding:1.2rem 1.8rem;font-size:1.05rem;max-width:46em}
+  .example p:last-child{margin-bottom:0}
+  .formula{background:var(--bg);border:3px solid var(--violet);border-radius:18px;padding:1rem 1.6rem;font-size:1.25rem;font-weight:700;max-width:34em;margin:1rem 0;color:var(--violet)}
+  .formula small{display:block;font-size:.8rem;font-weight:400;color:var(--muted);margin-top:.3rem}
+  .figs{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:flex-start;margin:1rem 0}
+  figure{margin:0;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:.8rem 1rem;flex:1 1 15rem;max-width:26rem}
+  figure svg{width:100%;height:auto;display:block}
+  figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem}
+  .ca{fill:var(--blue);fill-opacity:.28;stroke:var(--blue);stroke-width:3}
+  .cb{fill:var(--teal);fill-opacity:.28;stroke:var(--teal);stroke-width:3}
+  .cc{fill:var(--amber);fill-opacity:.28;stroke:var(--amber);stroke-width:3}
+  .t1{font:700 16px Arial,sans-serif;fill:var(--ink);text-anchor:middle}
+  .tl{font:700 20px Arial,sans-serif;text-anchor:middle}
+  table{border-collapse:collapse;font-size:.9rem;background:var(--bg);margin:.6rem 0;display:block;width:max-content;max-width:100%;overflow-x:auto}
+  th,td{border:2px solid var(--line);padding:.4rem .9rem;text-align:left}
+  th{background:var(--blue-soft)}
+  code{font-family:Consolas,monospace;background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:0 .4rem;font-weight:700}
+  .eu{flex:1 1 14rem;max-width:22rem;margin-top:.6rem}
+  .eu svg{width:100%;height:auto;display:block}
+  .task{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:1.6rem 2rem;margin-bottom:2rem}
+  .task>h3{font-size:1.4rem}
+  .cond{font-size:1.05rem;margin-bottom:1rem}
+  .q{padding:.9rem 0;border-top:2px solid var(--band)}
+  .q:first-of-type{border-top:0}
+  .qt{font-size:1.05rem;margin-bottom:.6rem;max-width:none}
+  .opts{display:flex;flex-wrap:wrap;gap:.6rem}
+  .opts button{font:inherit;font-size:.85rem;font-weight:700;color:var(--ink);background:var(--blue-soft);border:3px solid var(--blue);border-radius:12px;padding:.4rem 1.2rem;cursor:pointer;min-height:3rem}
+  .opts button:hover:not(:disabled){background:#cfe0ff}
+  .opts button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .opts button.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+  .opts button:disabled:not(.ok):not(.bad){opacity:.45;cursor:default}
+  .fb{font-size:.85rem;margin:.6rem 0 0;min-height:1.3em;color:var(--muted)}
+  .fb.ok{color:var(--ok);font-weight:700} .fb.bad{color:var(--bad);font-weight:700}
+  .reset{font:inherit;font-size:.75rem;background:none;border:2px solid var(--line);border-radius:999px;padding:.25rem 1rem;color:var(--muted);cursor:pointer;margin-top:.8rem}
+  .reset:hover{background:var(--band)}
+  details{margin-top:.8rem}
+  summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--blue);padding:.4rem 0}
+  details>div{background:var(--ok-soft);border-radius:14px;padding:1rem 1.5rem;margin-top:.4rem;font-size:.95rem}
+  details>div p:last-child,details>div ul:last-child{margin-bottom:0}
+  .badge{display:inline-block;font-size:.75rem;font-weight:700;color:var(--violet);background:var(--violet-soft);border-radius:999px;padding:.1rem .8rem;margin-bottom:.5rem}
+  .sum li{font-size:1.05rem}
+  .starters{padding-left:0}
+  .starters li{font-size:1.1rem;list-style:none;border-left:8px solid var(--blue);padding-left:1rem;margin-bottom:.8rem}
+  .home{background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:1.3rem 2rem}
+  .sheet{font-weight:700;margin:0 0 1.4rem}
+  .sheet a{color:var(--blue)}
+  footer{padding:2rem;text-align:center;color:var(--muted);font-size:.7rem}
+  @media (max-width:700px){section,header{padding:2.2rem 1rem}.task{padding:1.2rem 1rem}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .ctab{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2rem,1fr));gap:.5rem;margin:.8rem 0}
+  .ctab div{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:.3rem .4rem;text-align:center;font-size:.8rem}
+  .ctab b{display:block;font-size:1.1rem;color:var(--blue)}
+  .ctab span,.out span{font-family:Consolas,monospace;font-weight:700}
+  .tool{background:var(--bg);border:3px solid var(--blue);border-radius:20px;padding:1.2rem 1.6rem;max-width:40rem}
+  .tool input{display:block;width:100%;font:inherit;font-size:1rem;padding:.5rem .8rem;border:3px solid var(--line);border-radius:12px;margin-top:.4rem}
+  .out{margin-top:.6rem;display:flex;flex-wrap:wrap;gap:.4rem;min-height:2.4rem;font-size:.9rem}
+  .out i{font-style:normal;background:var(--blue-soft);border-radius:10px;padding:.2rem .6rem;text-align:center}
+  .out em{font-style:normal;color:var(--bad);font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Разнообразие языков и алфавитов. Двоичный алфавит</h1>
+</div></header>
+
+<section id="start"><div class="wrap">
+  <p class="sheet"><a href="yazyki-i-alfavity.pdf">Языки и алфавиты. Двоичный алфавит — 7 класс (PDF)</a></p>
+  <h2>Начнём с вопроса</h2>
+  <div class="ask"><p><b>Компьютер умеет только включать и выключать ток. Как же он хранит текст, фотографии и музыку?</b></p><p>Как «объяснить» машине букву «А»?</p></div>
+  <h2 style="margin-top:2.5rem">Что узнаем на уроке</h2>
+  <ul class="goals">
+    <li>Чем отличаются естественные и формальные языки.</li>
+    <li>Что такое алфавит и мощность алфавита.</li>
+    <li>Почему компьютер использует двоичный алфавит.</li>
+    <li>Как любой алфавит записать нулями и единицами.</li>
+  </ul>
+</div></section>
+
+<section id="langs"><div class="wrap">
+  <h2>Естественные и формальные языки</h2>
+  <div class="define"><b>Язык</b> — это знаковая система, которая служит для хранения и передачи информации.</div>
+  <table>
+    <tr><th></th><th>Естественные языки</th><th>Формальные языки</th></tr>
+    <tr><td>Как возникли</td><td>Сложились сами и меняются со временем</td><td>Созданы людьми для определённой области</td></tr>
+    <tr><td>Правила</td><td>Много исключений, у слов бывает несколько смыслов</td><td>Строгие правила, смысл записи один</td></tr>
+    <tr><td>Примеры</td><td>Русский, китайский, английский, язык жестов</td><td>Математические записи, химические формулы, нотная запись, языки программирования (Python)</td></tr>
+  </table>
+  <div class="example">
+    <p><b>Почему это важно.</b> Фраза «Казнить нельзя помиловать» зависит от запятой, и в естественном языке такое случается. А запись 2 + 3 × 4 в математике всегда даёт 14. Компьютеры понимают только формальные языки.</p>
+  </div>
+  <div class="task" style="margin-top:1.5rem"><h3>Проверь себя</h3><p class="cond">Какой это язык: естественный или формальный?</p><div class="quiz" data-quiz="q1"></div></div>
+</div></section>
+
+<section id="alpha"><div class="wrap">
+  <h2>Алфавиты мира</h2>
+  <div class="define"><b>Алфавит</b> — это набор знаков, из которых составляются слова и сообщения. Число знаков в алфавите называют его <b>мощностью</b> и обозначают буквой <b>N</b>.</div>
+  <div class="grid g2">
+    <div>
+      <table>
+        <tr><th>Алфавит</th><th>Знаков (N)</th></tr>
+        <tr><td>Русский</td><td>33 буквы</td></tr>
+        <tr><td>Английский (латиница)</td><td>26 букв</td></tr>
+        <tr><td>Греческий</td><td>24 буквы</td></tr>
+        <tr><td>Арабский</td><td>28 букв</td></tr>
+        <tr><td>Корейский (хангыль)</td><td>24 основные буквы</td></tr>
+        <tr><td>Японская азбука хирагана</td><td>46 знаков</td></tr>
+        <tr><td>Китайская письменность</td><td>несколько тысяч иероглифов</td></tr>
+      </table>
+    </div>
+    <div>
+      <table>
+        <tr><th>Не только буквы</th><th>Знаков (N)</th></tr>
+        <tr><td>Цифры</td><td>10</td></tr>
+        <tr><td>Ноты</td><td>7</td></tr>
+        <tr><td>ДНК: А, Т, Г, Ц</td><td>4</td></tr>
+        <tr><td>Двоичный алфавит: 0 и 1</td><td>2</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="example"><p>В китайском языке нет алфавита из нескольких десятков букв: каждый иероглиф обозначает слово или его часть. Поэтому «алфавит» китайского письма очень большой, а набор текста на нём устроен сложнее.</p></div>
+</div></section>
+
+<section id="binary"><div class="wrap">
+  <h2>Двоичный алфавит</h2>
+  <div class="define"><b>Двоичный алфавит</b> состоит из двух знаков: <b>0</b> и <b>1</b>. Один такой знак называют <b>битом</b>.</div>
+  <div class="grid g3">
+    <div class="card b"><span class="em">💡</span><h3>Два состояния</h3><p>Лампочка горит или не горит, ток есть или его нет.</p></div>
+    <div class="card t"><span class="em">🧲</span><h3>Просто и надёжно</h3><p>Различить два состояния легко, поэтому ошибок в технике меньше.</p></div>
+    <div class="card v"><span class="em">🔢</span><h3>Хватает для всего</h3><p>Любой текст, звук и рисунок можно записать цепочкой нулей и единиц.</p></div>
+  </div>
+  <div class="example"><p><b>Пример.</b> Пусть у нас две лампочки. Они дают 4 разных сигнала: «выкл-выкл», «выкл-вкл», «вкл-выкл», «вкл-вкл». То есть 00, 01, 10 и 11. С помощью этих четырёх сигналов можно передать 4 разных символа.</p></div>
+</div></section>
+
+<section id="coding"><div class="wrap">
+  <h2>Как записать любой алфавит нулями и единицами</h2>
+  <div class="define">Каждому знаку исходного алфавита присваивают свою комбинацию из 0 и 1 — <b>двоичный код</b>. Если у всех знаков код одной длины, он называется <b>равномерным</b>.</div>
+  <h3>Сколько разных кодов бывает</h3>
+  <p>С каждым новым битом количество комбинаций удваивается.</p>
+  <table>
+    <tr><th>Длина кода (бит)</th><th>Сколько разных кодов</th><th>Примеры комбинаций</th><th>Для алфавита до…</th></tr>
+    <tr><td>1</td><td>2</td><td>0, 1</td><td>2 знаков</td></tr>
+    <tr><td>2</td><td>4</td><td>00, 01, 10, 11</td><td>4 знаков</td></tr>
+    <tr><td>3</td><td>8</td><td>000, 001, 010, … 111</td><td>8 знаков</td></tr>
+    <tr><td>4</td><td>16</td><td>0000, … 1111</td><td>16 знаков</td></tr>
+    <tr><td>5</td><td>32</td><td>00000, … 11111</td><td>32 знаков</td></tr>
+    <tr><td>6</td><td>64</td><td></td><td>64 знаков</td></tr>
+    <tr><td>7</td><td>128</td><td></td><td>128 знаков</td></tr>
+    <tr><td>8</td><td>256</td><td></td><td>256 знаков (1 байт)</td></tr>
+  </table>
+  <div class="example">
+    <p><b>Правило.</b> Нужно взять <b>наименьшую</b> длину кода, при которой комбинаций хватает на все знаки алфавита.</p>
+    <p>Пример: в алфавите 10 цифр. 3 бит не хватает (всего 8 кодов), а 4 бит хватает (16 кодов). Значит, нужно <b>4 бита</b>.</p>
+  </div>
+  <h3 style="margin-top:2rem">Пример: алфавит из 4 знаков</h3>
+  <table><tr><th>Знак</th><th>А</th><th>Б</th><th>В</th><th>Г</th></tr><tr><td>Код</td><td>00</td><td>01</td><td>10</td><td>11</td></tr></table>
+  <p style="margin-top:.8rem">Слово «ВАГОН» нельзя записать (нет букв О, Н), а вот «ГАВБ» запишется так: 11 00 10 01 = <b>11001001</b>. Чтобы прочитать, делим цепочку на группы по 2 бита.</p>
+  <h3 style="margin-top:2rem">Русский алфавит: 5 бит на букву</h3>
+  <p>Букв в русском алфавите 33, но если считать «е» и «ё» одной буквой, то их 32. Для 32 знаков хватает 5 бит. Присвоим буквам номера от 0 до 31 и запишем каждый номер двоичным кодом из 5 цифр.</p>
+  <div id="code-table" class="ctab"></div>
+  <h3 style="margin-top:2rem">Попробуй сам</h3>
+  <div class="tool">
+    <label for="enc-in"><b>Кодирование.</b> Введи слово русскими буквами:</label>
+    <input id="enc-in" value="дом" autocomplete="off">
+    <div id="enc-out" class="out" aria-live="polite"></div>
+    <label for="dec-in" style="margin-top:1rem"><b>Декодирование.</b> Введи двоичную цепочку:</label>
+    <input id="dec-in" value="00100 01110 01100" autocomplete="off">
+    <div id="dec-out" class="out" aria-live="polite"></div>
+  </div>
+  <div class="example" style="margin-top:1.5rem"><p><b>А если знаков больше?</b> Для всех языков мира используют код <b>Unicode</b>. В нём есть буквы разных алфавитов, иероглифы и значки. Один знак занимает от одного до четырёх байтов.</p></div>
+</div></section>
+
+<section id="tasks"><div class="wrap">
+  <h2>Разбор задач</h2>
+  <div class="task"><h3>Задача 1. Длина кода</h3>
+    <p class="cond">Алфавит состоит из 6 знаков. Сколько бит нужно для равномерного двоичного кода одного знака?</p>
+    <details><summary>Показать ответ</summary><div>
+      <p>2 бит дают 4 кода, этого мало (нужно 6). 3 бит дают 8 кодов, этого хватает. Ответ: <b>3 бита</b>.</p></div></details></div>
+  <div class="task"><h3>Задача 2. Кодирование слова</h3>
+    <p class="cond">Закодируй слово «ДОМ» пятибитным кодом (а — 00000, б — 00001, … по таблице выше).</p>
+    <details><summary>Показать ответ</summary><div>
+      <p>д — номер 4: 00100. о — номер 14: 01110. м — номер 12: 01100.</p>
+      <p>Ответ: <b>00100 01110 01100</b> (15 бит).</p></div></details></div>
+  <div class="task"><h3>Задача 3. Декодирование</h3>
+    <p class="cond">Дан алфавит и его коды. Расшифруй сообщение 1100011000.</p>
+    <table><tr><th>Знак</th><th>А</th><th>Б</th><th>В</th><th>Г</th></tr><tr><td>Код</td><td>00</td><td>01</td><td>10</td><td>11</td></tr></table>
+    <details><summary>Показать ответ</summary><div>
+      <p>Делим на группы по 2 бита: 11 00 01 10 00. Подставляем знаки: Г А Б В А.</p>
+      <p>Ответ: <b>ГАБВА</b>.</p></div></details></div>
+  <div class="task"><h3>Задача 4. Длина сообщения</h3>
+    <p class="cond">Сообщение состоит из 40 знаков. Алфавит содержит 32 знака. Сколько бит занимает сообщение?</p>
+    <details><summary>Показать ответ</summary><div>
+      <p>Для 32 знаков нужно 5 бит на знак. Всего: 40 × 5 = <b>200 бит</b>. Это 25 байт, так как в байте 8 бит.</p></div></details></div>
+  <div class="task"><h3>Задача 5. Код ДНК</h3>
+    <p class="cond">В молекуле ДНК используют 4 «буквы»: А, Т, Г, Ц. Присвой им двухбитные коды и закодируй фрагмент ГАТЦ.</p>
+    <details><summary>Показать ответ</summary><div>
+      <p>Коды можно выбрать любые разные, например: А — 00, Т — 01, Г — 10, Ц — 11.</p>
+      <p>ГАТЦ: 10 00 01 11 = <b>10000111</b>.</p></div></details></div>
+</div></section>
+
+<section id="practice"><div class="wrap">
+  <h2>Практика</h2><span class="badge">Самостоятельная работа</span>
+  <div class="task"><h3>Практика 1. Сколько бит нужно?</h3><p class="cond">Выбери наименьшую длину кода для алфавита из указанного числа знаков.</p><div class="quiz" data-quiz="q2"></div></div>
+  <div class="task"><h3>Практика 2</h3>
+    <p class="cond">Закодируй слово «КОТ» пятибитным кодом по таблице русского алфавита.</p>
+    <details><summary>Показать ответ</summary><div><p>к — 10: 01010, о — 14: 01110, т — 18: 10010. Ответ: <b>01010 01110 10010</b>.</p></div></details></div>
+  <div class="task"><h3>Практика 3</h3>
+    <p class="cond">Алфавит из 4 знаков закодирован так: ♠ — 00, ♥ — 01, ♦ — 10, ♣ — 11. Расшифруй сообщение 0110001101.</p>
+    <details><summary>Показать ответ</summary><div><p>01 10 00 11 01 → ♥ ♦ ♠ ♣ ♥.</p></div></details></div>
+  <div class="task"><h3>Практика 4</h3>
+    <p class="cond">В алфавите 16 знаков. Сколько бит занимает сообщение из 25 знаков?</p>
+    <details><summary>Показать ответ</summary><div><p>На знак нужно 4 бита (16 кодов). Всего 25 × 4 = <b>100 бит</b>.</p></div></details></div>
+  <div class="task"><h3>Практика 5. Придумай сам</h3>
+    <p class="cond">Придумай равномерный двоичный код для алфавита из 6 знаков: А, Б, В, Г, Д, Е. Сколько бит у тебя получилось на знак? Запиши слово «ГЕБ» своим кодом.</p>
+    <details><summary>Показать пример</summary><div><p>Нужно 3 бита. Один из вариантов: А — 000, Б — 001, В — 010, Г — 011, Д — 100, Е — 101. Тогда ГЕБ — <b>011 101 001</b>. У тебя коды могут быть другими, главное, чтобы они были разными.</p></div></details></div>
+</div></section>
+
+<section id="finish"><div class="wrap">
+  <h2>Подведём итоги</h2>
+  <ul class="sum">
+    <li>Естественные языки возникли сами, а формальные созданы людьми и имеют строгие правила.</li>
+    <li>Алфавит — набор знаков, его мощность N — число знаков.</li>
+    <li>Двоичный алфавит состоит из 0 и 1, знак двоичного алфавита — бит.</li>
+    <li>Любой алфавит можно закодировать двоичным кодом: берём наименьшую длину, при которой хватает комбинаций.</li>
+  </ul>
+  <h3 style="margin-top:2.2rem">Закончи предложение</h3>
+  <ul class="starters"><li>Сегодня я узнал(а)…</li><li>Мне было легко…</li><li>Мне было трудно…</li><li>Я хочу узнать больше о…</li></ul>
+</div></section>
+
+<section id="homework"><div class="wrap">
+  <h2>Д/З</h2>
+  <p style="font-size:1.05rem">Повтори определения: язык, алфавит, мощность, бит, двоичный код. Реши задачи.</p>
+  <div class="task"><p class="cond"><b>1.</b> Сколько бит нужно для кодирования алфавита из 20 знаков?</p></div>
+  <div class="task"><p class="cond"><b>2.</b> Закодируй слово «МИР» пятибитным кодом по таблице русского алфавита.</p></div>
+  <div class="task"><p class="cond"><b>3.</b> Алфавит из 8 знаков кодируется трёхбитным кодом. Сколько бит занимает сообщение из 30 знаков?</p></div>
+  <div class="task"><p class="cond"><b>4.</b> Придумай двоичный код для алфавита ДНК (А, Т, Г, Ц) и закодируй фрагмент ТТАГЦ.</p></div>
+</div></section>
+
+<footer>Информатика, 7 класс. Урок «Языки и алфавиты. Двоичный алфавит».</footer>
+<script>
+  var QUIZZES = {
+    q1: { options: ['Естественный', 'Формальный'], items: [
+      { t: 'Русский язык', a: 0, e: 'Он сложился сам и менялся со временем.' },
+      { t: 'Язык программирования Python', a: 1, e: 'Он создан людьми по строгим правилам.' },
+      { t: 'Нотная запись', a: 1, e: 'Знаки нотной записи придуманы специально и имеют точный смысл.' },
+      { t: 'Китайский язык', a: 0, e: 'Это естественный язык, как и любой язык общения народов.' },
+      { t: 'Язык жестов для глухих', a: 0, e: 'Он возник в обществе людей и развивается сам.' },
+      { t: 'Запись химической формулы H2O', a: 1, e: 'Химические формулы — формальный язык.' }
+    ]},
+    q2: { options: ['1', '2', '3', '4', '5', '6'], items: [
+      { t: 'Алфавит из 2 знаков', a: 0, e: 'Одного бита хватает на два кода: 0 и 1.' },
+      { t: 'Алфавит из 4 знаков (ДНК)', a: 1, e: '2 бита дают ровно 4 кода.' },
+      { t: 'Алфавит из 8 знаков', a: 2, e: '3 бита дают 8 кодов.' },
+      { t: 'Десять цифр: от 0 до 9', a: 3, e: '3 бит мало (8 кодов), 4 бит хватает (16).' },
+      { t: 'Английский алфавит: 26 букв', a: 4, e: '4 бита дают 16 кодов, а 5 бит — 32.' },
+      { t: 'Русский алфавит: 33 буквы', a: 5, e: '5 бит дают только 32 кода, нужно 6 бит.' }
+    ]}
+  };
+  function renderQuiz(box) {
+    var data = QUIZZES[box.getAttribute('data-quiz')];
+    box.innerHTML = '';
+    data.items.forEach(function (item, qi) {
+      var q = document.createElement('div'); q.className = 'q';
+      var t = document.createElement('p'); t.className = 'qt'; t.textContent = (qi + 1) + ') ' + item.t;
+      var opts = document.createElement('div'); opts.className = 'opts';
+      var fb = document.createElement('p'); fb.className = 'fb'; fb.setAttribute('aria-live', 'polite');
+      data.options.forEach(function (label, oi) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+        b.addEventListener('click', function () {
+          if (oi === item.a) {
+            b.classList.add('ok'); fb.className = 'fb ok'; fb.textContent = 'Верно. ' + item.e;
+            Array.prototype.forEach.call(opts.children, function (x) { x.disabled = true; });
+          } else {
+            b.classList.add('bad'); b.disabled = true; fb.className = 'fb bad'; fb.textContent = 'Подумай ещё и выбери другой ответ.';
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(t); q.appendChild(opts); q.appendChild(fb); box.appendChild(q);
+    });
+    var r = document.createElement('button'); r.type = 'button'; r.className = 'reset'; r.textContent = 'Начать заново';
+    r.addEventListener('click', function () { renderQuiz(box); });
+    box.appendChild(r);
+  }
+  var AB = 'абвгдежзийклмнопрстуфхцчшщъыьэюя';
+  function code(i) { return ('00000' + i.toString(2)).slice(-5); }
+  var ct = document.getElementById('code-table');
+  for (var i = 0; i < AB.length; i++) { var d = document.createElement('div'); d.innerHTML = '<b>' + AB[i] + '</b><span>' + code(i) + '</span>'; ct.appendChild(d); }
+  function enc() {
+    var t = document.getElementById('enc-in').value.toLowerCase().replace(/ё/g, 'е'), o = '', skipped = false;
+    for (var i = 0; i < t.length; i++) { var k = AB.indexOf(t[i]); if (k < 0) { if (t[i] !== ' ') skipped = true; continue; } o += '<i><b>' + t[i] + '</b><br><span>' + code(k) + '</span></i>'; }
+    if (skipped) o += '<em>Знаки, которых нет в таблице, пропущены.</em>';
+    document.getElementById('enc-out').innerHTML = o;
+  }
+  function dec() {
+    var t = document.getElementById('dec-in').value.replace(/\s+/g, ''), o = '';
+    if (/[^01]/.test(t)) o = '<em>Используй только 0 и 1.</em>';
+    else if (t.length % 5) o = '<em>Длина цепочки должна делиться на 5, сейчас ' + t.length + '.</em>';
+    else for (var i = 0; i < t.length; i += 5) { var k = parseInt(t.slice(i, i + 5), 2); o += '<i><span>' + t.slice(i, i + 5) + '</span><br><b>' + AB[k] + '</b></i>'; }
+    document.getElementById('dec-out').innerHTML = o;
+  }
+  document.getElementById('enc-in').addEventListener('input', enc);
+  document.getElementById('dec-in').addEventListener('input', dec);
+  enc(); dec();
+  Array.prototype.forEach.call(document.querySelectorAll('.quiz'), renderQuiz);
+</script>
+</body>
+</html>
