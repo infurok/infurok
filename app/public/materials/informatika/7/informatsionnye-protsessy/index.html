@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Информация и данные. Информационные процессы</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --band: #f0f5fc;
+    --ink: #12233f;
+    --muted: #46576f;
+    --line: #c9d6e8;
+    --blue: #1d5fd1;
+    --blue-soft: #e2edff;
+    --teal: #0b7f73;
+    --teal-soft: #daf2ef;
+    --amber: #9a5f0a;
+    --amber-soft: #fff0d2;
+    --violet: #6f35bd;
+    --violet-soft: #eee3fb;
+    --ok: #17803f;
+    --ok-soft: #ddf3e5;
+    --bad: #b7311f;
+    --bad-soft: #fde4e0;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    font-size: clamp(18px, 0.9vw + 10px, 28px);
+    scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  h1, h2, h3 {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.15;
+    margin: 0;
+    font-weight: 700;
+  }
+  h1 { font-size: clamp(2rem, 4vw, 3.2rem); max-width: 20em; }
+  h2 { font-size: 2.2rem; margin-bottom: 1.2rem; }
+  h3 { font-size: 1.35rem; margin-bottom: 0.4rem; }
+  p { margin: 0 0 0.8rem; max-width: 40em; }
+  ul { margin: 0; padding-left: 1.3em; }
+  li { margin-bottom: 0.4rem; }
+
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 4px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  /* полосы */
+  section, header { padding: 3.5rem 2rem; }
+  section:nth-of-type(even) { background: var(--band); }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+
+  header { background: var(--band); padding-top: 3.2rem; padding-bottom: 3.2rem; }
+  header h1 { max-width: 20em; }
+
+  /* определения */
+  .define {
+    background: var(--bg);
+    border-left: 12px solid var(--blue);
+    border-radius: 6px 24px 24px 6px;
+    padding: 1.4rem 2rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    max-width: 38em;
+    margin-bottom: 2rem;
+  }
+  .define b { color: var(--blue); }
+
+  .goals li::marker { color: var(--blue); font-weight: 700; }
+  .goals { font-size: 1.1rem; }
+
+  .ask {
+    border: 3px dashed var(--blue);
+    border-radius: 20px;
+    padding: 1.2rem 2rem;
+    font-size: 1.15rem;
+    background: var(--bg);
+    max-width: 38em;
+  }
+
+  /* сетки */
+  .grid { display: grid; gap: 1.2rem; }
+  .g5 { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+
+  .sense {
+    background: var(--bg);
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    padding: 1rem 1.2rem;
+  }
+  .sense .em { font-size: 2.2rem; line-height: 1.1; display: block; margin-bottom: 0.3rem; }
+  .sense p { font-size: 0.8rem; margin: 0; color: var(--muted); }
+  .sense h3 { font-size: 1.1rem; margin-bottom: 0.2rem; }
+
+  /* информация vs данные */
+  .vs { margin-top: 0.5rem; }
+  .vs > div {
+    background: var(--bg);
+    border-radius: 22px;
+    padding: 1.4rem 1.8rem;
+    border: 3px solid;
+  }
+  .vs .info { border-color: var(--teal); }
+  .vs .data { border-color: var(--amber); }
+  .vs .info h3 { color: var(--teal); }
+  .vs .data h3 { color: var(--amber); }
+  .vs li { font-size: 0.95rem; }
+  .example {
+    margin-top: 1.5rem;
+    background: var(--blue-soft);
+    border-radius: 16px;
+    padding: 1.2rem 1.8rem;
+    font-size: 1.05rem;
+    max-width: 44em;
+  }
+  .example p:last-child { margin-bottom: 0; }
+  .forms { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.6rem 0 0; }
+  .forms span {
+    background: var(--bg);
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    padding: 0.15rem 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  /* свойства */
+  .prop { background: var(--bg); border-radius: 18px 18px 18px 4px; padding: 1.1rem 1.4rem; border: 2px solid var(--line); }
+  .prop h3 { color: var(--blue); font-size: 1.15rem; }
+  .prop p { font-size: 0.85rem; margin: 0; }
+
+  /* процессы */
+  .proc {
+    background: var(--bg);
+    border-radius: 20px;
+    padding: 1.3rem 1.5rem;
+    border-top: 14px solid;
+    border-left: 2px solid var(--line);
+    border-right: 2px solid var(--line);
+    border-bottom: 2px solid var(--line);
+  }
+  .proc .em { font-size: 2.4rem; line-height: 1.1; display: block; }
+  .proc.collect { border-top-color: var(--teal); }
+  .proc.store { border-top-color: var(--amber); }
+  .proc.transfer { border-top-color: var(--blue); }
+  .proc.process { border-top-color: var(--violet); }
+  .proc.collect h3 { color: var(--teal); }
+  .proc.store h3 { color: var(--amber); }
+  .proc.transfer h3 { color: var(--blue); }
+  .proc.process h3 { color: var(--violet); }
+  .proc p { font-size: 0.85rem; margin-bottom: 0.6rem; }
+  .proc ul { font-size: 0.8rem; color: var(--muted); }
+
+  .scheme-title { margin-top: 3rem; }
+  .scheme { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.8rem; margin: 1rem 0 1rem; }
+  .node {
+    flex: 1 1 14rem;
+    background: var(--bg);
+    border: 3px solid var(--blue);
+    border-radius: 18px;
+    padding: 1rem 1.3rem;
+  }
+  .node h3 { color: var(--blue); }
+  .node p { font-size: 0.8rem; margin: 0; color: var(--muted); }
+  .arrow {
+    flex: none;
+    align-self: center;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--blue);
+    font-family: Arial, sans-serif;
+  }
+
+  /* задачи */
+  .task {
+    background: var(--bg);
+    border: 2px solid var(--line);
+    border-radius: 22px;
+    padding: 1.6rem 2rem;
+    margin-bottom: 2rem;
+  }
+  .task > h3 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+  .task > .cond { font-size: 1.05rem; margin-bottom: 1.2rem; }
+  .q { padding: 0.9rem 0; border-top: 2px solid var(--band); }
+  .q:first-of-type { border-top: 0; }
+  .qt { font-size: 1.05rem; margin-bottom: 0.6rem; max-width: none; }
+  .opts { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .opts button {
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--blue-soft);
+    border: 3px solid var(--blue);
+    border-radius: 12px;
+    padding: 0.4rem 1.2rem;
+    cursor: pointer;
+    min-height: 3rem;
+  }
+  .opts button:hover:not(:disabled) { background: #cfe0ff; }
+  .opts button.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .opts button.bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+  .opts button:disabled:not(.ok):not(.bad) { opacity: 0.45; cursor: default; }
+  .fb { font-size: 0.85rem; margin: 0.6rem 0 0; min-height: 1.3em; color: var(--muted); }
+  .fb.ok { color: var(--ok); font-weight: 700; }
+  .fb.bad { color: var(--bad); font-weight: 700; }
+  .reset {
+    font: inherit;
+    font-size: 0.75rem;
+    background: none;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    padding: 0.25rem 1rem;
+    color: var(--muted);
+    cursor: pointer;
+    margin-top: 0.8rem;
+  }
+  .reset:hover { background: var(--band); }
+
+  details { margin-top: 0.8rem; }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--blue);
+    padding: 0.4rem 0;
+  }
+  details > div {
+    background: var(--ok-soft);
+    border-radius: 14px;
+    padding: 1rem 1.5rem;
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+  }
+  details > div p:last-child, details > div ul:last-child { margin-bottom: 0; }
+
+  /* итоги */
+  .sum li { font-size: 1.05rem; }
+  .starters li { font-size: 1.1rem; list-style: none; border-left: 8px solid var(--blue); padding-left: 1rem; margin-bottom: 0.8rem; }
+  .starters { padding-left: 0; }
+  .home { background: var(--bg); border: 2px solid var(--line); border-radius: 20px; padding: 1.3rem 2rem; }
+  .home li { font-size: 1rem; }
+
+  footer { padding: 2rem; text-align: center; color: var(--muted); font-size: 0.7rem; }
+
+  @media (max-width: 700px) {
+    section, header { padding: 2.2rem 1rem; }
+    .task { padding: 1.2rem 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Информация и данные. Информационные процессы</h1>
+  </div>
+</header>
+
+<section id="start">
+  <div class="wrap">
+    <h2>Начнём с вопроса</h2>
+    <div class="ask">
+      <p><b>Что ты сегодня узнал(а) по дороге в школу?</b></p>
+      <p>Откуда ты это узнал(а): увидел(а), услышал(а), прочитал(а)? Что ты с этим сделал(а) дальше?</p>
+    </div>
+    <h2 style="margin-top:2.5rem">Что узнаем на уроке</h2>
+    <ul class="goals">
+      <li>Чем информация отличается от данных.</li>
+      <li>Как мы получаем информацию и какими свойствами она обладает.</li>
+      <li>Какие бывают информационные процессы и как их различать.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap">
+    <h2>Что такое информация</h2>
+    <div class="define">
+      <b>Информация</b> — это сведения об окружающем мире, которые мы получаем и которые расширяют наши знания.
+    </div>
+    <p style="font-size:1.1rem"><b>Как мы получаем информацию.</b> Для этого у человека есть органы чувств:</p>
+    <div class="grid g5">
+      <div class="sense"><span class="em">👀</span><h3>Зрительная</h3><p>Читаем текст, смотрим на рисунок или видео</p></div>
+      <div class="sense"><span class="em">👂</span><h3>Слуховая</h3><p>Слушаем речь, музыку, звонок</p></div>
+      <div class="sense"><span class="em">👃</span><h3>Обонятельная</h3><p>Чувствуем запахи</p></div>
+      <div class="sense"><span class="em">👅</span><h3>Вкусовая</h3><p>Различаем вкус еды</p></div>
+      <div class="sense"><span class="em">✋</span><h3>Тактильная</h3><p>Чувствуем прикосновение, тепло, холод</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <h2>Что такое данные</h2>
+    <div class="define">
+      <b>Данные</b> — это информация, записанная в такой форме, чтобы её можно было хранить, передавать и обрабатывать.
+    </div>
+    <div class="grid g2 vs">
+      <div class="info">
+        <h3>Информация</h3>
+        <ul>
+          <li>Это смысл, который ты понял(а).</li>
+          <li>Это новое знание для тебя.</li>
+          <li>Для разных людей она может быть разной.</li>
+        </ul>
+      </div>
+      <div class="data">
+        <h3>Данные</h3>
+        <ul>
+          <li>Это запись: буквы, цифры, звуки, рисунки, файлы.</li>
+          <li>Они хранятся на носителе: бумага, флешка, диск.</li>
+          <li>Они существуют, даже если их никто не понял.</li>
+        </ul>
+        <div class="forms" aria-label="Формы представления данных">
+          <span>текст</span><span>числа</span><span>рисунок</span><span>звук</span><span>видео</span>
+        </div>
+      </div>
+    </div>
+    <div class="example">
+      <p><b>Пример.</b> Перед тобой письмо на китайском языке, а ты его не знаешь.</p>
+      <p>Знаки на бумаге есть — это <b>данные</b>. Но смысла ты не понимаешь, значит, <b>информации</b> ты не получил(а). Тот, кто знает китайский, получит из этих же данных информацию.</p>
+      <p><b>Вывод:</b> данные превращаются в информацию, когда мы их понимаем.</p>
+    </div>
+  </div>
+</section>
+
+<section id="props">
+  <div class="wrap">
+    <h2>Какой бывает информация</h2>
+    <p style="font-size:1.05rem">Информация бывает хорошей или плохой. Вот по каким признакам это можно проверить:</p>
+    <div class="grid g4">
+      <div class="prop"><h3>Понятность</h3><p>Написана на языке, который ты знаешь, и объяснена доступно.</p></div>
+      <div class="prop"><h3>Достоверность</h3><p>Соответствует действительности, это правда.</p></div>
+      <div class="prop"><h3>Актуальность</h3><p>Не устарела, важна именно сейчас.</p></div>
+      <div class="prop"><h3>Полнота</h3><p>Её достаточно, чтобы понять и принять решение.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="processes">
+  <div class="wrap">
+    <h2>Информационные процессы</h2>
+    <div class="define">
+      <b>Информационные процессы</b> — это действия, которые мы выполняем с информацией.
+    </div>
+    <div class="grid g4">
+      <div class="proc collect">
+        <span class="em">🔍</span>
+        <h3>Сбор</h3>
+        <p>Получение новой информации.</p>
+        <ul>
+          <li>смотришь в окно и узнаёшь погоду</li>
+          <li>ищешь ответ в интернете</li>
+          <li>читаешь учебник</li>
+        </ul>
+      </div>
+      <div class="proc store">
+        <span class="em">💾</span>
+        <h3>Хранение</h3>
+        <p>Запись информации на носитель, чтобы её сохранить.</p>
+        <ul>
+          <li>запись в дневнике</li>
+          <li>фото в телефоне</li>
+          <li>файл на флешке</li>
+        </ul>
+      </div>
+      <div class="proc transfer">
+        <span class="em">📨</span>
+        <h3>Передача</h3>
+        <p>Информация переходит от одного человека или устройства к другому.</p>
+        <ul>
+          <li>разговор с другом</li>
+          <li>сообщение в мессенджере</li>
+          <li>объяснение учителя</li>
+        </ul>
+      </div>
+      <div class="proc process">
+        <span class="em">⚙️</span>
+        <h3>Обработка</h3>
+        <p>Из имеющейся информации получаем новую.</p>
+        <ul>
+          <li>решение задачи</li>
+          <li>подсчёт сдачи в магазине</li>
+          <li>перевод текста</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="scheme-title">Как происходит передача</h2>
+    <div class="scheme">
+      <div class="node"><h3>Источник</h3><p>Тот, кто передаёт информацию</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><h3>Канал связи</h3><p>Путь, по которому она идёт: воздух, провода, радиоволны, интернет</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><h3>Приёмник</h3><p>Тот, кто получает информацию</p></div>
+    </div>
+    <p style="font-size:1.05rem">Например: учитель говорит (источник), звук идёт по воздуху (канал), ученик слушает (приёмник).</p>
+  </div>
+</section>
+
+<section id="tasks">
+  <div class="wrap">
+    <h2>Задачи</h2>
+
+    <div class="task">
+      <h3>Задача 1. Информация или нет?</h3>
+      <p class="cond">Определи, получил(а) ли ты информацию.</p>
+      <div class="quiz" data-quiz="q1"></div>
+    </div>
+
+    <div class="task">
+      <h3>Задача 2. Как мы это воспринимаем?</h3>
+      <p class="cond">Определи, какой вид информации по способу восприятия.</p>
+      <div class="quiz" data-quiz="q2"></div>
+    </div>
+
+    <div class="task">
+      <h3>Задача 3. Какой это информационный процесс?</h3>
+      <p class="cond">Выбери: сбор, хранение, передача или обработка.</p>
+      <div class="quiz" data-quiz="q3"></div>
+    </div>
+
+    <div class="task">
+      <h3>Задача 4. Какое свойство нарушено?</h3>
+      <p class="cond">Определи, чего не хватает информации.</p>
+      <div class="quiz" data-quiz="q4"></div>
+    </div>
+
+    <div class="task">
+      <h3>Задача 5. Схема передачи</h3>
+      <p class="cond">Ты разговариваешь с другом по телефону. Назови источник, канал связи и приёмник. Что изменится, когда друг начнёт отвечать?</p>
+      <details>
+        <summary>Показать ответ</summary>
+        <div>
+          <ul>
+            <li>Источник — тот, кто говорит (ты).</li>
+            <li>Канал связи — телефонная связь.</li>
+            <li>Приёмник — тот, кто слушает (друг).</li>
+          </ul>
+          <p>Когда друг начнёт отвечать, вы поменяетесь ролями: он станет источником, а ты — приёмником.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="task">
+      <h3>Задача 6. Работа в парах</h3>
+      <p class="cond">Придумайте по одному примеру каждого информационного процесса из жизни в школе. Запишите их в тетрадь.</p>
+      <details>
+        <summary>Показать примеры ответов</summary>
+        <div>
+          <ul>
+            <li><b>Сбор:</b> прочитали объявление на стенде.</li>
+            <li><b>Хранение:</b> записали домашнее задание в дневник.</li>
+            <li><b>Передача:</b> староста сообщил классу об изменении в расписании.</li>
+            <li><b>Обработка:</b> решили задачу и получили ответ.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="finish">
+  <div class="wrap">
+    <h2>Подведём итоги</h2>
+    <ul class="sum">
+      <li>Информация — это сведения, которые расширяют наши знания.</li>
+      <li>Данные — это информация, записанная в удобной для хранения и передачи форме.</li>
+      <li>Информационные процессы: сбор, хранение, передача и обработка.</li>
+    </ul>
+
+    <h3 style="margin-top:2.2rem">Закончи предложение</h3>
+    <ul class="starters">
+      <li>Сегодня я узнал(а)…</li>
+      <li>Мне было легко…</li>
+      <li>Мне было трудно…</li>
+      <li>Я хочу узнать больше о…</li>
+    </ul>
+
+    <h3 style="margin-top:2.2rem">Домашнее задание</h3>
+    <div class="home">
+      <ul>
+        <li>Прочитать в учебнике параграф по теме урока и повторить определения.</li>
+        <li>Описать своё утро и найти в нём по одному примеру каждого информационного процесса.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  var QUIZZES = {
+    q1: {
+      options: ['Да', 'Нет'],
+      items: [
+        { t: 'Ты прочитал(а) в интернете, что завтра будет дождь. Раньше ты этого не знал(а).', a: 0, e: 'Ты узнал(а) новое, значит, получил(а) информацию.' },
+        { t: 'Учитель в третий раз повторяет то, что ты уже хорошо знаешь.', a: 1, e: 'Нового ты не узнал(а), поэтому информации нет.' },
+        { t: 'Ты открыл(а) книгу на японском языке, а японского не знаешь.', a: 1, e: 'Знаки записаны — это данные, но смысла ты не понимаешь.' },
+        { t: 'На табло на вокзале написано, что твой поезд отправляется с 3-го пути.', a: 0, e: 'Ты узнал(а) нужное, значит, получил(а) информацию.' }
+      ]
+    },
+    q2: {
+      options: ['Зрительная', 'Слуховая', 'Обонятельная', 'Вкусовая', 'Тактильная'],
+      items: [
+        { t: 'Звонок будильника.', a: 1, e: 'Мы слышим звук — слуховая информация.' },
+        { t: 'Запах свежего хлеба.', a: 2, e: 'Запахи воспринимает нос — обонятельная информация.' },
+        { t: 'Текст на странице учебника.', a: 0, e: 'Читаем глазами — зрительная информация.' },
+        { t: 'Кислый вкус лимона.', a: 3, e: 'Вкус различает язык — вкусовая информация.' },
+        { t: 'Ты прикоснулся(лась) к горячей батарее.', a: 4, e: 'Это ощущение кожей — тактильная информация.' }
+      ]
+    },
+    q3: {
+      options: ['Сбор', 'Хранение', 'Передача', 'Обработка'],
+      items: [
+        { t: 'Ты записываешь домашнее задание в дневник.', a: 1, e: 'Информация записана на бумагу, чтобы её сохранить.' },
+        { t: 'Ты смотришь в окно и видишь, что идёт снег.', a: 0, e: 'Ты получил(а) новую информацию.' },
+        { t: 'Ты отправляешь голосовое сообщение другу.', a: 2, e: 'Информация идёт от тебя к другу.' },
+        { t: 'Ты складываешь в уме цены товаров в магазине.', a: 3, e: 'Из чисел получаешь новую информацию — общую сумму.' },
+        { t: 'Ты сохраняешь фотографию на флешку.', a: 1, e: 'Флешка — носитель, на котором информация хранится.' },
+        { t: 'Ты переводишь предложение с английского на русский.', a: 3, e: 'Ты преобразуешь информацию из одной формы в другую.' }
+      ]
+    },
+    q4: {
+      options: ['Понятность', 'Достоверность', 'Актуальность', 'Полнота'],
+      items: [
+        { t: 'Расписание уроков за прошлый учебный год.', a: 2, e: 'Информация устарела, сейчас она не нужна.' },
+        { t: 'Статья на языке, которого ты не знаешь.', a: 0, e: 'Ты не можешь её понять.' },
+        { t: 'В рецепте торта не указано, сколько класть муки.', a: 3, e: 'Информации не хватает, чтобы приготовить торт.' },
+        { t: '«Киты — это рыбы».', a: 1, e: 'Это неправда: киты — млекопитающие.' }
+      ]
+    }
+  };
+
+  function renderQuiz(box) {
+    var data = QUIZZES[box.getAttribute('data-quiz')];
+    box.innerHTML = '';
+    data.items.forEach(function (item, qi) {
+      var q = document.createElement('div');
+      q.className = 'q';
+      var t = document.createElement('p');
+      t.className = 'qt';
+      t.textContent = (qi + 1) + ') ' + item.t;
+      var opts = document.createElement('div');
+      opts.className = 'opts';
+      var fb = document.createElement('p');
+      fb.className = 'fb';
+      fb.setAttribute('aria-live', 'polite');
+      data.options.forEach(function (label, oi) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = label;
+        b.addEventListener('click', function () {
+          if (oi === item.a) {
+            b.classList.add('ok');
+            fb.className = 'fb ok';
+            fb.textContent = 'Верно. ' + item.e;
+            Array.prototype.forEach.call(opts.children, function (x) { x.disabled = true; });
+          } else {
+            b.classList.add('bad');
+            b.disabled = true;
+            fb.className = 'fb bad';
+            fb.textContent = 'Подумай ещё и выбери другой ответ.';
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(t);
+      q.appendChild(opts);
+      q.appendChild(fb);
+      box.appendChild(q);
+    });
+    var r = document.createElement('button');
+    r.type = 'button';
+    r.className = 'reset';
+    r.textContent = 'Начать заново';
+    r.addEventListener('click', function () { renderQuiz(box); });
+    box.appendChild(r);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.quiz'), renderQuiz);
+</script>
+</body>
+</html>
