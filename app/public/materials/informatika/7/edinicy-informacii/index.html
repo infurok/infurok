@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Единицы измерения информации и скорости передачи данных. Кодирование текстов. Равномерные и неравномерные коды</title>
+<link rel="preload" href="list.pdf" as="fetch" type="application/pdf">
+<style>
+:root {
+  --bg: #f5f7fa;
+  --paper: #fff;
+  --grid: #e4e9ee;
+  --ink: #152238;
+  --soft: #3d4d63;
+  --faint: #748398;
+  --navy: #1a3354;
+  --deep: #122840;
+  --amber: #d97706;
+  --amber-s: #fef3e2;
+  --teal: #0f766e;
+  --teal-s: #e3f4f1;
+  --line: #d8dee6;
+  --blue: #1d4ed8;
+  --bl: #e0eaff;
+  --green: #15803d;
+  --gl: #dcfce7;
+  --coral: #b91c1c;
+  --coral-s: #fee2e2;
+  --rs: 10px;
+  --rl: 18px;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: ui-monospace, Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+    var(--bg);
+  color: var(--ink);
+  font: 19px/1.5 var(--body);
+}
+.hero {
+  background: var(--navy);
+  background-image: radial-gradient(circle at 85% 15%, rgba(255,255,255,.07), transparent 55%);
+  color: #fff;
+  padding: 44px 24px 48px;
+  border-bottom: 5px solid var(--amber);
+}
+.hero-inner { max-width: 980px; margin: 0 auto; }
+.hero h1 {
+  margin: 0;
+  font-size: clamp(22px, 3.2vw, 32px);
+  line-height: 1.22;
+  font-weight: 800;
+  max-width: 22em;
+  text-wrap: balance;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 8px 24px 80px; }
+main { max-width: none; margin: 0; padding: 0; }
+section { margin-top: 36px; }
+h2 {
+  font-size: clamp(22px, 3.2vw, 30px);
+  margin: 0 0 14px;
+  display: flex; align-items: center; gap: 12px;
+  color: var(--deep); font-weight: 800;
+}
+h2 span {
+  flex: none;
+  background: var(--amber); color: #fff;
+  border-radius: 10px; font-size: 16px;
+  padding: 4px 11px; font-weight: 800;
+}
+h3 { font-size: 20px; margin: 18px 0 10px; color: var(--navy); }
+h3:first-child { margin-top: 0; }
+.lead { font-size: 1.05em; color: var(--soft); margin: 0 0 16px; max-width: 62ch; }
+p { margin: 0 0 12px; }
+.card {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: var(--rl);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.remember {
+  background: var(--amber-s);
+  border: 2px solid var(--amber);
+  border-radius: var(--rl);
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+.remember .big {
+  font-family: var(--mono);
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.45;
+  color: var(--navy);
+}
+.remember p { margin: 8px 0 0; }
+.note {
+  background: var(--teal-s);
+  border: 2px solid var(--teal);
+  border-radius: var(--rl);
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.note p:last-child { margin-bottom: 0; }
+.questions { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.questions li {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-left: 6px solid var(--teal);
+  border-radius: 0 12px 12px 0;
+  padding: 12px 16px;
+  font-weight: 600;
+}
+.sheet {
+  display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: var(--rl);
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.sheet a {
+  font-weight: 800;
+  color: var(--navy);
+  background: var(--amber-s);
+  border: 2px solid var(--amber);
+  border-radius: 12px;
+  padding: 8px 14px;
+  text-decoration: none;
+}
+.sheet a:hover { filter: brightness(1.03); }
+.sheet span { color: var(--soft); }
+button, summary, input { font: inherit; }
+button {
+  background: var(--navy); color: #fff; border: 0;
+  border-radius: 12px; padding: 9px 18px; cursor: pointer; font-weight: 700;
+}
+button.alt { background: var(--bl); color: var(--navy); }
+button:hover { filter: brightness(1.05); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.mono { font-family: var(--mono); font-weight: 700; letter-spacing: .03em; }
+.calc { font-size: 1.05rem; font-weight: 700; margin: 8px 0 0; }
+.calc em { font-style: normal; color: var(--green); }
+
+.bits { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.bitcol { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bitcol small { font-family: var(--mono); font-size: 0.78rem; color: var(--faint); font-weight: 700; }
+.bit {
+  width: 3.2rem; height: 4rem; border-radius: 12px; border: 2px solid var(--teal);
+  background: #fff; color: var(--teal); font-family: var(--mono); font-size: 1.45rem; font-weight: 700;
+  cursor: pointer; padding: 0;
+}
+.bit[aria-pressed="true"] { background: var(--teal); color: #fff; }
+.byte-out { color: var(--soft); }
+.byte-out strong { font-family: var(--mono); font-size: 1.35rem; color: var(--ink); letter-spacing: .08em; }
+
+table.units { border-collapse: separate; border-spacing: 0 8px; width: 100%; }
+table.units td { background: var(--paper); padding: 12px 16px; vertical-align: middle; }
+table.units td:first-child {
+  border-radius: 12px 0 0 12px; font-weight: 800; color: var(--teal);
+  white-space: nowrap; border: 2px solid var(--line); border-right: 0; width: 7.2rem;
+}
+table.units td:last-child {
+  border-radius: 0 12px 12px 0; border: 2px solid var(--line); border-left: 0;
+}
+
+.table-wrap { max-width: 100%; }
+table.codes { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 8px 0 0; font-size: 0.95rem; }
+table.codes th, table.codes td { border: 2px solid var(--line); padding: 8px 8px; text-align: left; background: #fff; }
+table.codes th:first-child, table.codes td:first-child { width: 26%; }
+table.codes th { background: #eef2f7; color: var(--deep); }
+table.codes td.mono, table.codes .mono { letter-spacing: .02em; }
+
+.stream { font-family: var(--mono); font-weight: 700; font-size: 1.45rem; letter-spacing: .14em; }
+.stream span.done { color: var(--faint); }
+.stream span.now { background: var(--teal); color: #fff; border-radius: 4px; }
+#decoded { font-size: 1.35rem; letter-spacing: .08em; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.picker { display: grid; gap: 12px; }
+.pick {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: var(--rl);
+  padding: 16px 18px;
+}
+.pick p { margin: 0 0 10px; font-weight: 700; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt {
+  font: inherit; font-weight: 700; cursor: pointer;
+  min-width: 4.6rem; padding: 10px 14px; border-radius: 12px;
+  border: 2px solid var(--blue); background: #fff; color: var(--blue);
+}
+.opt:hover:not(:disabled) { background: var(--bl); }
+.opt.right { background: var(--green); border-color: var(--green); color: #fff; }
+.opt.wrong { background: var(--coral-s); border-color: var(--coral); color: var(--coral); }
+.opt:disabled { cursor: default; }
+.fb { margin: 10px 0 0; font-weight: 700; min-height: 1.3em; }
+.fb.ok { color: var(--green); }
+.fb.no { color: var(--coral); }
+
+.tasks { display: grid; gap: 12px; }
+.task { background: var(--paper); border: 2px solid var(--line); border-radius: var(--rl); padding: 16px 18px; }
+.task .q { font-weight: 500; margin: 0 0 12px; }
+.task .q b { color: var(--navy); margin-right: 6px; font-weight: 800; }
+details > summary {
+  cursor: pointer; list-style: none; display: inline-block; font-weight: 700; font-size: 0.95rem;
+  padding: 7px 14px; border-radius: 10px; border: 2px solid var(--navy); background: var(--amber-s); color: var(--navy);
+  margin-right: 6px;
+}
+details > summary::-webkit-details-marker { display: none; }
+details.hint > summary { background: var(--bl); border-color: var(--blue); color: var(--blue); }
+details[open] > summary { background: #fff; }
+.reveal {
+  margin-top: 10px; padding: 12px 16px; border-radius: 12px;
+  background: var(--gl); border: 2px solid var(--green); font-weight: 600;
+}
+.hintbox {
+  margin-top: 10px; padding: 12px 16px; border-radius: 12px;
+  background: var(--bl); border: 2px solid var(--blue);
+}
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+.btnrow details { flex: 0 0 auto; max-width: 100%; }
+.btnrow details[open] { flex: 1 0 100%; }
+.check { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
+.check label { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.check input {
+  width: 7.5rem; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--line);
+  font-family: var(--mono); font-weight: 700; color: var(--ink); background: #fff;
+}
+.check input:focus { border-color: var(--blue); outline: none; }
+
+.quiz { display: grid; gap: 14px; }
+.qcard { background: var(--paper); border: 2px solid var(--navy); border-radius: var(--rl); padding: 16px 18px; }
+.qcard p.qt { font-weight: 700; margin: 0 0 12px; }
+
+.home { margin: 0; padding-left: 1.3em; }
+.home li { margin: 0 0 10px; }
+.home li:last-child { margin-bottom: 0; }
+.box { background: var(--paper); border: 2px solid var(--line); border-radius: var(--rl); padding: 16px 18px; }
+.box ul { margin: 0; padding-left: 1.2em; }
+.box li { margin-bottom: 6px; }
+.box li:last-child { margin-bottom: 0; }
+
+footer { text-align: center; color: var(--faint); font-size: 14px; margin-top: 36px; }
+
+@media (max-width: 700px) {
+  body { font-size: 17px; }
+  .hero { padding: 32px 16px 36px; }
+  .wrap { padding: 4px 16px 64px; }
+  .bit { width: 2.5rem; height: 3.3rem; font-size: 1.2rem; }
+  table.units td { padding: 10px 12px; }
+  table.codes { font-size: 0.88rem; }
+  table.codes th, table.codes td { padding: 6px 5px; }
+  table.codes th:first-child, table.codes td:first-child { width: 22%; }
+  .stream { font-size: 1.2rem; letter-spacing: .08em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="hero"><div class="hero-inner">
+  <h1>Единицы измерения информации и скорости передачи данных. Кодирование текстов. Равномерные и неравномерные коды</h1>
+</div></div>
+<div class="wrap">
+<main>
+
+<section>
+  <h2><span>1</span>Единицы измерения информации</h2>
+  <p class="lead">Объём сообщения, время его передачи и способ записи символов связаны одними и теми же битами. Сначала фиксируем единицы, затем скорость канала и код, которым записан текст.</p>
+  <ul class="questions">
+    <li>Как перевести биты, байты и килобайты друг в друга?</li>
+    <li>Как по объёму и скорости найти время передачи?</li>
+    <li>Как по мощности алфавита найти информационный вес символа?</li>
+    <li>Когда неравномерный код читается однозначно, без разделителей?</li>
+  </ul>
+  <p class="sheet">
+    <a href="list.pdf">Раздаточный лист (PDF)</a>
+    <span>Формулы, разобранные примеры и домашние задачи. Файл лежит рядом со страницей.</span>
+  </p>
+
+  <p>Бит — наименьшая единица измерения информации в двоичной записи. Один бит — это один разряд: 0 или 1. Восемь таких разрядов составляют байт.</p>
+
+  <div class="card">
+    <p>Нажмите на разряд, чтобы сменить 0 и 1. Над клеткой подписан её вес в двоичной записи. Сколько бы клеток ни переключить в 1, длина записи не меняется.</p>
+    <div class="bits" id="bits"></div>
+    <p class="byte-out">Запись: <strong id="byteStr">00000000</strong></p>
+    <p class="byte-out">Как двоичное число: <strong id="byteVal">0</strong>. Это по-прежнему 8 бит, то есть 1 байт. Разных записей в одном байте 2<sup>8</sup> = 256: от 0 до 255.</p>
+    <p style="margin:0"><button class="alt" id="bitsReset" type="button">Сбросить</button></p>
+  </div>
+
+  <div class="remember">
+    <p class="big">1 байт = 8 бит = 2<sup>3</sup> бит</p>
+    <p>Дальше каждая единица больше предыдущей в 1024 раза.</p>
+  </div>
+
+  <table class="units">
+    <tr><td>1 байт</td><td>= 8 бит = 2<sup>3</sup> бит</td></tr>
+    <tr><td>1 Кбайт</td><td>= 1024 байта = 2<sup>10</sup> байт</td></tr>
+    <tr><td>1 Мбайт</td><td>= 1024 Кбайт = 2<sup>20</sup> байт</td></tr>
+    <tr><td>1 Гбайт</td><td>= 1024 Мбайт = 2<sup>30</sup> байт</td></tr>
+  </table>
+  <div class="note">
+    <p><b>Замечание.</b> В этих задачах приставка «кило» означает 2<sup>10</sup> = 1024, а не 1000. Множитель 1000 сюда не подставляют.</p>
+  </div>
+
+  <h3>Пример</h3>
+  <div class="card">
+    <p>Переведём 2 Кбайт в байты и в биты.</p>
+    <p class="calc">Байты: <em>2 × 1024 = 2048 байт</em></p>
+    <p class="calc">Биты: <em>2048 × 8 = 16384 бита</em></p>
+  </div>
+</section>
+
+<section>
+  <h2><span>2</span>Скорость передачи данных</h2>
+  <p class="lead">Скорость v показывает, какой объём информации канал передаёт за одну секунду. Единицы скорости: бит/с, байт/с, Кбит/с, Кбайт/с, Мбит/с, Мбайт/с.</p>
+  <div class="remember">
+    <p class="big">I = v × t &nbsp;&nbsp; t = I : v &nbsp;&nbsp; v = I : t</p>
+    <p>I — объём, t — время в секундах, если скорость задана «в секунду».</p>
+  </div>
+  <div class="note">
+    <p><b>Замечание.</b> Байты и биты нельзя подставлять в одну формулу, пока их не привели к одним единицам. При одной и той же приставке байт в 8 раз больше бита:</p>
+    <p class="calc">1 Кбайт = 8 Кбит &nbsp;&nbsp; 1 Мбайт = 8 Мбит</p>
+  </div>
+
+  <h3>Пример</h3>
+  <div class="card">
+    <p>Сообщение объёмом 3 Мбайт передают со скоростью 6 Мбит/с. Найдём время.</p>
+    <p class="calc">Объём в мегабитах: <em>3 Мбайт = 3 × 8 = 24 Мбит</em></p>
+    <p class="calc">Время: <em>t = 24 : 6 = 4 с</em></p>
+  </div>
+</section>
+
+<section>
+  <h2><span>3</span>Кодирование текстов</h2>
+  <p>В алфавитном подходе смотрят не на смысл фразы, а на то, сколько разных символов разрешено и сколько символов стоит в сообщении.</p>
+  <p><b>Мощность алфавита</b> N — число различных символов. <b>Информационный вес</b> символа i — длина его записи в равномерном двоичном коде. Берут наименьшее целое i, при котором разных двоичных слов хватает на весь алфавит:</p>
+  <div class="remember">
+    <p class="big">2<sup>i</sup> ≥ N &nbsp;&nbsp; I = K × i</p>
+    <p>K — число символов в сообщении, I — информационный объём в битах. Если N само является степенью двойки, то i = log<sub>2</sub> N.</p>
+  </div>
+  <p>Пробел и знак препинания тоже входят и в алфавит, и в число K, если они есть в тексте.</p>
+
+  <h3>Подберите вес символа</h3>
+  <p>Выберите наименьшее i, при котором 2<sup>i</sup> не меньше мощности алфавита.</p>
+  <div class="picker" id="picker"></div>
+
+  <h3>Два примера</h3>
+  <div class="card">
+    <p>Алфавит из 64 символов, сообщение из 120 символов, равномерный код наименьшей длины.</p>
+    <p class="calc">64 = 2<sup>6</sup>, значит <em>i = 6 бит</em></p>
+    <p class="calc">Объём: <em>I = 120 × 6 = 720 бит = 90 байт</em></p>
+  </div>
+  <div class="card">
+    <p>В русском алфавите 33 буквы, если считать «ё» отдельно. Тогда 2<sup>5</sup> = 32 &lt; 33, а 2<sup>6</sup> = 64 ≥ 33, поэтому i = 6 бит, а не 5.</p>
+  </div>
+  <div class="note">
+    <p>Если на символ отводят 8 бит, объём в байтах совпадает с числом символов: это частный случай I = K × i при i = 8 и N = 256. В задачах про Unicode на символ отводят 16 бит, то есть 2 байта. Кодировка UTF-8 устроена иначе: у разных символов разное число байт, это уже неравномерный код, и одним i для всего текста её не описывают.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span>4</span>Равномерные и неравномерные коды</h2>
+  <p><b>Равномерный код</b> — у всех символов кодовые слова одной длины. Цепочку делят на группы по i бит. <b>Неравномерный код</b> — длины разные: частый символ обычно короче.</p>
+
+  <div class="card">
+    <div class="table-wrap">
+    <table class="codes">
+      <thead>
+        <tr><th>Символ</th><th>Равно&shy;мерный<br>код</th><th>Неравно&shy;мерный<br>код</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>А</td><td class="mono">00</td><td class="mono">0</td></tr>
+        <tr><td>Б</td><td class="mono">01</td><td class="mono">10</td></tr>
+        <tr><td>В</td><td class="mono">10</td><td class="mono">110</td></tr>
+        <tr><td>Г</td><td class="mono">11</td><td class="mono">111</td></tr>
+        <tr><td>Слово АААБ</td><td class="mono">00000001<br>8 бит</td><td class="mono">00010<br>5 бит</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="margin:12px 0 0">Равномерная запись слова ВАГА: 10&nbsp;00&nbsp;11&nbsp;00, то есть 10001100.</p>
+  </div>
+
+  <h3>Чтение префиксного кода</h3>
+  <p>Код справа в таблице удовлетворяет условию Фано: ни одно кодовое слово не является началом другого. Поэтому цепочку читают слева направо без пауз. Нажмите кнопку и посмотрите, какое слово отделяется на каждом шаге. Цепочка: 10011110.</p>
+  <div class="card" aria-live="polite">
+    <p>Биты: <span class="stream" id="bitline"></span></p>
+    <p>Прочитано: <strong class="mono" id="decoded">—</strong></p>
+    <p>Остаток: <span class="mono" id="rest"></span></p>
+    <p class="fb" id="stepStatus"></p>
+    <div class="row">
+      <button type="button" id="step">Следующий символ</button>
+      <button type="button" class="alt" id="stepReset">Сначала</button>
+    </div>
+  </div>
+
+  <h3>Условие Фано</h3>
+  <p>Если условие нарушено, у одной цепочки бывает несколько прочтений. Возьмём код А&nbsp;=&nbsp;0, Б&nbsp;=&nbsp;01, В&nbsp;=&nbsp;10 и цепочку 010.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Чтение 1</h3>
+      <p class="mono">0 | 10</p>
+      <p>Буквы А и В. Слово 0 совпало с началом слова 01, поэтому развилка уже на первом бите.</p>
+    </div>
+    <div class="card">
+      <h3>Чтение 2</h3>
+      <p class="mono">01 | 0</p>
+      <p>Буквы Б и А. Оба разбиения согласованы с таблицей, значит, декодирование неоднозначно.</p>
+    </div>
+  </div>
+  <div class="note">
+    <p>У равномерного кода условие Фано выполняется само: слова одной длины не бывают началом друг друга. Азбука Морзе неравномерна, но префиксной в этом смысле не является: короткий знак частой буквы «Е» входит в начало более длинных букв, поэтому между буквами нужна пауза.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span>5</span>Задачи</h2>
+  <p>Подсказка оставляет следующий шаг. Решение нужно, чтобы сверить запись.</p>
+  <div class="tasks">
+    <div class="task">
+      <p class="q"><b>1.</b> Сколько бит в 4 Кбайт?</p>
+      <div class="btnrow">
+        <details class="hint"><summary>Подсказка</summary><div class="hintbox">Сначала переведите килобайты в байты (× 1024), затем байты в биты (× 8).</div></details>
+        <details><summary>Решение</summary><div class="reveal">4 × 1024 = 4096 байт. 4096 × 8 = 32768 бит.</div></details>
+      </div>
+    </div>
+    <div class="task">
+      <p class="q"><b>2.</b> Что больше: 2 Мбайт или 20 Мбит?</p>
+      <div class="btnrow">
+        <details class="hint"><summary>Подсказка</summary><div class="hintbox">1 Мбайт = 8 Мбит. Сравнивайте мегабиты с мегабитами.</div></details>
+        <details><summary>Решение</summary><div class="reveal">2 Мбайт = 2 × 8 = 16 Мбит. 16 &lt; 20, поэтому больше 20 Мбит.</div></details>
+      </div>
+    </div>
+    <div class="task">
+      <p class="q"><b>3.</b> Файл объёмом 512 Кбайт передают со скоростью 256 Кбит/с. Найдите время передачи в секундах.</p>
+      <form class="check" id="t3form">
+        <label for="t3">Время, с <input id="t3" inputmode="decimal" autocomplete="off"></label>
+        <button type="submit">Проверить</button>
+      </form>
+      <p class="fb" id="t3fb"></p>
+      <div class="btnrow">
+        <details class="hint"><summary>Подсказка</summary><div class="hintbox">Переведите объём в килобиты и разделите на скорость.</div></details>
+        <details><summary>Решение</summary><div class="reveal">512 Кбайт = 512 × 8 = 4096 Кбит. t = 4096 : 256 = 16 с.</div></details>
+      </div>
+    </div>
+    <div class="task">
+      <p class="q"><b>4.</b> Мощность алфавита 128, в сообщении 40 символов. Код равномерный, наименьшей длины. Найдите объём сообщения в битах и в байтах.</p>
+      <div class="btnrow">
+        <details class="hint"><summary>Подсказка</summary><div class="hintbox">Найдите i из равенства 2<sup>i</sup> = 128, затем умножьте на число символов. Байты получите делением битов на 8.</div></details>
+        <details><summary>Решение</summary><div class="reveal">128 = 2<sup>7</sup>, поэтому i = 7 бит. I = 40 × 7 = 280 бит. 280 : 8 = 35 байт.</div></details>
+      </div>
+    </div>
+    <div class="task">
+      <p class="q"><b>5.</b> Закодируйте слово ГАБ равномерным кодом: А = 00, Б = 01, В = 10, Г = 11.</p>
+      <div class="btnrow">
+        <details class="hint"><summary>Подсказка</summary><div class="hintbox">Подставьте код каждой буквы слева направо и запишите биты подряд.</div></details>
+        <details><summary>Решение</summary><div class="reveal">Г = 11, А = 00, Б = 01. Получается 110001.</div></details>
+      </div>
+    </div>
+    <div class="task">
+      <p class="q"><b>6.</b> Декодируйте цепочку 0110111 кодом А = 0, Б = 10, В = 110, Г = 111.</p>
+      <div class="btnrow">
+        <details class="hint"><summary>Подсказка</summary><div class="hintbox">Читайте биты слева направо и отделяйте кодовое слово, как только оно совпало со строкой таблицы.</div></details>
+        <details><summary>Решение</summary><div class="reveal">0 — это А, дальше 110 — это В, дальше 111 — это Г. Слово АВГ.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span>6</span>Проверьте себя</h2>
+  <div class="quiz" id="quiz">
+    <div class="qcard" data-explain="В этих задачах 1 Кбайт = 1024 байта = 2¹⁰ байт, а не 1000.">
+      <p class="qt">Чему равен 1 Кбайт?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok="0">1000 байт</button>
+        <button class="opt" type="button" data-ok="0">1024 бит</button>
+        <button class="opt" type="button" data-ok="1">1024 байта</button>
+        <button class="opt" type="button" data-ok="0">1000 бит</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="qcard" data-explain="Время t = I : v = 16 : 4 = 4 с. Единицы уже совпадают: и объём, и скорость даны в мегабитах.">
+      <p class="qt">Файл объёмом 16 Мбит передают со скоростью 4 Мбит/с. Сколько секунд длится передача?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok="0">64 с</button>
+        <button class="opt" type="button" data-ok="1">4 с</button>
+        <button class="opt" type="button" data-ok="0">12 с</button>
+        <button class="opt" type="button" data-ok="0">2 с</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="qcard" data-explain="2⁴ = 16, поэтому наименьший информационный вес символа равен 4 битам.">
+      <p class="qt">Мощность алфавита равна 16. Чему равен информационный вес символа в равномерном двоичном коде наименьшей длины?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok="0">2 бита</button>
+        <button class="opt" type="button" data-ok="1">4 бита</button>
+        <button class="opt" type="button" data-ok="0">8 бит</button>
+        <button class="opt" type="button" data-ok="0">16 бит</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="qcard" data-explain="В равномерном коде длина каждого кодового слова одинакова, поэтому цепочку режут на равные группы.">
+      <p class="qt">Чем равномерный код отличается от неравномерного?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok="1">Все кодовые слова одной длины</button>
+        <button class="opt" type="button" data-ok="0">Частые символы короче редких</button>
+        <button class="opt" type="button" data-ok="0">Между буквами обязательна пауза</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="qcard" data-explain="Если ни одно кодовое слово не является началом другого, цепочку читают слева направо единственным способом и разделитель не нужен.">
+      <p class="qt">Зачем проверяют условие Фано?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok="0">Чтобы увеличить мощность алфавита</button>
+        <button class="opt" type="button" data-ok="1">Чтобы декодирование было однозначным</button>
+        <button class="opt" type="button" data-ok="0">Чтобы каждый символ занимал 8 бит</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span>7</span>Кратко и домашнее задание</h2>
+  <div class="box">
+    <ul>
+      <li>1 байт = 8 бит, 1 Кбайт = 1024 байта, дальше каждая ступень снова × 1024.</li>
+      <li>1 Кбайт = 8 Кбит и 1 Мбайт = 8 Мбит. Объём и скорость сравнивают в одних единицах.</li>
+      <li>I = v × t, t = I : v, v = I : t.</li>
+      <li>Для равномерного кода берут наименьшее i с 2<sup>i</sup> ≥ N и считают I = K × i.</li>
+      <li>Неравномерный код без разделителей читается однозначно, если выполнено условие Фано.</li>
+    </ul>
+  </div>
+
+  <h3>Домашнее задание</h3>
+  <div class="card">
+    <ol class="home">
+      <li>Переведите 5 Мбайт в Кбайт и в биты.</li>
+      <li>Сообщение объёмом 256&nbsp;Кбайт передаётся со скоростью 64&nbsp;Кбит/с. Найдите время передачи в секундах.</li>
+      <li>Мощность алфавита равна 26. Сообщение из 80 символов кодируют равномерным двоичным кодом наименьшей длины. Найдите информационный объём сообщения в битах.</li>
+      <li>Кодовая таблица: К — 0, О — 10, Т — 11. Декодируйте цепочку 010110. Выполняется ли для этого кода условие Фано?</li>
+      <li>Составьте неравномерный префиксный код для трёх букв. Закодируйте им слово из четырёх букв и сравните длину цепочки с равномерным кодом наименьшей длины.</li>
+    </ol>
+  </div>
+  <p class="sheet">
+    <a href="list.pdf">Раздаточный лист (PDF)</a>
+    <span>Те же формулы и тот же список домашних задач.</span>
+  </p>
+</section>
+
+</main>
+<footer>Единицы измерения информации, скорость передачи и коды</footer>
+</div>
+<script>
+(function () {
+  var weights = [128, 64, 32, 16, 8, 4, 2, 1];
+  var bitsBox = document.getElementById('bits');
+  var bitBtns = [];
+
+  function refreshByte() {
+    var value = 0;
+    var bits = bitBtns.map(function (btn, index) {
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      if (on) value += weights[index];
+      return on ? '1' : '0';
+    }).join('');
+    document.getElementById('byteStr').textContent = bits;
+    document.getElementById('byteVal').textContent = String(value);
+  }
+
+  weights.forEach(function (weight) {
+    var col = document.createElement('div');
+    col.className = 'bitcol';
+    var label = document.createElement('small');
+    label.textContent = String(weight);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bit';
+    btn.textContent = '0';
+    btn.setAttribute('aria-pressed', 'false');
+    function syncLabel() {
+      btn.setAttribute('aria-label', 'Разряд весом ' + weight + ', сейчас ' + btn.textContent);
+    }
+    syncLabel();
+    btn.addEventListener('click', function () {
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.textContent = on ? '0' : '1';
+      syncLabel();
+      refreshByte();
+    });
+    col.appendChild(label);
+    col.appendChild(btn);
+    bitsBox.appendChild(col);
+    bitBtns.push(btn);
+  });
+
+  document.getElementById('bitsReset').addEventListener('click', function () {
+    bitBtns.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', 'false');
+      btn.textContent = '0';
+      btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace('сейчас 1', 'сейчас 0'));
+    });
+    refreshByte();
+  });
+
+  var rounds = [
+    { n: 8, answer: 3, options: [2, 3, 4, 5], why: '2³ = 8. Степень 2 покрывает только 4 символа, этого мало.' },
+    { n: 20, answer: 5, options: [4, 5, 6, 7], why: '2⁴ = 16 < 20, а 2⁵ = 32 ≥ 20. Наименьшее такое i равно 5.' },
+    { n: 100, answer: 7, options: [6, 7, 8, 9], why: '2⁶ = 64 < 100, а 2⁷ = 128 ≥ 100. Наименьшее такое i равно 7.' }
+  ];
+  var picker = document.getElementById('picker');
+  rounds.forEach(function (round, index) {
+    var card = document.createElement('div');
+    card.className = 'pick';
+    var question = document.createElement('p');
+    question.textContent = (index + 1) + '. Мощность алфавита N = ' + round.n + '.';
+    var opts = document.createElement('div');
+    opts.className = 'opts';
+    var fb = document.createElement('p');
+    fb.className = 'fb';
+    round.options.forEach(function (option) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt';
+      btn.textContent = 'i = ' + option;
+      btn.addEventListener('click', function () {
+        if (option === round.answer) {
+          btn.classList.add('right');
+          fb.className = 'fb ok';
+          fb.textContent = 'Верно. ' + round.why;
+          opts.querySelectorAll('button').forEach(function (item) { item.disabled = true; });
+        } else {
+          btn.classList.add('wrong');
+          btn.disabled = true;
+          fb.className = 'fb no';
+          fb.textContent = 'Это i не наименьшее или алфавит в него не помещается.';
+        }
+      });
+      opts.appendChild(btn);
+    });
+    card.appendChild(question);
+    card.appendChild(opts);
+    card.appendChild(fb);
+    picker.appendChild(card);
+  });
+
+  var codes = [
+    { bits: '0', letter: 'А' },
+    { bits: '10', letter: 'Б' },
+    { bits: '110', letter: 'В' },
+    { bits: '111', letter: 'Г' }
+  ];
+  var message = '10011110';
+  var pos = 0;
+  var letters = [];
+
+  function matchAt(start) {
+    var rest = message.slice(start);
+    var found = null;
+    codes.forEach(function (code) {
+      if (rest.indexOf(code.bits) === 0 && (!found || code.bits.length > found.bits.length)) found = code;
+    });
+    return found;
+  }
+
+  function renderStream(activeLen) {
+    var box = document.getElementById('bitline');
+    box.textContent = '';
+    for (var i = 0; i < message.length; i++) {
+      var span = document.createElement('span');
+      span.textContent = message.charAt(i);
+      if (i < pos) span.className = 'done';
+      else if (activeLen && i < pos + activeLen) span.className = 'now';
+      box.appendChild(span);
+    }
+  }
+
+  function renderDecoded() {
+    document.getElementById('decoded').textContent = letters.length ? letters.join(' ') : '—';
+    document.getElementById('rest').textContent = message.slice(pos) || 'пусто';
+  }
+
+  function resetDecoder() {
+    pos = 0;
+    letters = [];
+    renderStream(0);
+    renderDecoded();
+    document.getElementById('stepStatus').textContent = 'Нажмите «Следующий символ».';
+    document.getElementById('stepStatus').className = 'fb';
+  }
+
+  document.getElementById('step').addEventListener('click', function () {
+    var status = document.getElementById('stepStatus');
+    if (pos >= message.length) {
+      status.className = 'fb ok';
+      status.textContent = 'Сообщение уже прочитано.';
+      return;
+    }
+    var code = matchAt(pos);
+    if (!code) {
+      status.className = 'fb no';
+      status.textContent = 'Дальше ни одно кодовое слово не подходит.';
+      return;
+    }
+    renderStream(code.bits.length);
+    letters.push(code.letter);
+    pos += code.bits.length;
+    renderDecoded();
+    status.className = 'fb ok';
+    status.textContent = 'Слово ' + code.bits + ' — буква ' + code.letter + '.';
+    if (pos >= message.length) status.textContent += ' Сообщение прочитано.';
+  });
+  document.getElementById('stepReset').addEventListener('click', resetDecoder);
+  resetDecoder();
+
+  document.getElementById('t3form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var raw = document.getElementById('t3').value.replace(',', '.').replace(/\s/g, '');
+    var fb = document.getElementById('t3fb');
+    var value = parseFloat(raw);
+    if (raw === '' || Number.isNaN(value)) {
+      fb.className = 'fb no';
+      fb.textContent = 'Введите число секунд.';
+      return;
+    }
+    if (Math.abs(value - 16) < 1e-9) {
+      fb.className = 'fb ok';
+      fb.textContent = 'Верно.';
+    } else {
+      fb.className = 'fb no';
+      fb.textContent = 'Пока не сходится. Проверьте, что объём переведён в килобиты.';
+    }
+  });
+
+  document.querySelectorAll('.qcard').forEach(function (card) {
+    var fb = card.querySelector('.fb');
+    card.querySelectorAll('.opt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (btn.dataset.ok === '1') {
+          btn.classList.add('right');
+          fb.className = 'fb ok';
+          fb.textContent = 'Верно. ' + card.dataset.explain;
+          card.querySelectorAll('.opt').forEach(function (item) { item.disabled = true; });
+        } else {
+          btn.classList.add('wrong');
+          btn.disabled = true;
+          fb.className = 'fb no';
+          fb.textContent = 'Неверно. Выберите другой вариант.';
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
