@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Компьютерные сети. Интернет-инфраструктура Китая. Поиск информации</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg:#fff; --band:#f0f5fc; --ink:#12233f; --muted:#46576f; --line:#c9d6e8;
+    --blue:#1d5fd1; --blue-soft:#e2edff; --teal:#0b7f73; --teal-soft:#daf2ef;
+    --amber:#9a5f0a; --amber-soft:#fff0d2; --violet:#6f35bd; --violet-soft:#eee3fb;
+    --ok:#17803f; --ok-soft:#ddf3e5; --bad:#b7311f; --bad-soft:#fde4e0;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{font-size:clamp(18px,0.9vw + 10px,28px);scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+  h1,h2,h3{font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.15;margin:0;font-weight:700}
+  h1{font-size:clamp(2rem,4vw,3.2rem);max-width:20ch}
+  h2{font-size:2.2rem;margin-bottom:1.2rem}
+  h3{font-size:1.35rem;margin-bottom:.4rem}
+  p{margin:0 0 .8rem;max-width:42em}
+  ul{margin:0;padding-left:1.3em}
+  li{margin-bottom:.4rem}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+  section,header{padding:3.5rem 2rem}
+  section:nth-of-type(even){background:var(--band)}
+  .wrap{max-width:1280px;margin:0 auto}
+  header{background:var(--band);padding-top:4rem;padding-bottom:4rem}
+  .handout{margin:0 0 1.6rem}
+  .handout a{font-weight:700;color:var(--blue)}
+  .define{background:var(--bg);border-left:12px solid var(--blue);border-radius:6px 24px 24px 6px;padding:1.4rem 2rem;font-size:1.25rem;font-weight:700;max-width:38em;margin-bottom:2rem}
+  .define b{color:var(--blue)}
+  .goals{font-size:1.1rem}
+  .goals li::marker{color:var(--blue);font-weight:700}
+  .ask{border:3px dashed var(--blue);border-radius:20px;padding:1.2rem 2rem;font-size:1.15rem;background:var(--bg);max-width:38em}
+  .grid{display:grid;gap:1.2rem}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+  .card{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:1.1rem 1.4rem}
+  .card .em{font-size:2.2rem;line-height:1.1;display:block;margin-bottom:.3rem}
+  .card h3{font-size:1.15rem;color:var(--blue)}
+  .card p,.card li{font-size:.85rem;color:var(--muted);margin-bottom:.3rem}
+  .card.t{border-top:12px solid var(--teal)} .card.a{border-top:12px solid var(--amber)} .card.v{border-top:12px solid var(--violet)} .card.b{border-top:12px solid var(--blue)}
+  .scheme{display:flex;flex-wrap:wrap;align-items:stretch;gap:.8rem;margin:1rem 0}
+  .node{flex:1 1 12rem;background:var(--bg);border:3px solid var(--blue);border-radius:18px;padding:1rem 1.3rem}
+  .node h3{color:var(--blue)} .node p{font-size:.8rem;margin:0;color:var(--muted)}
+  .arrow{flex:none;align-self:center;font-size:2.2rem;font-weight:700;color:var(--blue)}
+  .example{margin-top:1.5rem;background:var(--blue-soft);border-radius:16px;padding:1.2rem 1.8rem;font-size:1.05rem;max-width:46em}
+  .example p:last-child{margin-bottom:0}
+  .formula{background:var(--bg);border:3px solid var(--violet);border-radius:18px;padding:1rem 1.6rem;font-size:1.25rem;font-weight:700;max-width:34em;margin:1rem 0;color:var(--violet)}
+  .formula small{display:block;font-size:.8rem;font-weight:400;color:var(--muted);margin-top:.3rem}
+  .figs{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:flex-start;margin:1rem 0}
+  figure{margin:0;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:.8rem 1rem;flex:1 1 15rem;max-width:26rem}
+  figure svg{width:100%;height:auto;display:block}
+  figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem}
+  .ca{fill:var(--blue);fill-opacity:.28;stroke:var(--blue);stroke-width:3}
+  .cb{fill:var(--teal);fill-opacity:.28;stroke:var(--teal);stroke-width:3}
+  .cc{fill:var(--amber);fill-opacity:.28;stroke:var(--amber);stroke-width:3}
+  .t1{font:700 16px Arial,sans-serif;fill:var(--ink);text-anchor:middle}
+  .tl{font:700 20px Arial,sans-serif;text-anchor:middle}
+  table{border-collapse:collapse;font-size:.9rem;background:var(--bg);margin:.6rem 0}
+  th,td{border:2px solid var(--line);padding:.4rem .9rem;text-align:left}
+  th{background:var(--blue-soft)}
+  code{font-family:Consolas,monospace;background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:0 .4rem;font-weight:700}
+  .eu{flex:1 1 14rem;max-width:22rem;margin-top:.6rem}
+  .eu svg{width:100%;height:auto;display:block}
+  .task{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:1.6rem 2rem;margin-bottom:2rem}
+  .task>h3{font-size:1.4rem}
+  .cond{font-size:1.05rem;margin-bottom:1rem}
+  .q{padding:.9rem 0;border-top:2px solid var(--band)}
+  .q:first-of-type{border-top:0}
+  .qt{font-size:1.05rem;margin-bottom:.6rem;max-width:none}
+  .opts{display:flex;flex-wrap:wrap;gap:.6rem}
+  .opts button{font:inherit;font-size:.85rem;font-weight:700;color:var(--ink);background:var(--blue-soft);border:3px solid var(--blue);border-radius:12px;padding:.4rem 1.2rem;cursor:pointer;min-height:3rem}
+  .opts button:hover:not(:disabled){background:#cfe0ff}
+  .opts button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .opts button.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+  .opts button:disabled:not(.ok):not(.bad){opacity:.45;cursor:default}
+  .fb{font-size:.85rem;margin:.6rem 0 0;min-height:1.3em;color:var(--muted)}
+  .fb.ok{color:var(--ok);font-weight:700} .fb.bad{color:var(--bad);font-weight:700}
+  .reset{font:inherit;font-size:.75rem;background:none;border:2px solid var(--line);border-radius:999px;padding:.25rem 1rem;color:var(--muted);cursor:pointer;margin-top:.8rem}
+  .reset:hover{background:var(--band)}
+  details{margin-top:.8rem}
+  summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--blue);padding:.4rem 0}
+  details>div{background:var(--ok-soft);border-radius:14px;padding:1rem 1.5rem;margin-top:.4rem;font-size:.95rem}
+  details>div p:last-child,details>div ul:last-child{margin-bottom:0}
+  .badge{display:inline-block;font-size:.75rem;font-weight:700;color:var(--violet);background:var(--violet-soft);border-radius:999px;padding:.1rem .8rem;margin-bottom:.5rem}
+  .sum li{font-size:1.05rem}
+  .starters{padding-left:0}
+  .starters li{font-size:1.1rem;list-style:none;border-left:8px solid var(--blue);padding-left:1rem;margin-bottom:.8rem}
+  .home{background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:1.3rem 2rem}
+  footer{padding:2rem;text-align:center;color:var(--muted);font-size:.7rem}
+  @media (max-width:700px){section,header{padding:2.2rem 1rem}.task{padding:1.2rem 1rem}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Компьютерные сети. Интернет-инфраструктура Китая. Поиск информации в сети Интернет</h1>
+  </div>
+</header>
+
+<section id="start">
+  <div class="wrap">
+    <p class="handout"><a href="list.pdf">Раздаточный лист (PDF)</a></p>
+    <h2>Начнём с вопроса</h2>
+    <div class="ask">
+      <p><b>Ты отправил(а) сообщение другу в другую страну. Как оно туда дошло за секунду?</b></p>
+      <p>Через какие устройства и провода оно могло пройти?</p>
+    </div>
+    <h2 style="margin-top:2.5rem">Что узнаем на уроке</h2>
+    <ul class="goals">
+      <li>Что такое компьютерная сеть и как устроен Интернет.</li>
+      <li>Как устроен Интернет в Китае и чем он отличается от привычного нам.</li>
+      <li>Как эффективно искать информацию и считать, сколько страниц найдёт поисковик.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="nets">
+  <div class="wrap">
+    <h2>Компьютерные сети и Интернет</h2>
+    <div class="define"><b>Компьютерная сеть</b> — это несколько компьютеров и устройств, соединённых каналами связи для обмена данными.</div>
+    <div class="grid g3">
+      <div class="card b"><span class="em">🏫</span><h3>Локальная сеть</h3><p>Охватывает одно здание или помещение: школьный компьютерный класс, офис, квартира с Wi-Fi.</p></div>
+      <div class="card t"><span class="em">🏙️</span><h3>Городская и региональная</h3><p>Объединяет сети города или региона, например сеть провайдера.</p></div>
+      <div class="card v"><span class="em">🌍</span><h3>Глобальная сеть</h3><p>Объединяет сети всего мира. Самая большая из них — Интернет.</p></div>
+    </div>
+    <h3 style="margin-top:2.2rem">Из чего состоит сеть</h3>
+    <div class="grid g3">
+      <div class="card a"><h3>Узлы</h3><p>Компьютеры, смартфоны, серверы — всё, что отправляет и получает данные.</p></div>
+      <div class="card a"><h3>Каналы связи</h3><p>Оптоволоконный и медный кабель, Wi-Fi, мобильная связь, спутники и подводные кабели.</p></div>
+      <div class="card a"><h3>Маршрутизаторы</h3><p>Устройства (роутеры), которые выбирают путь для данных между сетями.</p></div>
+    </div>
+    <h3 style="margin-top:2.2rem">Как работает Интернет</h3>
+    <div class="scheme">
+      <div class="node"><h3>Клиент</h3><p>Твой телефон или компьютер с браузером запрашивает сайт</p></div>
+      <div class="arrow" aria-hidden="true">⇄</div>
+      <div class="node"><h3>Сеть провайдера</h3><p>Роутеры и каналы связи передают запрос по лучшему пути</p></div>
+      <div class="arrow" aria-hidden="true">⇄</div>
+      <div class="node"><h3>Сервер</h3><p>Компьютер, на котором хранится сайт, отправляет ответ</p></div>
+    </div>
+    <div class="example">
+      <p><b>Важные слова.</b> <b>IP-адрес</b> — числовой адрес устройства в сети. <b>DNS</b> — «телефонная книга» Интернета: превращает название сайта в IP-адрес. <b>Протокол</b> — набор правил, по которым устройства обмениваются данными.</p>
+    </div>
+  </div>
+</section>
+
+<section id="china">
+  <div class="wrap">
+    <h2>Интернет-инфраструктура Китая</h2>
+    <div class="define"><b>Инфраструктура Интернета</b> — это всё «железо», каналы связи и организации, благодаря которым работает сеть.</div>
+    <div class="grid g3">
+      <div class="card t"><span class="em">👥</span><h3>Огромная аудитория</h3><p>В Китае более миллиарда пользователей Интернета — больше, чем в любой другой стране. Почти все выходят в сеть со смартфона.</p></div>
+      <div class="card b"><span class="em">📡</span><h3>Операторы связи</h3><p>Крупнейшие: China Telecom, China Unicom и China Mobile. Они строят магистральные оптоволоконные линии и сети 5G, одни из самых больших в мире.</p></div>
+      <div class="card v"><span class="em">🏭</span><h3>Своё оборудование</h3><p>Сетевое оборудование и смартфоны выпускают китайские компании, например Huawei, ZTE и Xiaomi.</p></div>
+      <div class="card a"><span class="em">🌐</span><h3>Национальный домен</h3><p>Сайты Китая обычно имеют домен <code>.cn</code>. Для сравнения: у России — <code>.ru</code> и <code>.рф</code>.</p></div>
+      <div class="card t"><span class="em">🛡️</span><h3>Регулирование доступа</h3><p>В Китае действует система фильтрации «Золотой щит» (её называют «Великий китайский файрвол»): доступ ко многим зарубежным сайтам и сервисам ограничен.</p></div>
+      <div class="card b"><span class="em">📱</span><h3>Свои сервисы</h3><p>Поиск Baidu, мессенджер и платёжный сервис WeChat, магазин Taobao, видеосервис Douyin, соцсеть Weibo.</p></div>
+    </div>
+    <div class="example">
+      <p><b>Почему это важно для поиска?</b> В Китае свои поисковые системы и свои сайты, поэтому информация там ищется иначе, а страниц на китайском языке очень много. Если нужны данные о Китае, полезно сравнивать несколько источников.</p>
+    </div>
+  </div>
+</section>
+
+<section id="search">
+  <div class="wrap">
+    <h2>Поиск информации в сети Интернет</h2>
+    <div class="define"><b>Поисковая система</b> — это сайт, который собирает сведения о страницах Интернета и по запросу выдаёт список подходящих страниц.</div>
+    <div class="grid g3">
+      <div class="card b"><h3>Яндекс</h3><p>Популярная поисковая система в России.</p></div>
+      <div class="card t"><h3>Google</h3><p>Крупнейшая поисковая система мира.</p></div>
+      <div class="card a"><h3>Baidu (百度)</h3><p>Главная поисковая система Китая.</p></div>
+    </div>
+    <h3 style="margin-top:2.2rem">Приёмы поиска</h3>
+    <table>
+      <tr><th>Приём</th><th>Пример</th><th>Что делает</th></tr>
+      <tr><td>Кавычки</td><td><code>"интернет в Китае"</code></td><td>Ищет точную фразу</td></tr>
+      <tr><td>Минус</td><td><code>китай -туризм</code></td><td>Исключает слово из результатов</td></tr>
+      <tr><td>Сайт</td><td><code>site:school.ru сети</code></td><td>Ищет только на одном сайте</td></tr>
+      <tr><td>Тип файла</td><td><code>filetype:pdf сети</code></td><td>Ищет файлы определённого типа</td></tr>
+    </table>
+    <p>В школьных задачах используют условные знаки: <b>«|»</b> означает <b>ИЛИ</b>, а <b>«&amp;»</b> означает <b>И</b>.</p>
+    <div class="grid g2">
+      <div class="card t"><h3>Запрос с «|» (ИЛИ)</h3><p>«Китай | Интернет» — страницы, где есть хотя бы одно из слов. Страниц <b>больше</b>.</p></div>
+      <div class="card v"><h3>Запрос с «&amp;» (И)</h3><p>«Китай &amp; Интернет» — страницы, где есть оба слова сразу. Страниц <b>меньше</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="euler">
+  <div class="wrap">
+    <h2>Считаем страницы: круги Эйлера</h2>
+    <div class="define">Все страницы, найденные по одному слову, — это <b>множество</b>. Его рисуют кругом. Пересекаясь, круги делят страницы на <b>«кусочки»</b>.</div>
+
+    <h3>Два круга — три кусочка</h3>
+    <div class="figs">
+      <figure>
+        <svg viewBox="0 0 280 150" role="img" aria-label="Два пересекающихся круга, три кусочка">
+          <circle class="ca" cx="100" cy="75" r="55"/><circle class="cb" cx="180" cy="75" r="55"/>
+          <text class="t1" x="68" y="80">к1</text><text class="t1" x="140" y="80">к2</text><text class="t1" x="212" y="80">к3</text>
+          <text class="tl" x="60" y="22" style="fill:var(--blue)">A</text><text class="tl" x="220" y="22" style="fill:var(--teal)">B</text>
+        </svg>
+        <figcaption>к1 — только A, к2 — и A, и B, к3 — только B.</figcaption>
+      </figure>
+      <div style="flex:1 1 18rem">
+        <table>
+          <tr><th>Запрос</th><th>Какие кусочки</th></tr>
+          <tr><td>A</td><td>к1 + к2 (весь левый круг)</td></tr>
+          <tr><td>B</td><td>к2 + к3 (весь правый круг)</td></tr>
+          <tr><td>A | B (ИЛИ)</td><td>к1 + к2 + к3 (оба круга целиком)</td></tr>
+          <tr><td>A &amp; B (И)</td><td>только к2 (общая часть)</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <h3 style="margin-top:2rem">Пример с числами</h3>
+    <p>В таблице приведены запросы и количество найденных по ним страниц (в тысячах).</p>
+    <div class="figs">
+      <table>
+        <tr><th>Запрос</th><th>Найдено страниц (в тысячах)</th></tr>
+        <tr><td>Китай</td><td>700</td></tr>
+        <tr><td>Интернет</td><td>500</td></tr>
+        <tr><td>Китай &amp; Интернет</td><td>200</td></tr>
+      </table>
+      <figure>
+        <svg viewBox="0 0 280 150" role="img" aria-label="Круги с числами 500, 200, 300">
+          <circle class="ca" cx="100" cy="75" r="55"/><circle class="cb" cx="180" cy="75" r="55"/>
+          <text class="t1" x="68" y="80">500</text><text class="t1" x="140" y="80">200</text><text class="t1" x="212" y="80">300</text>
+          <text class="tl" x="60" y="22" style="fill:var(--blue)">Китай</text><text class="tl" x="220" y="22" style="fill:var(--teal)">Интернет</text>
+        </svg>
+      </figure>
+    </div>
+    <div class="example">
+      <p><b>Как считаем.</b></p>
+      <ul>
+        <li>Общий кусочек к2 — это «Китай &amp; Интернет», то есть 200.</li>
+        <li>«Китай» — это к1 + к2 = 700, значит к1 = 700 − 200 = 500.</li>
+        <li>«Интернет» — это к2 + к3 = 500, значит к3 = 500 − 200 = 300.</li>
+        <li>«Китай | Интернет» — все три кусочка: 500 + 200 + 300 = <b>1000</b>.</li>
+      </ul>
+      <p style="margin-top:.8rem"><b>Быстрый способ:</b> сложи страницы двух запросов (700 + 500 = 1200), общий кусочек при этом посчитан дважды, поэтому один раз вычти его: 1200 − 200 = 1000.</p>
+    </div>
+
+    <h3 style="margin-top:2.2rem">Круги могут располагаться как угодно</h3>
+    <div class="figs">
+      <figure>
+        <svg viewBox="0 0 280 150" role="img" aria-label="Круги пересекаются"><circle class="ca" cx="100" cy="75" r="55"/><circle class="cb" cx="180" cy="75" r="55"/><text class="tl" x="75" y="85" style="fill:var(--blue)">A</text><text class="tl" x="205" y="85" style="fill:var(--teal)">B</text></svg>
+        <figcaption><b>Пересекаются.</b> Есть все три кусочка.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 280 150" role="img" aria-label="Круги не пересекаются"><circle class="ca" cx="75" cy="75" r="50"/><circle class="cb" cx="205" cy="75" r="50"/><text class="tl" x="75" y="85" style="fill:var(--blue)">A</text><text class="tl" x="205" y="85" style="fill:var(--teal)">B</text></svg>
+        <figcaption><b>Не пересекаются.</b> Общего кусочка нет (к2 = 0), поэтому «A | B» — это просто A и B вместе, а «A &amp; B» — 0 страниц.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 280 150" role="img" aria-label="Круг B внутри круга A"><circle class="ca" cx="140" cy="75" r="65"/><circle class="cb" cx="140" cy="92" r="35"/><text class="tl" x="140" y="100" style="fill:var(--teal)">B</text><text class="tl" x="140" y="38" style="fill:var(--blue)">A</text></svg>
+        <figcaption><b>Один внутри другого.</b> Кусочка «только B» нет (к3 = 0), поэтому «A | B» — это весь A, а «A &amp; B» — весь B.</figcaption>
+      </figure>
+    </div>
+    <div class="example"><p><b>Запомни:</b> запрос с «&amp;» сужает поиск, страниц становится меньше. Запрос с «|» расширяет поиск, страниц становится больше. Это верно при любом расположении кругов.</p></div>
+
+    <h3 style="margin-top:2.2rem">Три множества</h3>
+    <div class="figs">
+      <figure style="max-width:30rem">
+        <svg viewBox="0 0 300 260" role="img" aria-label="Три пересекающихся круга с числами в семи областях">
+          <circle class="ca" cx="110" cy="100" r="80"/><circle class="cb" cx="190" cy="100" r="80"/><circle class="cc" cx="150" cy="165" r="80"/>
+          <text class="t1" x="75" y="85">30</text><text class="t1" x="225" y="85">20</text><text class="t1" x="150" y="215">10</text>
+          <text class="t1" x="150" y="72">15</text><text class="t1" x="112" y="150">8</text><text class="t1" x="188" y="150">6</text><text class="t1" x="150" y="122">5</text>
+          <text class="tl" x="40" y="38" style="fill:var(--blue)">A</text><text class="tl" x="260" y="38" style="fill:var(--teal)">B</text><text class="tl" x="245" y="232" style="fill:var(--amber)">C</text>
+        </svg>
+        <figcaption>Три круга дают семь кусочков. В центре — страницы, где есть все три слова.</figcaption>
+      </figure>
+      <div style="flex:1 1 18rem">
+        <p><b>Дано:</b> A — 58, B — 46, C — 29, A &amp; B — 20, A &amp; C — 13, B &amp; C — 11, A &amp; B &amp; C — 5.</p>
+        <p><b>Заполняем круги от центра:</b></p>
+        <ul>
+          <li>Центр (A &amp; B &amp; C) — 5.</li>
+          <li>Пары без центра: A &amp; B — 20 − 5 = 15; A &amp; C — 13 − 5 = 8; B &amp; C — 11 − 5 = 6.</li>
+          <li>Только A: 58 − 15 − 8 − 5 = 30. Только B: 46 − 15 − 6 − 5 = 20. Только C: 29 − 8 − 6 − 5 = 10.</li>
+          <li>«A | B | C» — сумма всех семи кусочков: 30 + 20 + 10 + 15 + 8 + 6 + 5 = <b>94</b>.</li>
+        </ul>
+        <p>Если круги не пересекаются или лежат один в другом, часть кусочков равна нулю, а порядок действий тот же.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tasks">
+  <div class="wrap">
+    <h2>Разбор задач</h2>
+    <p style="font-size:1.05rem">В каждой задаче даны запросы и количество найденных по ним страниц (в тысячах). Считается, что все запросы выполнялись практически одновременно, поэтому набор страниц не менялся. Сначала попробуй решить сам(а), потом открой ответ.</p>
+
+    <div class="task">
+      <h3>Задача 1</h3>
+      <p class="cond">Сколько страниц (в тысячах) будет найдено по запросу «Роутер | Модем»?</p>
+      <table><tr><th>Запрос</th><th>Найдено страниц (в тысячах)</th></tr>
+        <tr><td>Роутер</td><td>300</td></tr><tr><td>Модем</td><td>250</td></tr><tr><td>Роутер &amp; Модем</td><td>100</td></tr></table>
+      <details><summary>Показать ответ</summary><div>
+        <p>Общий кусочек — 100. Только «Роутер»: 300 − 100 = 200. Только «Модем»: 250 − 100 = 150. Все кусочки вместе: 200 + 100 + 150 = <b>450</b>.</p>
+        <div class="eu" data-k="2" data-n="200,100,150" data-l="Роутер,Модем"></div>
+      </div></details>
+    </div>
+
+    <div class="task">
+      <h3>Задача 2</h3>
+      <p class="cond">Сколько страниц (в тысячах) будет найдено по запросу «WeChat»?</p>
+      <table><tr><th>Запрос</th><th>Найдено страниц (в тысячах)</th></tr>
+        <tr><td>Baidu | WeChat</td><td>900</td></tr><tr><td>Baidu</td><td>600</td></tr><tr><td>Baidu &amp; WeChat</td><td>250</td></tr></table>
+      <details><summary>Показать ответ</summary><div>
+        <p>Весь запрос «Baidu | WeChat» — 900, из них «Baidu» — 600. Значит, «только WeChat»: 900 − 600 = 300. Тогда «WeChat» — это общий кусочек и кусочек «только WeChat»: 250 + 300 = <b>550</b>.</p>
+        <div class="eu" data-k="2" data-n="350,250,300" data-l="Baidu,WeChat"></div>
+      </div></details>
+    </div>
+
+    <div class="task">
+      <h3>Задача 3</h3>
+      <p class="cond">Сколько страниц (в тысячах) будет найдено по запросу «Huawei &amp; ZTE»?</p>
+      <table><tr><th>Запрос</th><th>Найдено страниц (в тысячах)</th></tr>
+        <tr><td>Huawei | ZTE</td><td>520</td></tr><tr><td>Huawei</td><td>450</td></tr><tr><td>ZTE</td><td>150</td></tr></table>
+      <details><summary>Показать ответ</summary><div>
+        <p>Если сложить «Huawei» и «ZTE», получим 450 + 150 = 600, но общий кусочек при этом посчитан дважды. Всего страниц 520, значит, лишние 600 − 520 = <b>80</b> — это и есть общий кусочек.</p>
+        <div class="eu" data-k="2" data-n="370,80,70" data-l="Huawei,ZTE"></div>
+      </div></details>
+    </div>
+
+    <div class="task">
+      <h3>Задача 4. Круги расположены неизвестно как</h3>
+      <p class="cond">Какое наименьшее и наибольшее количество страниц (в тысячах) может быть найдено по запросам «Сети | Кабель» и «Сети &amp; Кабель»? Расположение кругов неизвестно.</p>
+      <table><tr><th>Запрос</th><th>Найдено страниц (в тысячах)</th></tr>
+        <tr><td>Сети</td><td>60</td></tr><tr><td>Кабель</td><td>50</td></tr></table>
+      <details><summary>Показать ответ</summary><div>
+        <p><b>Круг «Кабель» внутри круга «Сети»:</b> «|» — 60 (весь большой круг), «&amp;» — 50 (весь малый круг).</p>
+        <p><b>Круги не пересекаются:</b> «|» — 60 + 50 = 110, «&amp;» — 0.</p>
+        <div class="figs">
+          <div class="eu" data-k="n" data-n="10,50" data-l="Сети,Кабель"></div>
+          <div class="eu" data-k="d" data-n="60,50" data-l="Сети,Кабель"></div>
+        </div>
+        <p><b>Ответ:</b> «Сети | Кабель» — от 60 до 110; «Сети &amp; Кабель» — от 0 до 50.</p>
+      </div></details>
+    </div>
+
+    <div class="task">
+      <h3>Задача 5. Три запроса</h3>
+      <p class="cond">Сколько страниц (в тысячах) будет найдено по запросу «Китай | Интернет | Сеть»?</p>
+      <table><tr><th>Запрос</th><th>Найдено страниц (в тысячах)</th></tr>
+        <tr><td>Китай</td><td>58</td></tr><tr><td>Интернет</td><td>46</td></tr><tr><td>Сеть</td><td>29</td></tr>
+        <tr><td>Китай &amp; Интернет</td><td>20</td></tr><tr><td>Китай &amp; Сеть</td><td>13</td></tr><tr><td>Интернет &amp; Сеть</td><td>11</td></tr>
+        <tr><td>Китай &amp; Интернет &amp; Сеть</td><td>5</td></tr></table>
+      <details><summary>Показать ответ</summary><div>
+        <p>Заполняем от центра: центр — 5; пары без центра — 15, 8 и 6; «только Китай» — 58 − 15 − 8 − 5 = 30; «только Интернет» — 46 − 15 − 6 − 5 = 20; «только Сеть» — 29 − 8 − 6 − 5 = 10.</p>
+        <p>Складываем все кусочки: 30 + 20 + 10 + 15 + 8 + 6 + 5 = <b>94</b>.</p>
+        <div class="eu" data-k="3" data-n="30,20,10,15,8,6,5" data-l="Китай,Интернет,Сеть"></div>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<section id="practice">
+  <div class="wrap">
+    <h2>Практика</h2>
+    <span class="badge">Самостоятельная работа</span>
+
+    <div class="task">
+      <h3>Практика 1. Сетевые термины</h3>
+      <p class="cond">Выбери термин, который подходит к описанию.</p>
+      <div class="quiz" data-quiz="q1"></div>
+    </div>
+
+    <div class="task">
+      <h3>Практика 2. Какой запрос даст не меньше страниц?</h3>
+      <p class="cond">Сравни запросы. Круги могут быть расположены как угодно, но выбери тот запрос, у которого страниц <b>всегда</b> не меньше.</p>
+      <div class="quiz" data-quiz="q2"></div>
+    </div>
+
+    <div class="task">
+      <h3>Практика 3</h3>
+      <p class="cond">Сколько страниц (в тысячах) будет найдено по запросу «A | B | C»?</p>
+      <table><tr><th>Запрос</th><th>Найдено страниц (в тысячах)</th></tr>
+        <tr><td>A</td><td>40</td></tr><tr><td>B</td><td>30</td></tr><tr><td>C</td><td>20</td></tr>
+        <tr><td>A &amp; B</td><td>10</td></tr><tr><td>B &amp; C</td><td>8</td></tr><tr><td>A &amp; C</td><td>6</td></tr>
+        <tr><td>A &amp; B &amp; C</td><td>3</td></tr></table>
+      <details><summary>Показать ответ</summary><div>
+        <p>Центр — 3. Пары без центра: A &amp; B — 7, B &amp; C — 5, A &amp; C — 3. Только A: 40 − 7 − 3 − 3 = 27. Только B: 30 − 7 − 5 − 3 = 15. Только C: 20 − 3 − 5 − 3 = 9. Сумма: 27 + 15 + 9 + 7 + 3 + 5 + 3 = <b>69</b>.</p>
+        <div class="eu" data-k="3" data-n="27,15,9,7,3,5,3"></div>
+      </div></details>
+    </div>
+
+    <div class="task">
+      <h3>Практика 4. Круг внутри круга</h3>
+      <p class="cond">Сколько страниц (в тысячах) будет найдено по запросу «A | B | C»? Известно, что все страницы по запросу «C» есть и среди страниц по запросу «A».</p>
+      <table><tr><th>Запрос</th><th>Найдено страниц (в тысячах)</th></tr>
+        <tr><td>A</td><td>50</td></tr><tr><td>B</td><td>40</td></tr><tr><td>C</td><td>15</td></tr><tr><td>A &amp; B</td><td>10</td></tr></table>
+      <details><summary>Показать ответ</summary><div>
+        <p>Круг C лежит внутри круга A и новых страниц не добавляет. Остаются два круга: только A — 50 − 10 = 40, общий — 10, только B — 40 − 10 = 30. Сумма: 40 + 10 + 30 = <b>80</b>.</p>
+        <div class="eu" data-k="2" data-n="40,10,30" data-l="A,B"></div>
+      </div></details>
+    </div>
+
+    <div class="task">
+      <h3>Практика 5. Сложный запрос</h3>
+      <p class="cond">Используя таблицу из задачи 5 разбора, найди, сколько страниц будет найдено по запросу «Китай &amp; (Интернет | Сеть)». Это страницы, где есть слово «Китай» и хотя бы одно из слов «Интернет» или «Сеть».</p>
+      <details><summary>Показать ответ</summary><div>
+        <p>Берём кусочки круга «Китай», которые попадают ещё хотя бы в один круг: «Китай &amp; Интернет» без центра — 15, «Китай &amp; Сеть» без центра — 8 и центр — 5. Кусочек «только Китай» не берём. Сумма: 15 + 8 + 5 = <b>28</b>.</p>
+        <div class="eu" data-k="3" data-n="30,20,10,15,8,6,5" data-l="Китай,Интернет,Сеть"></div>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<section id="finish">
+  <div class="wrap">
+    <h2>Подведём итоги</h2>
+    <ul class="sum">
+      <li>Компьютерная сеть — это устройства, соединённые каналами связи; Интернет — глобальная сеть сетей.</li>
+      <li>В Китае огромная аудитория, мощные операторы связи, собственные сервисы и система регулирования доступа.</li>
+      <li>«|» (ИЛИ) расширяет поиск, «&amp;» (И) сужает его.</li>
+      <li>Число страниц считают по кругам Эйлера: разбиваем страницы на кусочки и складываем нужные.</li>
+    </ul>
+    <h3 style="margin-top:2.2rem">Закончи предложение</h3>
+    <ul class="starters">
+      <li>Сегодня я узнал(а)…</li>
+      <li>Мне было легко…</li>
+      <li>Мне было трудно…</li>
+      <li>Я хочу узнать больше о…</li>
+    </ul>
+  </div>
+</section>
+
+<section id="homework">
+  <div class="wrap">
+    <h2>Д/З</h2>
+    <p style="font-size:1.05rem">Повтори определения и схему работы Интернета. Реши задачи. В каждой нарисуй круги Эйлера. Количество страниц указано в тысячах, запросы выполнялись практически одновременно.</p>
+
+    <div class="task">
+      <h3>Задача 1</h3>
+      <p class="cond">Сколько страниц будет найдено по запросу «Сканер»?</p>
+      <table><tr><th>Запрос</th><th>Найдено страниц (в тысячах)</th></tr>
+        <tr><td>Принтер | Сканер</td><td>1200</td></tr><tr><td>Принтер</td><td>800</td></tr><tr><td>Принтер &amp; Сканер</td><td>150</td></tr></table>
+    </div>
+    <div class="task">
+      <h3>Задача 2</h3>
+      <p class="cond">Сколько страниц будет найдено по запросу «Монитор | Клавиатура»?</p>
+      <table><tr><th>Запрос</th><th>Найдено страниц (в тысячах)</th></tr>
+        <tr><td>Монитор</td><td>600</td></tr><tr><td>Клавиатура</td><td>400</td></tr><tr><td>Монитор &amp; Клавиатура</td><td>90</td></tr></table>
+    </div>
+    <div class="task">
+      <h3>Задача 3</h3>
+      <p class="cond">Сколько страниц будет найдено по запросу «Python &amp; Scratch»?</p>
+      <table><tr><th>Запрос</th><th>Найдено страниц (в тысячах)</th></tr>
+        <tr><td>Python | Scratch</td><td>1500</td></tr><tr><td>Python</td><td>1100</td></tr><tr><td>Scratch</td><td>700</td></tr></table>
+    </div>
+    <div class="task">
+      <h3>Задача 4</h3>
+      <p class="cond">Известно, что все страницы по запросу «Wi-Fi» есть среди страниц по запросу «Сеть». Сколько страниц будет найдено по запросам «Сеть | Wi-Fi» и «Сеть &amp; Wi-Fi»?</p>
+      <table><tr><th>Запрос</th><th>Найдено страниц (в тысячах)</th></tr>
+        <tr><td>Сеть</td><td>70</td></tr><tr><td>Wi-Fi</td><td>25</td></tr></table>
+    </div>
+    <div class="task">
+      <h3>Задача 5</h3>
+      <p class="cond">Сколько страниц будет найдено по запросу «Сайт | Браузер | Почта»?</p>
+      <table><tr><th>Запрос</th><th>Найдено страниц (в тысячах)</th></tr>
+        <tr><td>Сайт</td><td>80</td></tr><tr><td>Браузер</td><td>60</td></tr><tr><td>Почта</td><td>50</td></tr>
+        <tr><td>Сайт &amp; Браузер</td><td>25</td></tr><tr><td>Сайт &amp; Почта</td><td>20</td></tr><tr><td>Браузер &amp; Почта</td><td>15</td></tr>
+        <tr><td>Сайт &amp; Браузер &amp; Почта</td><td>10</td></tr></table>
+    </div>
+
+  </div>
+</section>
+
+<footer>Информатика, 7 класс. Числа в задачах условные.</footer>
+
+<script>
+  var QUIZZES = {
+    q1: { options: ['Сервер', 'Маршрутизатор', 'Протокол', 'IP-адрес'], items: [
+      { t: 'Компьютер, на котором хранится сайт и который отдаёт его по запросу.', a: 0, e: 'Это сервер.' },
+      { t: 'Устройство, которое выбирает путь для данных между сетями.', a: 1, e: 'Это маршрутизатор (роутер).' },
+      { t: 'Набор правил, по которым устройства обмениваются данными.', a: 2, e: 'Это протокол.' },
+      { t: 'Уникальный числовой адрес устройства в сети.', a: 3, e: 'Это IP-адрес.' }
+    ]},
+    q2: { options: ['Первый', 'Второй'], items: [
+      { t: '1) «Сети | Интернет»   2) «Сети»', a: 0, e: 'Объединение содержит всё множество «Сети».' },
+      { t: '1) «Китай & Интернет»   2) «Китай»', a: 1, e: 'Пересечение — часть множества «Китай».' },
+      { t: '1) «Китай & Интернет & Сеть»   2) «Китай & Интернет»', a: 1, e: 'Ещё одно слово через «И» только сужает поиск.' },
+      { t: '1) «Китай | Интернет | Сеть»   2) «Китай | Интернет»', a: 0, e: 'Ещё одно слово через «ИЛИ» только расширяет поиск.' }
+    ]}
+  };
+  function renderQuiz(box) {
+    var data = QUIZZES[box.getAttribute('data-quiz')];
+    box.innerHTML = '';
+    data.items.forEach(function (item, qi) {
+      var q = document.createElement('div'); q.className = 'q';
+      var t = document.createElement('p'); t.className = 'qt'; t.textContent = (qi + 1) + ') ' + item.t;
+      var opts = document.createElement('div'); opts.className = 'opts';
+      var fb = document.createElement('p'); fb.className = 'fb'; fb.setAttribute('aria-live', 'polite');
+      data.options.forEach(function (label, oi) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+        b.addEventListener('click', function () {
+          if (oi === item.a) {
+            b.classList.add('ok'); fb.className = 'fb ok'; fb.textContent = 'Верно. ' + item.e;
+            Array.prototype.forEach.call(opts.children, function (x) { x.disabled = true; });
+          } else {
+            b.classList.add('bad'); b.disabled = true; fb.className = 'fb bad'; fb.textContent = 'Подумай ещё и выбери другой ответ.';
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(t); q.appendChild(opts); q.appendChild(fb); box.appendChild(q);
+    });
+    var r = document.createElement('button'); r.type = 'button'; r.className = 'reset'; r.textContent = 'Начать заново';
+    r.addEventListener('click', function () { renderQuiz(box); });
+    box.appendChild(r);
+  }
+  function eu(el) {
+    var k = el.getAttribute('data-k'), n = el.getAttribute('data-n').split(','), l = (el.getAttribute('data-l') || 'A,B,C').split(',');
+    var vb = '0 0 280 150', B = 'fill:var(--blue)', G = 'fill:var(--teal)', Y = 'fill:var(--amber)', s = '';
+    function T(x, y, t, c, st) { return '<text class="' + c + '" x="' + x + '" y="' + y + '"' + (st ? ' style="' + st + '"' : '') + '>' + t + '</text>'; }
+    function C(c, x, y, r) { return '<circle class="' + c + '" cx="' + x + '" cy="' + y + '" r="' + r + '"/>'; }
+    if (k === '2') {
+      s = C('ca', 100, 75, 55) + C('cb', 180, 75, 55) + T(68, 80, n[0], 't1') + T(140, 80, n[1], 't1') + T(212, 80, n[2], 't1') + T(60, 22, l[0], 'tl', B) + T(220, 22, l[1], 'tl', G);
+    } else if (k === 'd') {
+      s = C('ca', 75, 75, 50) + C('cb', 205, 75, 50) + T(75, 80, n[0], 't1') + T(205, 80, n[1], 't1') + T(75, 22, l[0], 'tl', B) + T(205, 22, l[1], 'tl', G);
+    } else if (k === 'n') {
+      s = C('ca', 140, 75, 65) + C('cb', 140, 98, 35) + T(140, 40, n[0], 't1') + T(140, 96, n[1], 't1') + T(140, 116, l[1], 't1') + T(45, 22, l[0], 'tl', B);
+    } else {
+      vb = '0 0 300 260';
+      s = C('ca', 110, 100, 80) + C('cb', 190, 100, 80) + C('cc', 150, 165, 80) +
+        T(75, 85, n[0], 't1') + T(225, 85, n[1], 't1') + T(150, 215, n[2], 't1') + T(150, 72, n[3], 't1') + T(112, 150, n[4], 't1') + T(188, 150, n[5], 't1') + T(150, 122, n[6], 't1') +
+        T(5, 24, l[0], 'tl', B + ';text-anchor:start') + T(295, 24, l[1], 'tl', G + ';text-anchor:end') + T(295, 250, l[2], 'tl', Y + ';text-anchor:end');
+    }
+    el.innerHTML = '<svg viewBox="' + vb + '" role="img" aria-label="Круги Эйлера">' + s + '</svg>';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.eu'), eu);
+  Array.prototype.forEach.call(document.querySelectorAll('.quiz'), renderQuiz);
+</script>
+</body>
+</html>

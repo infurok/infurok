@@ -80,6 +80,33 @@
       "summary": "Образец. Пошаговое исполнение короткого алгоритма с тремя стаканами."
     },
     {
+      "id": "informatsionnye-protsessy",
+      "title": "Информация и данные. Информационные процессы",
+      "subject": "informatika",
+      "grade": 7,
+      "type": "html",
+      "href": "/materials/informatika/7/informatsionnye-protsessy/index.html",
+      "summary": "Чем информация отличается от данных, свойства информации и процессы: сбор, хранение, передача и обработка."
+    },
+    {
+      "id": "dvoichny-alfavit",
+      "title": "Разнообразие языков и алфавитов. Двоичный алфавит",
+      "subject": "informatika",
+      "grade": 7,
+      "type": "html",
+      "href": "/materials/informatika/7/dvoichny-alfavit/index.html",
+      "summary": "Естественные и формальные языки, мощность алфавита и двоичный код. Задачи и практика; лист PDF открывается со страницы."
+    },
+    {
+      "id": "kompyuternye-seti",
+      "title": "Компьютерные сети. Интернет-инфраструктура Китая. Поиск информации",
+      "subject": "informatika",
+      "grade": 7,
+      "type": "html",
+      "href": "/materials/informatika/7/kompyuternye-seti/index.html",
+      "summary": "Сети и устройство Интернета, инфраструктура Китая, приёмы поиска и круги Эйлера. Раздаточный лист — PDF на странице урока."
+    },
+    {
       "id": "edinicy-informacii",
       "title": "Единицы измерения информации и скорости передачи данных. Кодирование текстов. Равномерные и неравномерные коды",
       "subject": "informatika",
