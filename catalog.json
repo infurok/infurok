@@ -62,6 +62,15 @@
       "summary": "Комплекс: требования, инструкция и пример таблицы умножения. Пример только для просмотра; скачивание — по паролю учителя."
     },
     {
+      "id": "kompleks-serebro",
+      "title": "Текст и таблица про серебро",
+      "subject": "informatika",
+      "grade": 5,
+      "type": "html",
+      "href": "/materials/informatika/5/kompleks-serebro/index.html",
+      "summary": "Комплекс: инструкция и пример текста с таблицей про серебро. Пример только для просмотра; скачивание — по паролю учителя."
+    },
+    {
       "id": "obyom-informacii",
       "title": "Объём информации",
       "subject": "informatika",
