@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Решение текстовых задач алгебраическим методом</title>
+<style>
+:root{--bg:#fdfdfb;--paper:#fff;--grid:#e7ecef;--ink:#16233a;--soft:#3f4f66;--faint:#7c8aa0;--navy:#1e3a5f;--deep:#142a45;--amber:#e2711d;--amber-s:#fdeee0;--teal:#0f766e;--teal-s:#e3f4f1;--violet:#5b4b8a;--violet-s:#ece8f6;--line:#dfe4ea;--rs:8px;--rm:14px;--rl:22px;--head:"Segoe UI",system-ui,sans-serif;--body:"Segoe UI",system-ui,sans-serif;--mono:ui-monospace,"Cascadia Mono","Consolas",monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#fdfdfb;--paper:#fff;--ink:#16233a}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/40px 40px,var(--bg);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.55;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 100px}
+.hero{background:var(--navy);background-image:radial-gradient(circle at 85% 15%,rgba(255,255,255,.07),transparent 55%);color:#fff;padding:56px 28px 64px;border-bottom:6px solid var(--amber)}
+.hero-inner{max-width:1080px;margin:0 auto}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(28px,4.2vw,46px);line-height:1.15;margin:0;max-width:22ch}
+section.block{padding-top:64px}
+.bh{display:flex;align-items:baseline;gap:18px;margin-bottom:30px}
+.idx{font-family:var(--head);font-size:46px;font-weight:800;color:var(--amber);line-height:1}
+.bh h2{font-family:var(--head);font-size:clamp(24px,3vw,32px);font-weight:700;margin:0;color:var(--deep)}
+.sub{color:var(--faint);font-size:17px;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--rm);padding:24px 26px}
+.card h3{font-family:var(--head);font-size:18px;margin:0 0 12px;color:var(--teal)}
+.card ul{margin:0;padding-left:20px}.card li{margin-bottom:8px}.card li:last-child{margin:0}
+.card .term{font-family:var(--head);font-size:19px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.card p{margin:0 0 12px;color:var(--soft)}.card p:last-child{margin:0}
+.note{margin-top:18px;font-size:16px;color:var(--soft);background:var(--teal-s);border-left:4px solid var(--teal);padding:14px 20px;border-radius:0 var(--rs) var(--rs) 0}
+.note.am{background:var(--amber-s);border-color:var(--amber)}
+.formula{display:inline-block;font-family:var(--mono);font-size:18px;font-weight:600;background:var(--amber-s);color:#8a4409;padding:10px 16px;border-radius:var(--rs);margin:4px 0}
+.cases .card{text-align:center}
+.cases .cond{font-family:var(--mono);font-weight:700;font-size:17px;color:var(--deep);background:var(--amber-s);display:inline-block;padding:6px 14px;border-radius:var(--rs);margin-bottom:12px}
+.cases .res{font-weight:700;color:var(--teal)}
+.example{background:var(--deep);color:#eef2fa;border-radius:var(--rl);padding:32px 34px;margin:32px 0 8px}
+.tag{font-family:var(--mono);font-size:14px;color:#9db3d9;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.example h4{font-family:var(--head);font-size:20px;margin:0 0 16px;color:#fff}
+.steps{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:30px 1fr auto;gap:14px;align-items:center;padding:12px 16px;background:rgba(255,255,255,.05);border-radius:var(--rs)}
+.step .n{font-family:var(--head);color:var(--amber);font-weight:700}
+.step .res{font-family:var(--mono);font-weight:700;color:#fff}
+.alg{counter-reset:s;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.alg li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--rm);padding:16px 22px}
+.alg li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--teal-s);color:var(--teal);font-family:var(--head);font-weight:700;display:flex;align-items:center;justify-content:center}
+.alg b{color:var(--navy)}.alg i{font-style:normal;font-family:var(--mono);font-size:16px;color:var(--faint)}
+.problem{background:var(--paper);border:1px solid var(--line);border-radius:var(--rl);margin-bottom:22px;overflow:hidden}
+.ph{display:flex;gap:18px;align-items:flex-start;padding:26px 28px}
+.pn{flex:none;width:48px;height:48px;border-radius:50%;background:var(--teal-s);color:var(--teal);font-family:var(--head);font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center}
+.pt{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--amber);margin-bottom:6px}
+.ph p{margin:0}
+.rev .pn{background:var(--violet-s);color:var(--violet)}
+.m{font-family:var(--mono);font-weight:600}
+details.answer{border-top:1px solid var(--line)}
+details.answer>summary{list-style:none;cursor:pointer;padding:16px 28px;display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;font-size:15px;color:var(--navy);background:#f7f9fc;user-select:none}
+details.answer>summary::-webkit-details-marker{display:none}
+details.answer>summary::before{content:"▸";color:var(--amber);transition:transform .15s;font-size:14px}
+details.answer[open]>summary::before{transform:rotate(90deg)}
+details.answer[open]>summary{border-bottom:1px solid var(--line)}
+.ac{padding:22px 28px 26px;color:var(--soft);background:#fbfcfe}
+.ac div{margin-bottom:10px}
+.final{display:inline-block;margin-top:6px;font-family:var(--mono);font-weight:700;color:var(--teal);background:var(--teal-s);padding:8px 16px;border-radius:var(--rs)}
+.cheat{background:linear-gradient(135deg,var(--violet-s),#fff);border:1px solid var(--line);border-radius:var(--rl);padding:34px 36px;margin-top:10px}
+.cheat h2{font-family:var(--head);font-size:26px;margin:0 0 22px;color:var(--violet)}
+.ci{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:18px}
+.ci .k{color:var(--soft)}.ci .v{font-family:var(--mono);font-weight:700;color:var(--deep);text-align:right}
+.cg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 40px}
+footer{text-align:center;color:var(--faint);font-size:15px;margin-top:70px}
+@media(max-width:760px){.grid2,.grid3,.cg{grid-template-columns:1fr}body{font-size:17px}.step{grid-template-columns:30px 1fr}.step .res{grid-column:2}}
+</style>
+</head>
+<body>
+
+<div class="hero"><div class="hero-inner">
+    <h1>Решение текстовых задач алгебраическим методом</h1>
+</div></div>
+
+<div class="wrap">
+
+<section class="block">
+  <div class="bh"><span class="idx">0</span><div><h2>Цели</h2><div class="sub">Что должно остаться в тетради у каждого ученика</div></div></div>
+  <div class="grid2">
+    <div class="card"><h3>Знать</h3><ul>
+      <li>Что значит решить текстовую задачу алгебраическим методом</li>
+      <li>Как выбрать неизвестное и выразить остальные величины</li>
+      <li>Какие ограничения накладывает смысл задачи: скорость, время, длина, количество</li></ul></div>
+    <div class="card"><h3>Уметь</h3><ul>
+      <li>Составлять уравнение по условию задачи</li>
+      <li>Решать получившееся линейное, квадратное или дробно-рациональное уравнение</li>
+      <li>Отбирать корни по смыслу задачи и записывать ответ в нужных единицах</li></ul></div>
+  </div>
+  <div class="note">Тема собирает уравнения 9 класса в одну схему: текст → неизвестное → уравнение → проверка по смыслу. Линейные, квадратные и дробно-рациональные уравнения здесь становятся инструментом, а не самоцелью.</div>
+</section>
+
+<section class="block">
+  <div class="bh"><span class="idx">1</span><div><h2>Что такое алгебраический метод</h2><div class="sub">От условия задачи к уравнению</div></div></div>
+  <div class="grid2">
+    <div class="card"><div class="term">Алгебраический метод</div><p>Неизвестную величину обозначают буквой, остальные величины выражают через неё и составляют уравнение по условию. Решив уравнение, получают число, которое затем проверяют по смыслу задачи.</p><div class="formula">текст → x → уравнение → корень → ответ</div></div>
+    <div class="card"><div class="term">Почему не подбор</div><p>Подбор годится, когда ответ маленький и целый. Если величины связаны дробями, скоростями или совместной работой, надёжнее уравнение: оно учитывает все условия сразу.</p><p>Один и тот же текст можно решить с разными неизвестными. Удачный выбор делает уравнение проще.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:20px"><div class="term">Что проверять после решения</div>
+    <p>Корень уравнения ещё не ответ задачи. Скорость, время, длина и количество предметов положительны. Если получилось дробно-рациональное уравнение, корень обязан входить в ОДЗ. Отрицательный или нулевой корень отбрасывают, даже если он удовлетворяет уравнению.</p>
+    <div class="formula" style="margin-top:12px">корень уравнения + смысл задачи = ответ</div>
+  </div>
+
+  <h3 style="font-family:var(--head);font-size:22px;color:var(--deep);margin:38px 0 6px">Три частых типа</h3>
+  <div class="grid3 cases" style="margin-top:16px">
+    <div class="card"><span class="cond">движение</span><p class="res">s = v · t</p><p>Путь равен произведению скорости и времени. По течению скорость складывают со скоростью течения, против течения — вычитают.</p></div>
+    <div class="card"><span class="cond">работа</span><p class="res">A = p · t</p><p>Если всю работу принять за 1, производительность — это доля работы за единицу времени. При совместной работе производительности складывают.</p></div>
+    <div class="card"><span class="cond">числа и величины</span><p class="res">связь из условия</p><p>Сумма, разность, «на сколько больше», «во сколько раз», проценты — каждую фразу переводят в равенство с неизвестным.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="bh"><span class="idx">2</span><div><h2>Алгоритм решения</h2><div class="sub">Одна схема для любой текстовой задачи урока</div></div></div>
+  <ol class="alg">
+    <li><span><b>Прочитать условие</b> и выписать, что известно и что нужно найти. <i>(единицы измерения привести к одним и тем же)</i></span></li>
+    <li><span><b>Обозначить неизвестное</b> буквой x и указать, что именно она означает.</span></li>
+    <li><span><b>Выразить остальные величины</b> через x: путь, время, вторую скорость, второе число.</span></li>
+    <li><span><b>Составить уравнение</b> по главному условию задачи.</span></li>
+    <li><span><b>Решить уравнение</b> — линейное, квадратное или дробно-рациональное, с ОДЗ если есть знаменатели.</span></li>
+    <li><span><b>Отобрать корни по смыслу</b> и записать ответ словами, с единицами измерения.</span></li>
+  </ol>
+
+  <div class="example">
+    <div class="tag">Разбор у доски</div>
+    <h4>Катер прошёл 36 км по течению и 24 км против течения, затратив на весь путь 4 часа. Скорость течения реки 3 км/ч. Найдите собственную скорость катера.</h4>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><span>Пусть собственная скорость катера x км/ч, x &gt; 3</span><span class="res">x &gt; 3</span></div>
+      <div class="step"><span class="n">2</span><span>По течению скорость x + 3, против течения x − 3</span><span class="res">36/(x + 3) + 24/(x − 3) = 4</span></div>
+      <div class="step"><span class="n">3</span><span>ОДЗ: x ≠ −3 и x ≠ 3. Умножаем на (x + 3)(x − 3)</span><span class="res">36(x − 3) + 24(x + 3) = 4(x² − 9)</span></div>
+      <div class="step"><span class="n">4</span><span>Раскрываем: 60x − 36 = 4x² − 36</span><span class="res">4x² − 60x = 0</span></div>
+      <div class="step"><span class="n">5</span><span>4x(x − 15) = 0, корни 0 и 15. Корень 0 не подходит: скорость больше 3</span><span class="res">x = 15</span></div>
+      <div class="step"><span class="n">6</span><span>Проверка: 36/18 + 24/12 = 2 + 2 = 4 часа</span><span class="res">ответ: 15 км/ч</span></div>
+    </div>
+  </div>
+  <div class="note am">Частая ошибка: решить уравнение и сразу записать корень, не сверив его со смыслом задачи. Вторая частая ошибка — сложить скорости «по течению» и «против течения», забыв, что время равно пути, делённому на скорость.</div>
+</section>
+
+<section class="block">
+  <div class="bh"><span class="idx">3</span><div><h2>Задачи по теме</h2><div class="sub">Сначала решаем сами, затем сверяем ответ</div></div></div>
+
+  <div class="problem"><div class="ph"><div class="pn">1</div><div><div class="pt">числа · линейное уравнение</div><p>Одно число на 7 больше другого, а их сумма равна 31. Найдите эти числа.</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>Пусть меньшее число равно <span class="m">x</span>. Тогда большее равно <span class="m">x + 7</span>.</div>
+      <div>Сумма: <span class="m">x + (x + 7) = 31</span>, то есть <span class="m">2x + 7 = 31</span> и <span class="m">2x = 24</span>.</div>
+      <div>Получаем <span class="m">x = 12</span>, большее число <span class="m">19</span>. Проверка: <span class="m">12 + 19 = 31</span>, разность равна 7.</div>
+      <span class="final">Ответ: 12 и 19</span></div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">2</div><div><div class="pt">движение навстречу</div><p>Из двух городов, расстояние между которыми 240 км, одновременно навстречу друг другу выехали два автомобиля. Скорость одного на 20 км/ч больше скорости другого. Через 2 часа они встретились. Найдите скорости автомобилей.</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>Пусть скорость меньшего автомобиля <span class="m">x</span> км/ч, тогда скорость большего <span class="m">x + 20</span> км/ч.</div>
+      <div>За 2 часа вместе они проехали 240 км: <span class="m">2(x + x + 20) = 240</span>.</div>
+      <div><span class="m">2(2x + 20) = 240</span>, <span class="m">2x + 20 = 120</span>, <span class="m">2x = 100</span>, <span class="m">x = 50</span>.</div>
+      <div>Скорости 50 км/ч и 70 км/ч. Проверка: <span class="m">(50 + 70) · 2 = 240</span>.</div>
+      <span class="final">Ответ: 50 км/ч и 70 км/ч</span></div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">3</div><div><div class="pt">совместная работа</div><p>Один рабочий выполняет заказ за 12 часов, другой — за 18 часов. За сколько часов они выполнят заказ, работая вместе?</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>Примем весь заказ за 1. Производительность первого <span class="m">1/12</span>, второго <span class="m">1/18</span>.</div>
+      <div>Вместе за час: <span class="m">1/12 + 1/18 = 3/36 + 2/36 = 5/36</span>.</div>
+      <div>Время совместной работы: <span class="m">1 ÷ 5/36 = 36/5 = 7,2</span> часа, то есть 7 ч 12 мин.</div>
+      <span class="final">Ответ: 7,2 ч</span></div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">4</div><div><div class="pt">последовательные числа · квадратное</div><p>Произведение двух последовательных натуральных чисел на 41 больше их суммы. Найдите эти числа.</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>Пусть меньшее число <span class="m">n</span>, тогда следующее <span class="m">n + 1</span>.</div>
+      <div>Условие: <span class="m">n(n + 1) = n + (n + 1) + 41</span>, то есть <span class="m">n² + n = 2n + 42</span>.</div>
+      <div>Получаем <span class="m">n² − n − 42 = 0</span>. Дискриминант <span class="m">1 + 168 = 169</span>, корни <span class="m">n = (1 ± 13)/2</span>.</div>
+      <div>Натуральный корень <span class="m">n = 7</span>, числа 7 и 8. Проверка: <span class="m">7 · 8 = 56</span>, <span class="m">7 + 8 + 41 = 56</span>.</div>
+      <span class="final">Ответ: 7 и 8</span></div></details></div>
+
+  <div class="problem"><div class="ph"><div class="pn">5</div><div><div class="pt">изменение скорости · дробное уравнение</div><p>Турист должен был пройти 20 км. Он шёл со скоростью на 1 км/ч большей, чем планировал, и затратил на путь на 1 час меньше. Какова была запланированная скорость туриста?</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>Пусть запланированная скорость <span class="m">x</span> км/ч, <span class="m">x &gt; 0</span>. Тогда фактическая скорость <span class="m">x + 1</span>.</div>
+      <div>Время по плану <span class="m">20/x</span>, фактически <span class="m">20/(x + 1)</span>. Разность времён равна 1 часу:</div>
+      <div><span class="m">20/x − 20/(x + 1) = 1</span>. ОДЗ: <span class="m">x ≠ 0</span> и <span class="m">x ≠ −1</span>.</div>
+      <div>Умножаем на <span class="m">x(x + 1)</span>: <span class="m">20(x + 1) − 20x = x(x + 1)</span>, то есть <span class="m">20 = x² + x</span>.</div>
+      <div><span class="m">x² + x − 20 = 0</span>, <span class="m">(x + 5)(x − 4) = 0</span>. Корень <span class="m">x = −5</span> не подходит: скорость положительна.</div>
+      <div>Проверка: план <span class="m">20/4 = 5</span> ч, факт <span class="m">20/5 = 4</span> ч, разница 1 час.</div>
+      <span class="final">Ответ: 4 км/ч</span></div></details></div>
+</section>
+
+<section class="block">
+  <div class="bh"><span class="idx" style="color:var(--violet)">4</span><div><h2>Пять заданий из предыдущих тем</h2><div class="sub">Дробно-рациональные, квадратные, линейные уравнения и уравнения высших степеней</div></div></div>
+
+  <div class="problem rev"><div class="ph"><div class="pn">1</div><div><div class="pt">дробно-рациональное уравнение</div><p>Решите уравнение <span class="m">(x − 4)/(x + 2) = 0</span>.</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>Числитель равен нулю: <span class="m">x − 4 = 0</span>, то есть <span class="m">x = 4</span>.</div>
+      <div>ОДЗ: <span class="m">x ≠ −2</span>. Число 4 допустимо.</div>
+      <span class="final">Ответ: 4</span></div></details></div>
+
+  <div class="problem rev"><div class="ph"><div class="pn">2</div><div><div class="pt">квадратное уравнение</div><p>Решите уравнение <span class="m">x² − 6x + 8 = 0</span>.</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>Дискриминант <span class="m">36 − 32 = 4</span>, корни <span class="m">x = (6 ± 2)/2</span>.</div>
+      <span class="final">Ответ: 2; 4</span></div></details></div>
+
+  <div class="problem rev"><div class="ph"><div class="pn">3</div><div><div class="pt">линейное уравнение</div><p>Решите уравнение <span class="m">5(x − 2) = 3x + 4</span>.</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div><span class="m">5x − 10 = 3x + 4</span>, откуда <span class="m">2x = 14</span>.</div>
+      <span class="final">Ответ: 7</span></div></details></div>
+
+  <div class="problem rev"><div class="ph"><div class="pn">4</div><div><div class="pt">уравнение третьей степени</div><p>Решите уравнение <span class="m">x³ − 4x = 0</span>.</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>Выносим x: <span class="m">x(x² − 4) = 0</span>, то есть <span class="m">x(x − 2)(x + 2) = 0</span>.</div>
+      <span class="final">Ответ: −2; 0; 2</span></div></details></div>
+
+  <div class="problem rev"><div class="ph"><div class="pn">5</div><div><div class="pt">дробь и линейное уравнение</div><p>Решите уравнение <span class="m">2/(x − 1) = 1</span>.</p></div></div>
+    <details class="answer"><summary>Показать решение</summary><div class="ac">
+      <div>ОДЗ: <span class="m">x ≠ 1</span>. Умножаем на <span class="m">x − 1</span>: <span class="m">2 = x − 1</span>, откуда <span class="m">x = 3</span>.</div>
+      <div>Число 3 входит в ОДЗ.</div>
+      <span class="final">Ответ: 3</span></div></details></div>
+</section>
+
+<section class="block">
+  <div class="cheat"><h2>Шпаргалка урока</h2>
+    <div class="cg">
+      <div class="ci"><span class="k">Метод</span><span class="v">неизвестное → уравнение</span></div>
+      <div class="ci"><span class="k">Движение</span><span class="v">s = v · t</span></div>
+      <div class="ci"><span class="k">По течению</span><span class="v">v + u</span></div>
+      <div class="ci"><span class="k">Против течения</span><span class="v">v − u</span></div>
+      <div class="ci"><span class="k">Совместная работа</span><span class="v">производительности складывают</span></div>
+      <div class="ci"><span class="k">После решения</span><span class="v">проверка по смыслу</span></div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:26px"><b>Домашнее задание.</b> Решить три текстовые задачи алгебраическим методом: одну на движение, одну на совместную работу и одну, где уравнение получается дробно-рациональным; в каждом решении обозначить неизвестное, составить уравнение и проверить ответ по смыслу задачи.</div>
+</section>
+
+<footer>Решение текстовых задач алгебраическим методом</footer>
+</div>
+</body>
+</html>
